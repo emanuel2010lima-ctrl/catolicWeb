@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Acompanhe a liturgia diária católica, atualizada pela Canção Nova com leituras da CNBB." />
+    <title>Liturgia Diária | O que é ser Católico?</title>
+    <link rel="icon" type="image/png" href="../imagens/logo2.png">
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../header.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .liturgia-conteudo {
+            padding: 2rem 0 3rem;
+        }
+
+        .liturgia-conteudo h1 {
+            color: #efc200;
+            font-family: "Playfair Display", Georgia, serif;
+        }
+
+        .liturgia-frame {
+            width: 100%;
+            min-height: 80vh;
+            border: 1px solid #444;
+            border-radius: 0.5rem;
+            background: #fff;
+        }
+
+        .fonte-liturgia a {
+            color: #efc200;
+        }
+
+        @media (max-width: 1250px) {
+            .liturgia-frame {
+                min-height: 75vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <nav id="navbar">
+                <a href="index.html" aria-label="Voltar à página inicial">
+                    <img src="../imagens/logo1.png" id="nav_logo" class="lg" alt="Logo OQCAT">
+                </a>
+                <ul id="nav_list">
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item has-dropdown">
+                        <div class="nav-link">
+                            <a href="#">Veja Mais</a>
+                            <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                                <i class="fa-solid fa-caret-down"></i>
+                            </button>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="patristica.html">Patrística</a></li>
+                            <li><a href="liturgia.html" aria-current="page">Liturgia Diária</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <button id="mobile_btn" aria-label="Abrir menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+            <div id="mobile_menu">
+                <ul id="mobile_nav_list">
+                    <li class="nav-item"><a href="index.html">Início</a></li>
+                    <li class="nav-item has-dropdown">
+                        <div class="nav-link">
+                            <a href="#">Veja Mais</a>
+                            <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                                <i class="fa-solid fa-caret-down"></i>
+                            </button>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a href="patristica.html">Patrística</a></li>
+                            <li><a href="liturgia.html" aria-current="page">Liturgia Diária</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </header>
+    </div>
+
+    <main class="container liturgia-conteudo">
+        <h1 class="text-center mb-3">Liturgia Diária</h1>
+        <p class="text-center mb-4">
+            Acompanhe as leituras e o Evangelho da liturgia católica de hoje.
+        </p>
+        <iframe
+            class="liturgia-frame"
+            src="https://liturgia.cancaonova.com/pb/"
+            title="Liturgia diária da Canção Nova"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <p class="fonte-liturgia mt-3">
+            Fonte: <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Liturgia Diária da Canção Nova</a>.
+            A página de origem identifica a Conferência Nacional dos Bispos do Brasil (CNBB).
+            Se o conteúdo não carregar, <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">acesse a liturgia diretamente no site da Canção Nova</a>.
+        </p>
+    </main>
+
+    <script src="../js5.js"></script>
+    <script>
+        const mobileButton = document.getElementById("mobile_btn");
+        const mobileMenu = document.getElementById("mobile_menu");
+
+        mobileButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+        });
+    </script>
+</body>
+</html>

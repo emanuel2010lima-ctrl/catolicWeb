@@ -232,9 +232,19 @@
       <section id="view-oracoes" class="hidden space-y-6">
         <div class="bg-white p-6 rounded-lg shadow border gold-border">
           <h2 class="text-lg font-bold mb-4">Cadastrar Nova Oração</h2>
+          <label for="prayer-library-select" class="block text-sm font-semibold">Escolher uma oração da biblioteca
+            <select id="prayer-library-select" onchange="selectLibraryPrayer()" class="mt-1 mb-2 w-full rounded border bg-white p-2 text-gray-800" disabled>
+              <option value="">Carregando orações...</option>
+            </select>
+          </label>
+          <p id="prayer-library-status" class="mb-2 text-sm text-gray-600" role="status" aria-live="polite">Carregando biblioteca...</p>
+          <p class="mb-4 text-xs text-gray-500">A seleção preenche os campos abaixo; revise e salve para adicionar à sua coleção. 27 orações em traduções livres, baseadas na coleção <a href="https://github.com/erickouassi/The-Collection-of-Catholic-Prayers-Api" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">The Collection of Catholic Prayers API</a> (licença MIT; atribuição e licença em <a href="ORACOES-LICENSE.txt" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">ORACOES-LICENSE.txt</a>).</p>
           <input id="prayer-title" type="text" placeholder="Título da Oração (ex: Oração a São Miguel Arcanjo)" class="w-full p-2 border rounded mb-3">
           <textarea id="prayer-content" rows="4" placeholder="Texto completo da oração..." class="w-full p-2 border rounded mb-3"></textarea>
-          <button onclick="addPrayer()" class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:opacity-90">Salvar Oração</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="addPrayer()" class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:opacity-90">Salvar Oração</button>
+            <button type="button" onclick="clearPrayerFields()" class="border border-gray-300 text-gray-700 px-5 py-2 rounded text-sm font-semibold hover:bg-gray-50">Limpar</button>
+          </div>
         </div>
 
         <div id="prayers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -338,6 +348,7 @@
 
     let currentUser = null;
     let userPrayers = [];
+    let prayerLibrary = [];
     let cicCompletedDays = new Set();
     let bibleCompletedDays = new Set();
     let biblePlanChapters = [];
@@ -561,6 +572,7 @@
 
     // CARREGAR DADOS
     async function loadAllData() {
+      await loadPrayerLibrary();
       await loadPrayers();
       await loadSchedule();
       await loadNotes();
@@ -570,6 +582,55 @@
     }
 
     // ORAÇÕES
+    async function loadPrayerLibrary() {
+      const select = document.getElementById('prayer-library-select');
+      const status = document.getElementById('prayer-library-status');
+
+      try {
+        const response = await fetch('oracoes-catolicas.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const catalog = await response.json();
+        if (!catalog || !Array.isArray(catalog.prayers) || catalog.prayers.length === 0) {
+          throw new Error('O arquivo JSON não contém uma lista de orações válida.');
+        }
+        if (catalog.prayers.some(prayer => !prayer || typeof prayer.id !== 'string'
+          || typeof prayer.title !== 'string' || typeof prayer.content !== 'string')) {
+          throw new Error('O arquivo JSON contém uma oração com dados inválidos.');
+        }
+
+        prayerLibrary = catalog.prayers;
+        select.replaceChildren(new Option('Selecione uma oração...', ''));
+        prayerLibrary.forEach(prayer => select.add(new Option(prayer.title, prayer.id)));
+        select.disabled = false;
+        status.textContent = `${prayerLibrary.length} orações disponíveis.`;
+      } catch (error) {
+        prayerLibrary = [];
+        select.replaceChildren(new Option('Biblioteca indisponível', ''));
+        select.disabled = true;
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        status.textContent = `Não foi possível carregar a biblioteca de orações.${detail}`;
+        status.classList.add('text-red-600');
+      }
+    }
+
+    function selectLibraryPrayer() {
+      const selectedId = document.getElementById('prayer-library-select').value;
+      const prayer = prayerLibrary.find(item => item.id === selectedId);
+      if (!prayer) return;
+
+      document.getElementById('prayer-title').value = prayer.title;
+      document.getElementById('prayer-content').value = prayer.content;
+      showAppMessage(`“${prayer.title}” foi preenchida. Revise e salve para adicioná-la à sua coleção.`, 'success');
+    }
+
+    function clearPrayerFields() {
+      document.getElementById('prayer-title').value = '';
+      document.getElementById('prayer-content').value = '';
+      document.getElementById('prayer-library-select').value = '';
+      showAppMessage('');
+    }
+
     async function loadPrayers() {
       const { data, error } = await supabaseClient.from('prayers').select('*').order('created_at', { ascending: false });
       if (error) {

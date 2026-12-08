@@ -66,18 +66,46 @@ header{
     margin-left: 5px;
 }
 @media screen and (max-width: 1250px) {
+    header {
+        padding: 8px 5%;
+    }
+
+    #navbar {
+        gap: 12px;
+    }
+
+    #nav_logo {
+        display: block;
+        flex: 0 0 46px;
+        width: 46px;
+        height: 56px;
+        object-fit: contain;
+        object-position: center;
+    }
+
     #nav_list,
     #navbar .btn-default {
         display: none;
     }
 
     #mobile_btn {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
         border: none;
         background-color: transparent;
-        font-size: 1.6rem;
+        font-size: 1.25rem;
         cursor: pointer;
         color: white;
+    }
+
+    #navbar .input-icon {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        margin-left: 0;
     }
 
     #mobile_menu.active {

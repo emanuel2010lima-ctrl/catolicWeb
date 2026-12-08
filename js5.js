@@ -45,6 +45,7 @@ document.querySelectorAll('#mobile_menu .nav-link').forEach(container => {
         }
     });
 });
+
 // Seleciona os elementos da página
 const searchInput = document.getElementById('search');
 const itemsList = document.querySelector('.itens');
@@ -107,42 +108,16 @@ if (searchInput && itemsList) {
     });
 }
 
-// 1. Bloqueia a restauração de scroll do navegador
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
-
-// 2. Função que trava o scroll no topo
-function forcarTopo() {
-    if (!window.location.hash) {
-        window.scrollTo(0, 0);
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    }
-}
-
-// 3. Cria um "laço" que força o topo a cada 10ms durante o carregamento inicial
-// Isso impede que qualquer script atrasado puxe a página para baixo
-const travaScroll = setInterval(forcarTopo, 10);
-
-// 4. Para de travar o scroll após a página carregar totalmente (ou após 1.5s)
+// Mantem a navegacao por ID sem bloquear a rolagem da pagina.
 window.addEventListener('load', () => {
-    setTimeout(() => {
-        clearInterval(travaScroll);
-        
-        // Se houver pesquisa, aí sim ele permite descer
-        const hash = window.location.hash;
-        if (hash) {
-            const target = document.querySelector(hash);
-            if (target) {
-                const headerOffset = 110;
-                const elementPosition = target.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                window.scrollTo({ top: offsetPosition, behavior: "smooth" });
-            }
-        }
-    }, 500); // Tempo de segurança
-});
+    const hash = window.location.hash;
+    if (!hash) return;
 
-// Segurança extra: se o 'load' demorar, libera o scroll em 1.5 segundos
-setTimeout(() => clearInterval(travaScroll), 1500);
+    const target = document.querySelector(hash);
+    if (target) {
+        const headerOffset = 110;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    }
+});

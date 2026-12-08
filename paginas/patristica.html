@@ -994,6 +994,7 @@
 
     <footer>O que é ser Católico? — fontes para estudo e consulta.</footer>
 
+    <script src="../js5.js"></script>
     <script>
         const mobileBtn = document.getElementById('mobile_btn');
         const mobileMenu = document.getElementById('mobile_menu');
@@ -1003,15 +1004,6 @@
                 mobileBtn.setAttribute('aria-expanded', String(isOpen));
             });
         }
-        document.querySelectorAll('#mobile_menu .nav-link').forEach(container => {
-            container.addEventListener('click', event => {
-                const submenu = container.nextElementSibling;
-                if (submenu && submenu.classList.contains('dropdown-menu')) {
-                    event.preventDefault();
-                    submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block';
-                }
-            });
-        });
     </script>
     <script src="search-target.js"></script>
 </body>

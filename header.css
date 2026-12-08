@@ -46,6 +46,11 @@ header{
     border-bottom: 3px solid #efc200;
 }
 
+#navbar a[aria-current="page"],
+#mobile_menu a[aria-current="page"] {
+    border-bottom: 3px solid #efc200;
+}
+
 
 #mobile_btn {
     display: none;

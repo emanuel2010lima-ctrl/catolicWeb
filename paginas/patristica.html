@@ -6,6 +6,7 @@
     <meta name="description" content="Biblioteca de fontes para consultar os escritos dos Padres da Igreja e da literatura cristã antiga.">
     <title>Biblioteca Patrística | O que é ser Católico?</title>
     <link rel="icon" type="image/png" href="../imagens/logo2.png">
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../header.css">
@@ -33,6 +34,10 @@
             color: #f8f9fa;
             font-family: "Segoe UI", Tahoma, sans-serif;
             line-height: 1.65;
+        }
+
+        header {
+            line-height: 1.5;
         }
 
         a {
@@ -302,9 +307,12 @@
     <link rel="stylesheet" href="brilho.css">
 </head>
 <body>
-<header>
+    <div class="container">
+        <header>
     <nav id="navbar">
-        <a href="index.html" aria-label="Voltar à página inicial"><img src="../imagens/logo1.png" id="nav_logo" class="lg"alt="Logo"></a>
+        <a href="index.html" aria-label="Voltar à página inicial">
+            <img src="../imagens/logo1.png" id="nav_logo" class="lg" alt="Logo OQCAT">
+        </a>
 
         <ul id="nav_list">
             <li class="nav-item"><a href="index.html">Início</a></li>
@@ -356,7 +364,7 @@
                     <li><a href="extremauncao.html">Unção dos Enfermos</a></li>
                 </ul>
             </li>
-            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li> 
+            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li>
 
 
             <li class="nav-item has-dropdown">
@@ -386,7 +394,7 @@
                     <li><a href="#">Orações próprias</a></li>
                 </ul>
             </li>
-            <li class="nav-item has-dropdown active">
+            <li class="nav-item has-dropdown">
                 <div class="nav-link">
                     <a href="#">Veja Mais</a>
                     <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
@@ -394,7 +402,7 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="patristica.html">Patrística</a></li>
+                    <li><a href="patristica.html" aria-current="page">Patrística</a></li>
                     <li><a href="liturgia.html">Liturgia Diária</a></li>
                 </ul>
             </li>
@@ -502,7 +510,7 @@
                     <li><a href="#">Orações próprias</a></li><hr style="color: white;">
                 </ul>
             </li>
-            <li class="nav-item has-dropdown active">
+            <li class="nav-item has-dropdown">
                 <div class="nav-link">
                     <a href="#">Veja Mais</a>
                     <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
@@ -510,14 +518,15 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="patristica.html">Patrística</a></li>
+                    <li class="nav-item active"><a href="patristica.html" aria-current="page">Patrística</a></li>
                     <li><a href="liturgia.html">Liturgia Diária</a></li>
                 </ul>
             </li>
         </ul>
-        
+
     </div>
 </header>
+    </div>
 
     <main>
         <p class="eyebrow">Biblioteca</p>
@@ -996,14 +1005,12 @@
 
     <script src="../js5.js"></script>
     <script>
-        const mobileBtn = document.getElementById('mobile_btn');
-        const mobileMenu = document.getElementById('mobile_menu');
-        if (mobileBtn && mobileMenu) {
-            mobileBtn.addEventListener('click', () => {
-                const isOpen = mobileMenu.classList.toggle('active');
-                mobileBtn.setAttribute('aria-expanded', String(isOpen));
-            });
-        }
+        const mobileButton = document.getElementById("mobile_btn");
+        const mobileMenu = document.getElementById("mobile_menu");
+
+        mobileButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+        });
     </script>
     <script src="search-target.js"></script>
 </body>

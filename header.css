@@ -126,6 +126,27 @@ header{
         list-style: none;
         text-align: center;
     }
+
+    #mobile_menu .dropdown-menu {
+        display: none;
+        position: static;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        background-color: transparent;
+        padding: 4px 0 0;
+    }
+
+    #mobile_menu .dropdown-menu li {
+        border: 0;
+        padding: 6px 0;
+        text-align: center;
+    }
+
+    #mobile_menu .dropdown-menu hr,
+    #mobile_menu hr {
+        display: none;
+    }
 }
 
 .nav-link {

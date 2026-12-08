@@ -1,15 +1,42 @@
+document.querySelectorAll('#mobile_menu .nav-item').forEach(item => {
+    const link = item.querySelector(':scope > .nav-link > a');
+    if (link && link.textContent.trim() === 'Vocações') {
+        item.classList.remove('has-dropdown');
+
+        const navLink = item.querySelector(':scope > .nav-link');
+        const submenu = item.querySelector(':scope > .dropdown-menu');
+        const directLink = navLink?.querySelector('a');
+
+        if (directLink) {
+            directLink.setAttribute('href', 'vocacoes.html');
+            item.replaceChildren(directLink);
+        } else if (navLink) {
+            navLink.remove();
+        }
+
+        submenu?.remove();
+    }
+});
+
 // Seleciona a DIV que contém o link e o botão
 document.querySelectorAll('#mobile_menu .nav-link').forEach(container => {
     container.addEventListener('click', function (e) {
         // Se houver um submenu abaixo desta div
-        const submenu = this.nextElementSibling; 
+        const submenu = this.nextElementSibling;
         if (submenu && submenu.classList.contains('dropdown-menu')) {
-            e.preventDefault(); // Impede o link de navegar
-            
+            e.preventDefault();
+
             const isOpen = submenu.style.display === 'block';
+            document.querySelectorAll('#mobile_menu .dropdown-menu').forEach(menu => {
+                if (menu !== submenu) {
+                    menu.style.display = 'none';
+                    const parentIcon = menu.previousElementSibling?.querySelector('.dropdown-btn i');
+                    parentIcon?.classList.remove('fa-caret-up');
+                    parentIcon?.classList.add('fa-caret-down');
+                }
+            });
             submenu.style.display = isOpen ? 'none' : 'block';
-            
-            // Gira a setinha
+
             const icon = this.querySelector('.dropdown-btn i');
             if(icon) {
                 icon.classList.toggle('fa-caret-up');

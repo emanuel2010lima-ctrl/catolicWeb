@@ -107,17 +107,13 @@ body {
   outline-offset: 2px;
 }
 .theme-toggle .fa-sun,
-.theme-toggle .fa-moon,
-.theme-toggle .fa-circle-half-stroke {
+.theme-toggle .fa-moon {
   display: none;
 }
 .theme-toggle[data-mode="light"] .fa-sun {
   display: inline-block;
 }
 .theme-toggle[data-mode="dark"] .fa-moon {
-  display: inline-block;
-}
-.theme-toggle[data-mode="auto"] .fa-circle-half-stroke {
   display: inline-block;
 }
 .theme-toggle--floating {

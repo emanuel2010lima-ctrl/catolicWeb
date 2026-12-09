@@ -7,23 +7,17 @@
 
   try {
     var stored = window.localStorage.getItem('theme');
-    if (stored === 'light' || stored === 'dark' || stored === 'auto') {
+    if (stored === 'light' || stored === 'dark') {
       mode = stored;
+    } else if (stored === 'auto') {
+      /* Modo automático removido: limpa o valor legado e volta ao escuro. */
+      window.localStorage.removeItem('theme');
     }
   } catch (e) {
     /* localStorage indisponível: mantém o padrão escuro */
   }
 
-  function resolved(m) {
-    if (m === 'auto') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
-    }
-    return m === 'light' ? 'light' : 'dark';
-  }
-
-  var theme = resolved(mode);
+  var theme = mode === 'light' ? 'light' : 'dark';
 
   root.setAttribute('data-theme', theme);
   root.setAttribute('data-theme-mode', mode);

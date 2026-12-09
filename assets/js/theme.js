@@ -1,26 +1,17 @@
-/* Alternador de tema: light -> dark -> auto -> light */
+/* Alternador de tema: claro -> escuro -> claro */
 (function () {
   'use strict';
 
   var root = document.documentElement;
-  var ORDER = ['light', 'dark', 'auto'];
+  var ORDER = ['light', 'dark'];
   var LABELS = {
-    light: 'Tema claro (clique para alternar)',
-    dark: 'Tema escuro (clique para alternar)',
-    auto: 'Tema automático (clique para alternar)'
+    light: 'Tema claro (clique para alternar para escuro)',
+    dark: 'Tema escuro (clique para alternar para claro)'
   };
   var META_COLORS = { light: '#f7f5ef', dark: '#000000' };
 
   function getMode() {
-    return root.getAttribute('data-theme-mode') || 'dark';
-  }
-
-  function resolved(mode) {
-    if (mode === 'auto') {
-      return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
-        ? 'light'
-        : 'dark';
-    }
+    var mode = root.getAttribute('data-theme-mode');
     return mode === 'light' ? 'light' : 'dark';
   }
 
@@ -35,9 +26,9 @@
   }
 
   function apply(mode) {
-    var theme = resolved(mode);
+    var theme = mode === 'light' ? 'light' : 'dark';
     root.setAttribute('data-theme', theme);
-    root.setAttribute('data-theme-mode', mode);
+    root.setAttribute('data-theme-mode', theme);
     root.setAttribute('data-bs-theme', theme);
     if (theme === 'dark') {
       root.classList.add('dark');
@@ -48,9 +39,9 @@
 
     var buttons = document.querySelectorAll('#theme-toggle');
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].setAttribute('data-mode', mode);
-      buttons[i].setAttribute('aria-label', LABELS[mode]);
-      buttons[i].setAttribute('title', LABELS[mode]);
+      buttons[i].setAttribute('data-mode', theme);
+      buttons[i].setAttribute('aria-label', LABELS[theme]);
+      buttons[i].setAttribute('title', LABELS[theme]);
     }
   }
 
@@ -82,20 +73,6 @@
     var buttons = document.querySelectorAll('#theme-toggle');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', cycle);
-    }
-
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(prefers-color-scheme: light)');
-      var onChange = function () {
-        if (getMode() === 'auto') {
-          apply('auto');
-        }
-      };
-      if (mq.addEventListener) {
-        mq.addEventListener('change', onChange);
-      } else if (mq.addListener) {
-        mq.addListener(onChange);
-      }
     }
 
     window.addEventListener('storage', function (event) {

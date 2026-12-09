@@ -46,8 +46,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 html, body {
-    background-color:black !important;
-    color: #f8f9fa !important;
+    background-color: var(--bg) !important;
+    color: var(--fg) !important;
 }
 
 
@@ -56,21 +56,21 @@ html, body {
 }
 /* Container principal da Bíblia */
 .bible-container {
-    border: 1px solid #444;
-    background-color: black !important;
+    border: 1px solid var(--border);
+    background-color: var(--surface) !important;
 }
 
 /* Botão Estilizado */
 .btn-ler-agora {
-    background-color: goldenrod;
-    color: black;
+    background-color: var(--accent);
+    color: var(--on-accent);
     font-weight: bold;
     border-radius: 8px;
     transition: 0.3s;
 }
 
 .btn-ler-agora:hover {
-    background-color: #daa520;
+    background-color: var(--accent-strong);
 }
 
 /* AJUSTE CRUCIAL: Área de Leitura */
@@ -80,7 +80,7 @@ html, body {
     line-height: 1.6;
     font-size: 1.15rem; /* Fonte levemente maior para facilitar leitura no celular */
     padding: 15px;
-    background-color: #121212;
+    background-color: var(--surface);
     border-radius: 8px;
 }
 
@@ -98,23 +98,23 @@ html, body {
 /* Estilo dos versículos */
 #leitor-texto p {
     margin-bottom: 1.2rem;
-    color: #e0e0e0;
+    color: var(--fg);
 }
 
 #leitor-texto b {
-    color: goldenrod;
+    color: var(--accent);
     font-size: 0.85rem;
     margin-right: 5px;
     vertical-align: super; /* Faz o número do versículo ficar pequeno e no topo */
 }
 .caixa-oculta {
     display: none; /* Esconde o elemento */
-    background-color: #2b2b2b;
-    border: 1px solid goldenrod;
+    background-color: var(--surface);
+    border: 1px solid var(--accent);
     border-radius: 12px;
     padding: 20px;
     margin-top: 15px;
-    color: white;
+    color: var(--fg);
     animation: fadeIn 0.3s ease-in-out; /* Efeito suave ao aparecer */
 }
 
@@ -123,15 +123,15 @@ html, body {
     to { opacity: 1; transform: translateY(0); }
 }
 .ca{
-  color: white;
+  color: var(--fg);
 }
 .ca:hover{
-color: goldenrod;
+color: var(--accent);
 }
 
 /* Customiza o estado ativo para parecer com o hover */
 .dropdown-menu-dark .dropdown-item.active {
-    background-color: rgba(255, 255, 255, 0.15); /* Cinza suave do hover dark */
+    background-color: var(--input-bg);
     /* Se quiser que fique dourado como seus links principais: */
     /* border-left: 3px solid goldenrod; */ 
 }
@@ -169,7 +169,7 @@ html {
 /* Define a animação de brilho */
 @keyframes highlight-fade {
     0% {
-        outline: 3px solid goldenrod;
+        outline: 3px solid var(--accent);
         background-color: rgba(218, 165, 32, 0.3); /* Um leve dourado no fundo */
         border-radius: 4px;
     }
@@ -189,19 +189,19 @@ html {
 #accordionExame .accordion-item,
 #accordionExame .accordion-button,
 #accordionExame .accordion-body {
-    background-color: black !important;
-    color: white !important;
+    background-color: var(--surface) !important;
+    color: var(--fg) !important;
 }
 
 /* Adiciona uma borda cinza escura para separar os itens, já que tudo será preto */
 #accordionExame .accordion-item {
-    border: 1px solid #333 !important;
+    border: 1px solid var(--border) !important;
 }
 
 /* Estilo do botão quando ele estiver aberto (opcional) */
 #accordionExame .accordion-button:not(.collapsed) {
-    background-color: #111111 !important; /* Um preto levemente diferente para destacar */
-    color: #efc200 !important; /* Deixa o texto do título dourado quando aberto */
+    background-color: var(--surface-2) !important;
+    color: var(--accent) !important; /* Deixa o texto do título dourado quando aberto */
     box-shadow: none !important; /* Remove aquela sombra azul padrão do Bootstrap */
 }
 
@@ -211,4 +211,9 @@ html {
 }
 #accordionExame .accordion-button:not(.collapsed)::after {
     filter: invert(70%) sepia(100%) saturate(1000%) hue-rotate(1deg) brightness(100%); /* Tenta puxar para o dourado */
+}
+/* No tema claro a seta do accordion nÃ£o precisa ser invertida */
+[data-theme="light"] #accordionExame .accordion-button::after,
+[data-theme="light"] #accordionExame .accordion-button:not(.collapsed)::after {
+    filter: none;
 }

@@ -2,6 +2,7 @@
 <html lang="pt-br" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <script src="../assets/js/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="" />
     <meta
@@ -9,16 +10,14 @@
       content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Astro v5.13.2" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>O que é ser Católico</title>
+<title>O que é ser Católico</title>
     <link rel="icon" type="image/png"class="logo" href="../imagens/logo2.png">
     <link
       rel="canonical"
       href="https://getbootstrap.com/docs/5.3/examples/blog/"
     />
-    <script src="../assets/js/color-modes.js"></script>
-  
-    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../theme.css" />
     <meta name="theme-color" content="#712cf9" />
     <link
       href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&display=swap"
@@ -89,11 +88,11 @@
         --bs-btn-border-color: var(--bd-violet-bg);
         --bs-btn-hover-color: var(--bs-white);
         --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-hover-border-color: var(--border);
         --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
         --bs-btn-active-color: var(--bs-btn-hover-color);
         --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
+        --bs-btn-active-border-color: var(--border);
       }
       .bd-mode-toggle {
         z-index: 1500;
@@ -142,77 +141,7 @@
         ></path>
       </symbol>
     </svg>
-    <div
-      class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
-    >
-<!--<button
-        class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
-        id="bd-theme"
-        type="button"
-        aria-expanded="false"
-        data-bs-toggle="dropdown"
-        aria-label="Toggle theme (auto)"
-      >
-        <svg class="bi my-1 theme-icon-active" aria-hidden="true">
-          <use href="#circle-half"></use>
-        </svg>-->
-        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
-      </button>
-      <ul
-        class="dropdown-menu dropdown-menu-end shadow"
-        aria-labelledby="bd-theme-text"
-      >
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center"
-            data-bs-theme-value="light"
-            aria-pressed="false"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#sun-fill"></use>
-            </svg>
-            Light
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center"
-            data-bs-theme-value="dark"
-            aria-pressed="false"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#moon-stars-fill"></use>
-            </svg>
-            Dark
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center active"
-            data-bs-theme-value="auto"
-            aria-pressed="true"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#circle-half"></use>
-            </svg>
-            Auto
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-    <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+<svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol
         id="aperture"
         fill="none"
@@ -357,6 +286,11 @@
         <a href="search.html" style="text-decoration: none;" class="input-icon">
             <i class="fa-solid fa-magnifying-glass"></i>
         </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar)" title="Tema escuro (clique para alternar)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
     </nav>
 
     <div id="mobile_menu">
@@ -376,8 +310,8 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li><hr style="color: white;">
-                    <li><a href="#">Paróquia Santo Antônio de Lisboa</a></li><hr style="color: white;">
+                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Paróquia Santo Antônio de Lisboa</a></li><hr style="color: var(--fg);">
                 </ul>
             </li>
 
@@ -389,7 +323,7 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="igreja.html">Fundada por Cristo</a></li><hr style="color: white;">
+                    <li><a href="igreja.html">Fundada por Cristo</a></li><hr style="color: var(--fg);">
                     <li><a href="calendariolit.html">Calendário</a></li>
                 </ul>
             </li>
@@ -401,13 +335,13 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="batismo.html">Batismo</a></li><hr style="color: white;">
-                    <li><a href="confissao.html">Confissão</a></li><hr style="color: white;">
-                    <li><a href="comunhao.html">Eucaristia</a></li><hr style="color: white;">
-                    <li class="nav-item active"><a href="crisma.html">Crisma</a></li><hr style="color: white;">
-                    <li><a href="sacraordem.html">Ordem</a></li><hr style="color: white;">
-                    <li><a href="sacramatri.html">Matrimônio</a></li><hr style="color: white;">
-                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li><hr style="color: white;">
+                    <li><a href="batismo.html">Batismo</a></li><hr style="color: var(--fg);">
+                    <li><a href="confissao.html">Confissão</a></li><hr style="color: var(--fg);">
+                    <li><a href="comunhao.html">Eucaristia</a></li><hr style="color: var(--fg);">
+                    <li class="nav-item active"><a href="crisma.html">Crisma</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacraordem.html">Ordem</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacramatri.html">Matrimônio</a></li><hr style="color: var(--fg);">
+                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li><hr style="color: var(--fg);">
                 </ul>
             </li>
             <li class="nav-item"><a href="vocacoes.html">Vocações</a></li> 
@@ -421,9 +355,9 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="santidade.html">Santos</a></li><hr style="color: white;">
-                    <li><a href="#">Beatos</a></li><hr style="color: white;">
-                    <li><a href="#">Veneráveis</a></li><hr style="color: white;">
+                    <li><a href="santidade.html">Santos</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Beatos</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Veneráveis</a></li><hr style="color: var(--fg);">
                 </ul>
             </li>
 
@@ -435,9 +369,9 @@
                     </button>
                 </div>
                 <ul class="dropdown-menu">
-                    <li><a href="#">Terços</a></li><hr style="color: white;">
-                    <li><a href="#">Novenas</a></li><hr style="color: white;">
-                    <li><a href="#">Orações próprias</a></li><hr style="color: white;">
+                    <li><a href="#">Terços</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Novenas</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Orações próprias</a></li><hr style="color: var(--fg);">
                 </ul>
             </li>
             <li class="nav-item has-dropdown">
@@ -461,7 +395,7 @@
     <div class="bgs">
       <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis">
         <div class="col-lg-6 px-0">
-          <h1 class="display-4 fst-italic" style="color:black">
+          <h1 class="display-4 fst-italic" style="color: var(--on-accent)">
           
           </h1>
           <p class="lead my-3">
@@ -479,7 +413,7 @@
         <div class="col-md-8">
           <h3 class="pb-4 mb-4 fst-italic border-bottom">Crisma:<span style="color: red;"> Firmes na Fé</span></h3>
           <article class="blog-post">
-            <h2 class="display-5 link-body-emphasis mb-1" style="color: white;"><span style="color: white;">Eu Creio</span></h2>
+            <h2 class="display-5 link-body-emphasis mb-1" style="color: var(--fg);"><span style="color: var(--fg);">Eu Creio</span></h2>
             <p class="blog-post-meta">
               22 de Dezembro de 2025, por <a href="autor.html">Emanuel</a>
             </p>
@@ -492,13 +426,13 @@
           O sacramento da Crisma se resume a confirmação dos votos do batismo e pela efusão do Espírito Santo naquele que já possui o batismo. Quando (geralmente) o Jovem, recebe
           o sacramento da Crisma ele dá início a sua "vida pública". Ele confirma que crê no evangelho e que aceita essa fé e esse Espírito Santo que lhe traz os 7 dons:
           <ul>
-            <li style="color:red"><span style="color: white;"> Sabedoria</span></li>
-            <li style="color:red"><span style="color: white;">Entendimento</span></li>
-            <li style="color:red"><span style="color: white;">Conselho</span></li>
-            <li style="color:red"><span style="color: white;">Fortaleza</span></li>
-            <li style="color:red"><span style="color: white;">Ciência</span></li>
-            <li style="color:red"><span style="color: white;">Piedade</span></li>
-            <li style="color:red"><span style="color: white;">Temor de Deus</span></li>
+            <li style="color:red"><span style="color: var(--fg);"> Sabedoria</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Entendimento</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Conselho</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Fortaleza</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Ciência</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Piedade</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Temor de Deus</span></li>
           </ul>
         </p>
         <blockquote class="blockquote" id="quote-crisma-1">
@@ -561,7 +495,7 @@
        <blockquote class="blockquote" id="quote-crisma-9">
         <p>A Crisma tem base bíblica?</p>
        </blockquote>
-       <p>Sim, além de <a href="#jo20,21-23" style="text-decoration: none; color: goldenrod;">João 20,21-23</a> que já foi citado acima, podemos citar também:
+       <p>Sim, além de <a href="#jo20,21-23" style="text-decoration: none; color: var(--accent);">João 20,21-23</a> que já foi citado acima, podemos citar também:
       <span class="pas" id="atos8,14-17"><br>"Os apóstolos, que estavam em Jerusalém, souberam que a Samaria acolhera a Palavra de Deus, e enviaram para lá Pedro e João. Ao chegarem, 
       Pedro e João rezaram pelos samaritanos, a fim de que eles recebessem o Espírito Santo. De fato, o Espírito não viera sobre nenhum deles; e os 
       samaritanos tinham apenas recebido o batismo em nome do Senhor Jesus. Então Pedro e João impuseram as mãos sobre os samaritanos, e eles receberam o Espírito Santo".<br>
@@ -573,7 +507,7 @@
       <blockquote class="blockquote" id="quote-crisma-10">
         <p>Porque o Bispo é quem preside a Crisma?</p>
       </blockquote>
-      <p>Assim como em <a href="#atos8,14-17" style="text-decoration: none; color: goldenrod;">Atos 8,14-17</a> onde os apóstolos impõem as mãos e o Espírito Santo vem sobre os 
+      <p>Assim como em <a href="#atos8,14-17" style="text-decoration: none; color: var(--accent);">Atos 8,14-17</a> onde os apóstolos impõem as mãos e o Espírito Santo vem sobre os 
       samaritanos, o Bispo  (sucessor dos apóstolos) faz com o óleo da Crisma. Por ser sucessor dos apóstolos ele tem essa função dentro da comunidade, bem como outras funções sacerdotais 
     como: perdoar pecados através da confissão, presidir a celebração da missa, consagrar a hóstia em Corpo e Sangue de Jesus, guiar a comunidade, efetuar batismos e assim por diante.</p>
         <blockquote class="blockquote" id="quote-crisma-11">
@@ -598,10 +532,10 @@
         <p>Isso quer dizer que o sacramento da Crisma é obrigatório e não facultativo. Se você pode ser crismado, busque o quanto antes a preparação para receber este lindo e 
           importantíssimo sacramento. Afinal, pela Crisma:
           <ul style="color: red;">
-            <li style="color:red"><span style="color: white;">Somos profundamente enraizados na filiação divina, <span class="pas">"Abba, Pai" (Rm 8,15)</span></span></li>
-            <li style="color:red"><span style="color: white;">Somos unidos mais ainda a Cristo</span></li>
-            <li style="color:red"><span style="color: white;">Recebemos os dons e consequentemente os frutos do Espírito Santo</span></li>
-            <li style="color:red"><span style="color: white;">Somos chamados a espalhar e defender a fé que recebemos do próprio Cristo.</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Somos profundamente enraizados na filiação divina, <span class="pas">"Abba, Pai" (Rm 8,15)</span></span></li>
+            <li style="color:red"><span style="color: var(--fg);">Somos unidos mais ainda a Cristo</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Recebemos os dons e consequentemente os frutos do Espírito Santo</span></li>
+            <li style="color:red"><span style="color: var(--fg);">Somos chamados a espalhar e defender a fé que recebemos do próprio Cristo.</span></li>
           </ul>
         </p>
         <p> Para sabermos dos frutos do Espírito Santo, vamos antes conhecer as:
@@ -625,41 +559,41 @@
         </ul>
         <blockquote class="blockquote" id="quote-crisma-14">Frutos do Espírito:</blockquote>
         <p><ul style="color:red">
-          <li style="color:red"><span style="color: white;">Amor</span></li>
-          <li style="color:red"><span style="color: white;">Alegria</span></li>
-          <li style="color:red"><span style="color: white;">Paz</span></li>
-          <li style="color:red"><span style="color: white;">Paciência</span></li>
-          <li style="color:red"><span style="color: white;">Bondade</span></li>
-          <li style="color:red"><span style="color: white;">Benevolência</span></li>
-          <li style="color:red"><span style="color: white;">Fé</span></li>
-          <li style="color:red"><span style="color: white;">Mansidão</span></li>
-          <li style="color:red"><span style="color: white;">Domínio de si</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Amor</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Alegria</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Paz</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Paciência</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Bondade</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Benevolência</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Fé</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Mansidão</span></li>
+          <li style="color:red"><span style="color: var(--fg);">Domínio de si</span></li>
         </ul></p>
         <p><span class="pas">Se vocês viverem segundo os instintos egoístas, vocês morrerão; mas se com a ajuda do Espírito fazem morrer as obras do corpo, vocês viverão". 
           <br>Romanos 8,13
         </span></p>
       </p>
         <blockquote class="blockquote" id="quote-crisma-15">
-          <p>Requisitos para ser <span style="color:goldenrod">Crismado</span>:</p>
+          <p>Requisitos para ser <span style="color: var(--accent)">Crismado</span>:</p>
         </blockquote>
         <p>
-          <ul style="color:goldenrod">
-            <li style="color:goldenrod">Ser batizado</li>
-            <li style="color:goldenrod">Estar em estado de Graça <span style="color:white">(por isso se confessa antes de receber a Crisma)</span></li>
-            <li style="color:goldenrod">O ministro da confirmação <span style="color:white">(o Bispo ou um sacerdote ordenado por ele)</span></li>
+          <ul style="color: var(--accent)">
+            <li style="color: var(--accent)">Ser batizado</li>
+            <li style="color: var(--accent)">Estar em estado de Graça <span style="color: var(--fg)">(por isso se confessa antes de receber a Crisma)</span></li>
+            <li style="color: var(--accent)">O ministro da confirmação <span style="color: var(--fg)">(o Bispo ou um sacerdote ordenado por ele)</span></li>
           </ul>
         </p>
       <p>Para encerrarmos nosso estudo a respeito deste belíssimo sacramento, vamos listar os efeitos de uma vida com o Espírito Santo:
         <ul style="color:red">
-        <li style="color:red"><span style="color:white">Gosto pela palavra de Deus</span></li>
-        <li style="color:red"><span style="color:white">Gosto pela oração; intimidade com Deus</span></li>
-        <li style="color:red"><span style="color:white">Vivência do Amor</span></li>
-        <li style="color:red"><span style="color:white">Purificação dos Pecados</span></li>
-        <li style="color:red"><span style="color:white">Gosto pela Liturgia</span></li>
-        <li style="color:red"><span style="color:white">Zelo missionário</span></li>
-        <li style="color:red"><span style="color:white">Amor à Igreja, ao Papa</span></li>
-        <li style="color:red"><span style="color:white">Devoção a nossa Senhora, aos Santos, Anjos</span></li>
-        <li style="color:red"><span style="color:white">Abandono em Deus</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Gosto pela palavra de Deus</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Gosto pela oração; intimidade com Deus</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Vivência do Amor</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Purificação dos Pecados</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Gosto pela Liturgia</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Zelo missionário</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Amor à Igreja, ao Papa</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Devoção a nossa Senhora, aos Santos, Anjos</span></li>
+        <li style="color:red"><span style="color: var(--fg)">Abandono em Deus</span></li>
         </ul>
       </p>
       <blockquote class="blockquote" id="quote-crisma-16">
@@ -816,7 +750,7 @@
   }
 
   .etapa-badge.vermelho-destaque {
-    color: #ffffff;
+    color: var(--fg);
     border-left: 3px solid #ef4444;
     background-color: rgba(239, 68, 68, 0.3);
   }
@@ -863,7 +797,7 @@
               </div>
             </div>
           </div>
-        </div> </div> </main> <footer class="py-5 text-center" style="background-color: rgb(66, 65, 65);">
+        </div> </div> </main> <footer class="py-5 text-center" style="background-color: var(--surface-2);">
       <div class="container">
         <section class="footer-content">
           <div class="rodape" id="direitos">
@@ -872,8 +806,8 @@
             <p class="ctt"><a href="autor.html" class="ca">Desenvolvido por Emanuel</a></p>
           </div>
           <div class="social-media" id="social-media-buttons">
-            <a href="https://wa.me/" style="margin: 0 10px; font-size: 24px; color: #efc200;"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="https://www.instagram.com/" style="margin: 0 10px; font-size: 24px; color: #efc200;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://wa.me/" style="margin: 0 10px; font-size: 24px; color: var(--on-accent);"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/" style="margin: 0 10px; font-size: 24px; color: var(--on-accent);"><i class="fa-brands fa-instagram"></i></a>
           </div>
         </section>
       </div>
@@ -894,5 +828,6 @@
 <script src="../dados.js"></script>
 <script src="../js5.js"></script>
       <script src="search-target.js"></script>
+    <script src="../assets/js/theme.js"></script>
 </body>
 </html>

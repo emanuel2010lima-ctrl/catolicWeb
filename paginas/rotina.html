@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
+    <script src="../assets/js/theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ordo Vitae — Rotina, Oração & Estudo do Catecismo</title>
   <link rel="icon" type="image/png" href="../imagens/logo2.png">
@@ -20,7 +21,7 @@
     body {
       font-family: 'Poppins', sans-serif;
       background-color: var(--site-black);
-      color: #f5f5f5;
+      color: var(--fg);
     }
 
     h1, h2, h3, .font-sacred { font-family: 'Poppins', sans-serif; }
@@ -31,15 +32,15 @@
     #auth-screen > div {
       background-color: var(--site-surface);
       border-color: var(--site-gold);
-      color: #f5f5f5;
+      color: var(--fg);
     }
 
-    #auth-screen h1 { color: #fff; }
+    #auth-screen h1 { color: var(--fg); }
     #auth-screen .text-gray-500 { color: #bbb; }
     #auth-screen input {
-      background-color: #080808;
+      background-color: var(--surface);
       border-color: #444;
-      color: #fff;
+      color: var(--fg);
     }
 
     #auth-screen input::placeholder { color: #999; }
@@ -51,7 +52,7 @@
     }
 
     #app-screen > header .text-yellow-300 { color: var(--site-gold); }
-    #app-screen > header .profile-link { color: #fff; text-decoration: none; }
+    #app-screen > header .profile-link { color: var(--fg); text-decoration: none; }
     #app-screen > header .profile-link:hover { color: var(--site-gold); }
     #app-screen > header .profile-link img {
       width: 36px;
@@ -68,10 +69,10 @@
     #app-message.success { color: var(--site-gold); }
     .cic-dashboard-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; }
     .cic-dashboard-grid button { aspect-ratio: 1; min-width: 0; padding: 0; font-size: .7rem; }
-    .cic-dashboard-grid button.completed { background: #166534; color: #fff; }
+    .cic-dashboard-grid button.completed { background: #166534; color: var(--fg); }
     .cic-dashboard-grid button.selected { outline: 2px solid var(--site-gold); outline-offset: 1px; }
     .weekly-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-    .schedule-form-control { background: #090909; border: 1px solid #454545; color: #fff; border-radius: .5rem; }
+    .schedule-form-control { background: #090909; border: 1px solid #454545; color: var(--fg); border-radius: .5rem; }
     .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
     .day-picker summary { cursor: pointer; list-style: none; }
     .day-picker summary::-webkit-details-marker { display: none; }
@@ -94,13 +95,13 @@
     }
 
     #app-screen > nav button { color: #bbb; }
-    #app-screen .bg-white { background-color: var(--site-surface); color: #f5f5f5; }
+    #app-screen .bg-white { background-color: var(--site-surface); color: var(--fg); }
     #app-screen .bg-gray-50,
     #app-screen [class~="bg-amber-50/70"] { background-color: #181818; }
     #app-screen .border-gray-200 { border-color: #333; }
     #app-screen .text-gray-900,
     #app-screen .text-gray-800,
-    #app-screen .text-gray-700 { color: #f5f5f5; }
+    #app-screen .text-gray-700 { color: var(--fg); }
     #app-screen .text-gray-600,
     #app-screen .text-gray-500 { color: #bbb; }
     #app-screen .text-yellow-900,
@@ -111,9 +112,33 @@
     #app-screen .border-yellow-700,
     #app-screen .border-yellow-600\/30,
     #app-screen .border-yellow-600\/40 { border-color: var(--site-gold); }
-  </style>
+
+    /* Tema claro: os tokens locais acompanham o tema global */
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --site-black: #f7f5ef;
+      --site-surface: #ffffff;
+      --site-gold: #8a6d00;
+    }
+    [data-theme="light"] #auth-screen input::placeholder { color: var(--fg-muted); opacity: 1; }
+    [data-theme="light"] #auth-screen .text-gray-500,
+    [data-theme="light"] #app-screen nav button,
+    [data-theme="light"] #app-screen .text-gray-600,
+    [data-theme="light"] #app-screen .text-gray-500 { color: var(--fg-muted); }
+    [data-theme="light"] #app-screen .bg-gray-50,
+    [data-theme="light"] #app-screen [class~="bg-amber-50/70"] { background-color: var(--surface-2); }
+    [data-theme="light"] #app-screen .border-gray-200,
+    [data-theme="light"] #app-screen > nav { border-color: var(--border); }
+    [data-theme="light"] .schedule-form-control { background: var(--surface); border-color: var(--border); }  </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="../theme.css" />
 </head>
 <body class="min-h-screen flex flex-col">
+  <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar)" title="Tema escuro (clique para alternar)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
 
   <!-- TELA DE LOGIN / CADASTRO -->
   <div id="auth-screen" class="flex-1 flex items-center justify-center p-4">
@@ -1335,5 +1360,6 @@
     checkSession();
   </script>
     <script src="search-target.js"></script>
+    <script src="../assets/js/theme.js"></script>
 </body>
 </html>

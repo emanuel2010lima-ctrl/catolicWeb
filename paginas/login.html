@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en" data-bs-theme="auto">
+<html lang="en" data-bs-theme="dark">
   <head>
     <meta charset="utf-8" />
+    <script src="../assets/js/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="" />
     <meta
@@ -9,15 +10,15 @@
       content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Astro v5.13.2" />
-    <title style="color: white;">O que é ser Católico?</title>
+    <title>O que é ser Católico?</title>
     <link rel="icon" type="image/png"class="logo" href="../imagens/logo2.png">
     <link
       rel="canonical"
       href="https://getbootstrap.com/docs/5.3/examples/sign-in/"
     />
-    <script src="../assets/js/color-modes.js"></script>
-    <script src="../js5.js"></script>
+<script src="../js5.js"></script>
     <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../theme.css" />
     <meta name="theme-color" content="#712cf9" />
     <link href="../sign-in.css" rel="stylesheet" />
     <style>
@@ -77,11 +78,11 @@
         --bs-btn-border-color: var(--bd-violet-bg);
         --bs-btn-hover-color: var(--bs-white);
         --bs-btn-hover-bg: goldenrod;
-        --bs-btn-hover-border-color: goldenrod;
+        --bs-btn-hover-border-color: var(--accent);
         --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
         --bs-btn-active-color: var(--bs-btn-hover-color);
         --bs-btn-active-bg: goldenrod;
-        --bs-btn-active-border-color: goldenrod;
+        --bs-btn-active-border-color: var(--accent);
       }
       .bd-mode-toggle {
         z-index: 1500;
@@ -94,14 +95,20 @@
         display: block !important;
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+</head>
   <body class="d-flex flex-column align-items-center py-4 bg-body-tertiary">
+  <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar)" title="Tema escuro (clique para alternar)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
     <nav aria-label="Navegação do site" style="display:flex;justify-content:flex-end;gap:20px;width:min(100%,1200px);padding:14px 5%;">
-      <a href="index.html" style="color:white;font-weight:600;text-decoration:none;">Início</a>
-      <a href="perfil.html" style="color:white;font-weight:600;text-decoration:none;">Perfil</a>
-      <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" style="color:white;font-weight:600;text-decoration:none;">Catecismo</a>
-      <a href="patristica.html" style="color:white;font-weight:600;text-decoration:none;">Biblioteca Patrística</a>
-      <a href="rotina.html" style="color:white;font-weight:600;text-decoration:none;">ORDO VITAE</a>
+      <a href="index.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Início</a>
+      <a href="perfil.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Perfil</a>
+      <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Catecismo</a>
+      <a href="patristica.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Biblioteca Patrística</a>
+      <a href="rotina.html" style="color: var(--fg);font-weight:600;text-decoration:none;">ORDO VITAE</a>
     </nav>
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="check2" viewBox="0 0 16 16">
@@ -128,77 +135,7 @@
         ></path>
       </symbol>
     </svg>
-    <div
-      class="dropdown position-fixed bottom-0 end-0 mb-3 me-3 bd-mode-toggle"
-    >
-      <button
-        class="btn btn-bd-primary py-2 dropdown-toggle d-flex align-items-center"
-        id="bd-theme"
-        type="button"
-        aria-expanded="false"
-        data-bs-toggle="dropdown"
-        aria-label="Toggle theme (auto)"
-      >
-        <svg class="bi my-1 theme-icon-active" aria-hidden="true">
-          <use href="#circle-half"></use>
-        </svg>
-        <span class="visually-hidden" id="bd-theme-text">Toggle theme</span>
-      </button>
-      <ul
-        class="dropdown-menu dropdown-menu-end shadow"
-        aria-labelledby="bd-theme-text"
-      >
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center"
-            data-bs-theme-value="light"
-            aria-pressed="false"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#sun-fill"></use>
-            </svg>
-            Light
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center"
-            data-bs-theme-value="dark"
-            aria-pressed="false"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#moon-stars-fill"></use>
-            </svg>
-            Dark
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-        <li>
-          <button
-            type="button"
-            class="dropdown-item d-flex align-items-center active"
-            data-bs-theme-value="auto"
-            aria-pressed="true"
-          >
-            <svg class="bi me-2 opacity-50" aria-hidden="true">
-              <use href="#circle-half"></use>
-            </svg>
-            Auto
-            <svg class="bi ms-auto d-none" aria-hidden="true">
-              <use href="#check2"></use>
-            </svg>
-          </button>
-        </li>
-      </ul>
-    </div>
-    <main class="form-signin w-100 m-auto">
+<main class="form-signin w-100 m-auto">
       <form>
         <img
           class="mb-4"
@@ -213,16 +150,16 @@
             type="email"
             class="form-control"
             id="floatingInput"
-            placeholder="name@example.com"
+            placeholder="seu@email.com"
           />
-          <label for="floatingInput">Email </label>
+          <label for="floatingInput">E-mail</label>
         </div>
         <div class="form-floating">
           <input
             type="password"
             class="form-control"
             id="floatingPassword"
-            placeholder="Password"
+            placeholder="Senha"
           />
           <label for="floatingPassword">Senha</label>
         </div>
@@ -255,5 +192,6 @@
         mobileMenu.classList.toggle('active'); // Isso ativa o display flex configurado no styles.css
     });
 </script>
-  </body>
+      <script src="../assets/js/theme.js"></script>
+</body>
 </html>

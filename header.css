@@ -3,7 +3,7 @@ header{
     padding: 8px 8%;
     position: sticky;
     top: 0;
-    background-color: black;
+    background-color: var(--header-bg);
 }
 
 #navbar {
@@ -33,22 +33,22 @@ header{
 }
 .nav-item a {
     text-decoration: none;
-    color: white;
+    color: var(--fg);
     font-weight: 600;
 }
 
 .nav-item a:hover {
-    color: #efc200;
-    border-bottom: 3px solid #efc200;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
 }
 
 .nav-item.active a {
-    border-bottom: 3px solid #efc200;
+    border-bottom: 3px solid var(--accent);
 }
 
 #navbar a[aria-current="page"],
 #mobile_menu a[aria-current="page"] {
-    border-bottom: 3px solid #efc200;
+    border-bottom: 3px solid var(--accent);
 }
 
 
@@ -62,7 +62,7 @@ header{
 
 .dropdown-btn i {
     font-size: 12px;
-    color: #f8c200;
+    color: var(--accent-strong);
 }
 .dropdown-btn {
     background: none;
@@ -103,7 +103,7 @@ header{
         background-color: transparent;
         font-size: 1.25rem;
         cursor: pointer;
-        color: white;
+        color: var(--fg);
     }
 
     #navbar .input-icon {
@@ -167,7 +167,7 @@ ul, li {
 }
 .lis li{
     list-style: upper-roman;
-    color: goldenrod;
+    color: var(--accent);
 }
 
 
@@ -179,9 +179,9 @@ ul, li {
  .dropdown-menu {
     list-style: none;
     padding-left: 0;
-    background-color: black;
-    color: white;
-    border: solid 1px white;
+    background-color: var(--surface);
+    color: var(--fg);
+    border: solid 1px var(--border);
 }
 
 #mobile_menu li {
@@ -251,7 +251,7 @@ ul, li {
         position: absolute;
         top: 100%;
         left: 0;
-        background-color: black;
+        background-color: var(--surface);
         padding: 10px 0;
         min-width: 180px;
         z-index: 1000;
@@ -263,14 +263,14 @@ ul, li {
     }
 
     .dropdown-menu li a {
-        color: white;
+        color: var(--fg);
         text-decoration: none;
         font-weight: 500;
         white-space: nowrap;
     }
 
     .dropdown-menu li a:hover {
-        color: #f8c200;
+        color: var(--accent-strong);
     }
 
     /* HOVER ABRE */
@@ -292,13 +292,13 @@ ul, li {
 .input-group {
     display: flex;
     align-items: center;
-    background-color: rgba(255, 255, 255, 0.1); /* Fundo sutil */
+    background-color: var(--input-bg); /* Fundo sutil */
     backdrop-filter: blur(10px); /* Efeito de vidro (moderno) */
     padding: 5px 20px 5px 5px; /* Mais espaço interno lateral */
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    border: 1px solid var(--input-border);
     border-radius: 50px; /* ARREDONDAMENTO MÁXIMO (Pill Shape) */
     gap: 12px;
-    color: white;
+    color: var(--fg);
     position: relative;
     width: 280px;
     transition: all 0.3s ease;
@@ -306,8 +306,8 @@ ul, li {
 
 /* Efeito de Foco */
 .input-group:focus-within {
-    background-color: rgba(0, 0, 0, 0.9);
-    border-color: #efc200;
+    background-color: var(--bg);
+    border-color: var(--accent);
     box-shadow: 0 0 15px rgba(239, 194, 0, 0.2);
     width: 300px; /* Expande levemente ao focar */
 }
@@ -319,8 +319,8 @@ ul, li {
     border-radius: 50%;
     min-width: 36px; /* Ícone levemente maior */
     min-height: 36px;
-    background-color: #efc200; /* Fundo Dourado no ícone */
-    color: black; /* Lupa preta */
+    background-color: var(--accent); /* Fundo Dourado no ícone */
+    color: var(--on-accent); /* Lupa preta */
     font-size: 1rem;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     margin-left: 10px;
@@ -331,7 +331,7 @@ ul, li {
     width: 100%;
     border: none;
     background-color: transparent;
-    color: white;
+    color: var(--fg);
     font-size: 0.95rem;
     padding-right: 10px;
 }
@@ -351,8 +351,8 @@ ul, li {
     right: 0;
     z-index: 1000;
     
-    background-color: #1a1a1a;
-    border: 1px solid #333;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     
     /* AQUI ESTÁ O SEGREDO DO VISUAL "NÃO QUADRADO": */
     border-radius: 20px; /* Cantos bem arredondados */
@@ -371,14 +371,14 @@ ul, li {
     display: flex;
     gap: 15px;
     padding: 15px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--input-border);
     cursor: pointer;
     transition: background-color 0.2s;
     align-items: center;
 }
 
 .item:hover {
-    background-color: #252525;
+    background-color: var(--surface-2);
 }
 
 .item:last-child {
@@ -390,19 +390,19 @@ ul, li {
     height: 50px;
     object-fit: cover;
     border-radius: 12px; /* Imagem redondinha também */
-    border: 2px solid #333;
+    border: 2px solid var(--border);
 }
 
 .item-title {
     font-size: 15px;
     font-weight: bold;
-    color: #efc200;
+    color: var(--accent);
     margin-bottom: 2px;
 }
 
 .item-description {
     font-size: 12px;
-    color: #aaa;
+    color: var(--fg-muted);
     line-height: 1.3;
 }
 
@@ -412,19 +412,19 @@ ul, li {
 }
 
 .itens::-webkit-scrollbar-track {
-    background: #1a1a1a; 
+    background: var(--surface); 
 }
 
 .itens::-webkit-scrollbar-thumb {
-    background-color: #444; 
+    background-color: var(--surface-3); 
     border-radius: 10px; /* Rolagem redonda */
-    border: 2px solid #1a1a1a;
+    border: 2px solid var(--surface);
 }
 
 /* Estilo para a palavra encontrada na busca */
 .highlight {
-    color: #000;              /* Texto preto para contrastar com o fundo dourado */
-    background-color: #efc200; /* Dourado padrão do seu site */
+    color: var(--highlight-fg); /* Texto adaptado para contrastar com o fundo dourado */
+    background-color: var(--highlight-bg); /* Dourado padrão do seu site */
     padding: 0 2px;
     border-radius: 3px;
     font-weight: bold;

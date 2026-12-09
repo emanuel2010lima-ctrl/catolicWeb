@@ -1,0 +1,128 @@
+/* Tema: tokens semânticos e alternador claro/escuro */
+:root,
+[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #1a1a1a;
+  --surface-2: #252525;
+  --surface-3: #333333;
+  --fg: #ffffff;
+  --fg-muted: #aaaaaa;
+  --border: #333333;
+  --accent: #efc200;
+  --accent-strong: #f8c200;
+  --header-bg: #000000;
+  --link: #efc200;
+  --on-accent: #000000;
+  --shadow: rgba(0, 0, 0, 0.7);
+  --input-bg: rgba(255, 255, 255, 0.1);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --highlight-bg: #efc200;
+  --highlight-fg: #000000;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f7f5ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --surface-3: #e2ddd1;
+  --fg: #1a1a1a;
+  --fg-muted: #5a5a5a;
+  --border: #d8d2c4;
+  --accent: #8a6d00;
+  --accent-strong: #6f5700;
+  --header-bg: #ffffff;
+  --link: #7a5f00;
+  --on-accent: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.15);
+  --input-bg: rgba(0, 0, 0, 0.04);
+  --input-border: rgba(0, 0, 0, 0.15);
+  --highlight-bg: #8a6d00;
+  --highlight-fg: #ffffff;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+/*Classes utilitárias para substituir cores inline*/
+.text-accent {
+  color: var(--accent);
+}
+.text-muted-theme {
+  color: var(--fg-muted);
+}
+.bg-surface {
+  background-color: var(--surface);
+}
+.bg-surface-2 {
+  background-color: var(--surface-2);
+}
+.border-theme {
+  border-color: var(--border);
+}
+
+/* Texto sobre fundo dourado sempre usa a cor de contraste */
+[style*="background: var(--accent)"],
+[style*="background-color: var(--accent)"] {
+  color: var(--on-accent) !important;
+}
+
+/* Banner com imagem: no tema claro precisa de um véu para manter contraste */
+[data-theme="light"] .bgs > div {
+  background-color: transparent;
+  background-image: linear-gradient(90deg, rgba(247, 245, 239, 0.82) 0%, rgba(247, 245, 239, 0.68) 34%, rgba(247, 245, 239, 0.12) 70%, rgba(247, 245, 239, 0) 100%);
+  text-shadow: 0 1px 3px rgba(247, 245, 239, 0.95), 0 0 8px rgba(247, 245, 239, 0.75);
+}
+
+/* Cartões que permanecem escuros nos dois temas precisam de texto claro */
+[data-theme="light"] .bg-dark {
+  color: #fff;
+}
+
+/*Botão de alternância de tema*/
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-toggle .fa-sun,
+.theme-toggle .fa-moon,
+.theme-toggle .fa-circle-half-stroke {
+  display: none;
+}
+.theme-toggle[data-mode="light"] .fa-sun {
+  display: inline-block;
+}
+.theme-toggle[data-mode="dark"] .fa-moon {
+  display: inline-block;
+}
+.theme-toggle[data-mode="auto"] .fa-circle-half-stroke {
+  display: inline-block;
+}
+.theme-toggle--floating {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2147483646;
+}

@@ -64,3 +64,9 @@ body::after {
     }
 }
 
+/* No tema claro a faixa é bem mais sutil para não ofuscar o texto */
+[data-theme="light"] body::after,
+[data-theme="light"] .feature-card::before {
+    opacity: 0.35;
+}
+

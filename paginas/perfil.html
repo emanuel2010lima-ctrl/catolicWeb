@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
+    <script src="../assets/js/theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
   <title>Meu perfil | O que é ser Católico?</title>
@@ -18,8 +19,8 @@
 
     body {
       min-height: 100vh;
-      background: #000;
-      color: #fff;
+      background: var(--bg);
+      color: var(--fg);
       font-family: Poppins, sans-serif;
     }
 
@@ -31,7 +32,7 @@
       gap: 20px;
       padding: 14px max(5%, calc((100% - 1120px) / 2));
       border-bottom: 1px solid var(--border);
-      background: #0a0a0a;
+      background: var(--header-bg);
     }
 
     .brand {
@@ -45,7 +46,7 @@
 
     .brand img { width: 44px; height: 44px; object-fit: contain; }
     .brand-copy { min-width: 0; }
-    .brand-title { display: block; color: #fff; font-size: 1rem; font-weight: 700; }
+    .brand-title { display: block; color: var(--fg); font-size: 1rem; font-weight: 700; }
     .brand-subtitle { display: block; color: var(--muted); font-size: .75rem; }
 
     .header-links { display: flex; align-items: center; gap: 18px; }
@@ -66,24 +67,25 @@
     }
 
     .panel + .panel { margin-top: 24px; }
-    h1, h2, h3 { color: #fff; }
+    h1, h2, h3 { color: var(--fg); }
     h1 { margin-bottom: 8px; font-size: clamp(1.5rem, 3vw, 2rem); }
     h2 { margin-bottom: 8px; font-size: 1.25rem; }
     p { color: var(--muted); }
 
     .form-grid { display: grid; gap: 14px; margin-top: 22px; }
-    label { display: grid; gap: 6px; color: #eee; font-size: .9rem; }
+    label { display: grid; gap: 6px; color: var(--fg); font-size: .9rem; }
 
     input, textarea {
       width: 100%;
-      border: 1px solid #444;
+      border: 1px solid var(--border);
       border-radius: 6px;
       padding: 11px 12px;
-      background: #080808;
-      color: #fff;
+      background: var(--surface);
+      color: var(--fg);
       font: inherit;
     }
 
+    input::placeholder, textarea::placeholder { color: var(--fg-muted); opacity: 1; }
     input:focus, textarea:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
     input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); }
     input[type="file"] { padding: 8px; }
@@ -98,7 +100,7 @@
       border-radius: 6px;
       padding: 10px 16px;
       background: var(--gold);
-      color: #000;
+      color: var(--on-accent);
       font: inherit;
       font-weight: 600;
       text-decoration: none;
@@ -127,7 +129,7 @@
       flex: 0 0 88px;
       border: 2px solid var(--gold);
       border-radius: 50%;
-      background: #000;
+      background: var(--bg);
       object-fit: cover;
     }
 
@@ -138,9 +140,9 @@
       margin: 20px 0;
     }
 
-    .summary-card { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: #080808; }
+    .summary-card { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
     .summary-value { color: var(--gold); font-size: 1.4rem; font-weight: 700; }
-    .progress-track { height: 8px; overflow: hidden; border-radius: 8px; background: #333; }
+    .progress-track { height: 8px; overflow: hidden; border-radius: 8px; background: var(--surface-2); }
     .progress-fill { width: 0; height: 100%; background: var(--gold); transition: width .2s ease; }
 
     .reading-list { display: grid; gap: 8px; margin-top: 18px; }
@@ -151,10 +153,10 @@
       padding: 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #080808;
+      background: var(--surface);
     }
 
-    .reading-item a { flex: 1; color: #fff; text-decoration: none; }
+    .reading-item a { flex: 1; color: var(--fg); text-decoration: none; }
     .reading-item a:hover { color: var(--gold); }
     .reading-item small { color: var(--muted); }
 
@@ -174,9 +176,18 @@
       main { width: min(100% - 36px, 1040px); }
       .panel { padding: 18px; }
     }
+
+    :root[data-theme="light"] { color-scheme: light; --gold: #8a6d00; --surface: #ffffff; --border: #d8d2c4; --muted: #5a5a5a; }
   </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="../theme.css" />
 </head>
 <body>
+  <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar)" title="Tema escuro (clique para alternar)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
   <header class="profile-header">
     <a class="brand" href="index.html" aria-label="Voltar ao OQCAT">
       <img src="../imagens/logo1.png" alt="">
@@ -572,5 +583,6 @@
     initializeProfile();
   </script>
     <script src="search-target.js"></script>
+    <script src="../assets/js/theme.js"></script>
 </body>
 </html>

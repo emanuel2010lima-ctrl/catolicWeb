@@ -5,11 +5,11 @@
    margin: 0;
    padding: 0;
    box-sizing: border-box;
-   color: white;
 }
 
 body {
-    background-color: black;
+    background-color: var(--bg);
+    color: var(--fg);
 }
 
 .btn-default {
@@ -17,18 +17,18 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #efc200;
+    background-color: var(--accent);
     border-radius: 40px;
     padding: 10px 14px;
     font-weight: 700;
     transition: background-color .3s ease;
-    color: black;
+    color: var(--on-accent);
     text-decoration: none;
 }
 
 .btn-default:hover {
-    background-color: white;
-    color: #efc200; 
+    background-color: var(--fg);
+    color: var(--accent); 
 }
 
 
@@ -38,7 +38,7 @@ header{
     padding: 8px 8%;
     position: sticky;
     top: 0;
-    background-color: black;
+    background-color: var(--header-bg);
 }
 
 #navbar {
@@ -57,17 +57,17 @@ header{
 
 .nav-item a {
     text-decoration: none;
-    color: white;
+    color: var(--fg);
     font-weight: 600;
 }
 
 .nav-item a:hover {
-    color: #efc200;
-    border-bottom: 3px solid #efc200;
+    color: var(--accent);
+    border-bottom: 3px solid var(--accent);
 }
 
 .nav-item.active a {
-    border-bottom: 3px solid #efc200;
+    border-bottom: 3px solid var(--accent);
 }
 
 
@@ -91,7 +91,7 @@ header{
         background-color: transparent;
         font-size: 1.6rem;
         cursor: pointer;
-        color: white;
+        color: var(--fg);
     }
 
     #mobile_menu.active {
@@ -170,15 +170,15 @@ header{
     padding: 10px 14px;
     font-weight: 700;
     transition: background-color .3s ease;
-    color: #efc200;
-    border: solid 2px  #efc200;
+    color: var(--accent);
+    border: solid 2px  var(--accent);
     text-decoration: none;
 }
 
 .phone-btn:hover {
     background-color: transparent;
-    color: white; 
-    border: solid 2px  white;
+    color: var(--fg); 
+    border: solid 2px  var(--fg);
 }
 
 #phone_button {
@@ -356,7 +356,7 @@ header{
 /* sobre-nos */
 
 #sobre-nos {
-    background-color: #1f1f1f;
+    background-color: var(--surface);
 }
 
 .text {
@@ -404,11 +404,11 @@ header{
     justify-content: center;
     width: 35px;
     height: 30px;
-    background-color: #efc200;
+    background-color: var(--accent);
     font-size: 1.25rem;
     border-radius: 10px;
     text-decoration: none;
-    color: var(--color-neutral-1);
+    color: var(--on-accent);
     box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
     transition: box-shadow .3s ease;
     margin: 0 10px;
@@ -416,7 +416,7 @@ header{
 
 #social-media-buttons a:hover {
     box-shadow: 0px 0px 12px 8px rgba(0, 0, 0, 0.1);
-    background-color:  #1f1f1f;
+    background-color: var(--surface);
 
 }
 
@@ -425,7 +425,7 @@ header{
 }
 
 #direitos a:hover {
-    color: #efc200;
+    color: var(--accent);
     text-decoration: line;
 }
 

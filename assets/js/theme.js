@@ -37,7 +37,7 @@
     }
     updateMeta(theme);
 
-    var buttons = document.querySelectorAll('#theme-toggle');
+    var buttons = document.querySelectorAll('.theme-toggle');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('data-mode', theme);
       buttons[i].setAttribute('aria-label', LABELS[theme]);
@@ -70,7 +70,7 @@
   function init() {
     apply(getMode());
 
-    var buttons = document.querySelectorAll('#theme-toggle');
+    var buttons = document.querySelectorAll('.theme-toggle');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener('click', cycle);
     }

@@ -76,17 +76,17 @@
     .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
     .day-picker summary { cursor: pointer; list-style: none; }
     .day-picker summary::-webkit-details-marker { display: none; }
-
     @media (max-width: 640px) {
       .cic-dashboard-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-      #app-screen > header { padding: 12px; gap: 10px; }
+      #app-screen > header { padding: 12px; gap: 10px; flex-wrap: wrap; }
       #app-screen > header > div:first-child { min-width: 0; flex: 1 1 auto; gap: 8px; }
       #app-screen > header > div:first-child > img { width: 40px; height: 40px; flex: 0 0 40px; }
       #app-screen > header > div:first-child h1 { font-size: 1rem; line-height: 1.2; }
       #app-screen > header > div:first-child p { display: none; }
-      #app-screen > header > div:last-child { flex: 0 0 auto; gap: 8px; }
+      #app-screen > header > div:last-child { flex: 1 1 100%; justify-content: flex-end; gap: 8px; }
       #app-screen > header .profile-link img { width: 32px; height: 32px; }
       #app-screen > header button { flex: 0 0 auto; padding: 6px 9px; font-size: .7rem; }
+      #app-screen > header .theme-toggle { width: 36px; height: 36px; padding: 0; }
     }
 
     #app-screen > nav {
@@ -129,18 +129,24 @@
     [data-theme="light"] #app-screen [class~="bg-amber-50/70"] { background-color: var(--surface-2); }
     [data-theme="light"] #app-screen .border-gray-200,
     [data-theme="light"] #app-screen > nav { border-color: var(--border); }
-    [data-theme="light"] .schedule-form-control { background: var(--surface); border-color: var(--border); }  </style>
+    [data-theme="light"] .schedule-form-control { background: var(--surface); border-color: var(--border); }
+    [data-theme="light"] #app-screen > header { color: var(--fg); }
+    [data-theme="light"] #app-screen > header .text-white { color: var(--fg); }
+    [data-theme="light"] #app-screen > header .text-gray-300,
+    [data-theme="light"] #app-screen .text-gray-300,
+    [data-theme="light"] #app-screen .text-gray-400 { color: var(--fg-muted); }
+    [data-theme="light"] #app-screen .day-picker { background-color: var(--surface-2); border-color: var(--border); }
+  </style>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
     <link rel="stylesheet" href="../theme.css" />
 </head>
 <body class="min-h-screen flex flex-col">
-  <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
-          <i class="fa-solid fa-sun" aria-hidden="true"></i>
-          <i class="fa-solid fa-moon" aria-hidden="true"></i>
-        </button>
-
   <!-- TELA DE LOGIN / CADASTRO -->
   <div id="auth-screen" class="flex-1 flex items-center justify-center p-4">
+    <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+      <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
     <div class="bg-white p-8 rounded-lg shadow-lg border-2 gold-border max-w-md w-full text-center">
       <a href="index.html" aria-label="Voltar à página inicial"><img class="ordo-logo" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
       <h1 id="auth-title" class="text-2xl font-bold text-gray-800 mb-1">Ordo Vitae</h1>
@@ -180,6 +186,10 @@
           <span id="profile-name" class="hidden sm:inline text-sm">Perfil</span>
         </a>
         <button onclick="handleLogout()" class="text-xs border border-yellow-400 text-yellow-300 px-3 py-1.5 rounded hover:bg-yellow-400 hover:text-gray-900 transition">Sair</button>
+        <button class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
       </div>
     </header>
     <p id="app-message" class="hidden text-sm" role="status" aria-live="polite"></p>

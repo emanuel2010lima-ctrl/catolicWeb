@@ -1349,8 +1349,85 @@
         const reflection = document.createElement('p');
         reflection.className = 'whitespace-pre-line text-sm leading-relaxed text-gray-300';
         reflection.textContent = highlight.reflection?.trim() || 'Nenhuma reflexão adicionada.';
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap gap-2';
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'rounded border border-yellow-600 px-3 py-2 text-sm font-semibold text-yellow-400 hover:bg-yellow-500/10';
+        editButton.textContent = 'Editar reflexão';
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'rounded border border-red-800 px-3 py-2 text-sm text-red-300 hover:bg-red-900/30';
+        deleteButton.textContent = 'Excluir grifo';
+        const editForm = document.createElement('form');
+        editForm.className = 'hidden w-full space-y-2';
+        const reflectionInput = document.createElement('textarea');
+        reflectionInput.maxLength = 2000;
+        reflectionInput.rows = 4;
+        reflectionInput.className = 'w-full rounded border border-gray-600 bg-black p-3 text-sm text-white';
+        reflectionInput.placeholder = 'Escreva uma reflexão sobre este trecho...';
+        reflectionInput.value = highlight.reflection || '';
+        const formActions = document.createElement('div');
+        formActions.className = 'flex gap-2';
+        const saveButton = document.createElement('button');
+        saveButton.type = 'submit';
+        saveButton.className = 'rounded bg-yellow-500 px-3 py-2 text-sm font-semibold text-black';
+        saveButton.textContent = 'Salvar reflexão';
+        const cancelButton = document.createElement('button');
+        cancelButton.type = 'button';
+        cancelButton.className = 'rounded border border-gray-600 px-3 py-2 text-sm';
+        cancelButton.textContent = 'Cancelar';
+        formActions.append(saveButton, cancelButton);
+        editForm.append(reflectionInput, formActions);
+        actions.append(editButton, deleteButton);
+        card.append(source, quoteTitle, quote, reflectionTitle, reflection, actions, editForm);
 
-        card.append(source, quoteTitle, quote, reflectionTitle, reflection);
+        editButton.addEventListener('click', () => {
+          reflectionInput.value = highlight.reflection || '';
+          editForm.classList.remove('hidden');
+          editButton.classList.add('hidden');
+          reflectionInput.focus();
+        });
+        cancelButton.addEventListener('click', () => {
+          editForm.classList.add('hidden');
+          editButton.classList.remove('hidden');
+        });
+        editForm.addEventListener('submit', async event => {
+          event.preventDefault();
+          saveButton.disabled = true;
+          const updatedReflection = reflectionInput.value.trim();
+          const { error: updateError } = await supabaseClient
+            .from('study_highlights')
+            .update({ reflection: updatedReflection })
+            .eq('id', highlight.id)
+            .eq('user_id', currentUser.id);
+          saveButton.disabled = false;
+          if (updateError) {
+            showAppMessage(`Não foi possível atualizar a reflexão. ${updateError.message}`);
+            return;
+          }
+          highlight.reflection = updatedReflection;
+          reflection.textContent = updatedReflection || 'Nenhuma reflexão adicionada.';
+          editForm.classList.add('hidden');
+          editButton.classList.remove('hidden');
+          showAppMessage('Reflexão atualizada.', 'success');
+        });
+        deleteButton.addEventListener('click', async () => {
+          deleteButton.disabled = true;
+          const { error: deleteError } = await supabaseClient
+            .from('study_highlights')
+            .delete()
+            .eq('id', highlight.id)
+            .eq('user_id', currentUser.id);
+          deleteButton.disabled = false;
+          if (deleteError) {
+            showAppMessage(`Não foi possível excluir o grifo. ${deleteError.message}`);
+            return;
+          }
+          card.remove();
+          empty.classList.toggle('hidden', list.children.length > 0);
+          showAppMessage('Grifo excluído.', 'success');
+        });
         list.append(card);
       });
     }

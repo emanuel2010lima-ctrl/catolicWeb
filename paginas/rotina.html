@@ -362,6 +362,15 @@
         </div>
         <p id="notes-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há anotações salvas.</p>
         <div id="notes-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        <section class="space-y-3 border-t border-gray-700 pt-6" aria-labelledby="study-highlights-heading">
+          <div>
+            <h2 id="study-highlights-heading" class="text-lg font-bold">Grifos e reflexões do modo estudo</h2>
+            <p class="mt-1 text-sm text-gray-400">Trechos que você grifou nas páginas de estudo e as reflexões salvas em cada um.</p>
+          </div>
+          <p id="study-highlights-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há grifos salvos.</p>
+          <p id="study-highlights-error" class="hidden rounded-lg border border-red-800 p-4 text-sm text-red-300" role="status"></p>
+          <div id="study-highlights-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
       </section>
 
     </main>
@@ -602,6 +611,7 @@
       if (tab === 'catecismo') renderCicDay();
       if (tab === 'biblia') renderBibleDay();
       if (tab === 'rotina' || tab === 'semanal') loadSchedule();
+      if (tab === 'notas') { loadNotes(); loadStudyHighlights(); }
     }
 
     // CARREGAR DADOS
@@ -610,6 +620,7 @@
       await loadPrayers();
       await loadSchedule();
       await loadNotes();
+      await loadStudyHighlights();
       await loadBiblePlan();
       await loadBibleProgress();
       await loadCicProgress();
@@ -1294,6 +1305,56 @@
       document.getElementById('note-delete-selected').disabled = !selectedNoteId;
     }
 
+    async function loadStudyHighlights() {
+      const list = document.getElementById('study-highlights-list');
+      const empty = document.getElementById('study-highlights-empty');
+      const message = document.getElementById('study-highlights-error');
+      list.replaceChildren();
+      empty.classList.add('hidden');
+      message.classList.add('hidden');
+      const { data, error } = await supabaseClient
+        .from('study_highlights')
+        .select('id,page_path,quote,reflection,created_at')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (error) {
+        message.textContent = `Não foi possível carregar os grifos. ${error.message}`;
+        message.classList.remove('hidden');
+        return;
+      }
+      const highlights = data || [];
+      empty.classList.toggle('hidden', highlights.length > 0);
+      highlights.forEach(highlight => {
+        const card = document.createElement('article');
+        card.className = 'space-y-3 rounded-lg border border-gray-700 bg-neutral-900 p-5';
+
+        const source = document.createElement('a');
+        const sourceUrl = new URL(highlight.page_path, window.location.origin);
+        source.href = sourceUrl.origin === window.location.origin ? sourceUrl.href : '#';
+        source.className = 'text-sm font-semibold text-yellow-400 underline';
+        const pageName = decodeURIComponent(sourceUrl.pathname.split('/').pop() || 'Página de estudo')
+          .replace(/\.html?$/i, '').replace(/[-_]/g, ' ');
+        source.textContent = `Abrir: ${pageName}`;
+
+        const quoteTitle = document.createElement('h3');
+        quoteTitle.className = 'text-xs font-bold uppercase tracking-wide text-gray-400';
+        quoteTitle.textContent = 'Trecho grifado';
+        const quote = document.createElement('blockquote');
+        quote.className = 'border-l-2 border-yellow-500 pl-3 text-sm italic leading-relaxed text-gray-200 whitespace-pre-line';
+        quote.textContent = `“${highlight.quote}”`;
+
+        const reflectionTitle = document.createElement('h3');
+        reflectionTitle.className = 'text-xs font-bold uppercase tracking-wide text-gray-400';
+        reflectionTitle.textContent = 'Reflexão';
+        const reflection = document.createElement('p');
+        reflection.className = 'whitespace-pre-line text-sm leading-relaxed text-gray-300';
+        reflection.textContent = highlight.reflection?.trim() || 'Nenhuma reflexão adicionada.';
+
+        card.append(source, quoteTitle, quote, reflectionTitle, reflection);
+        list.append(card);
+      });
+    }
+
     function selectNote(note) {
       selectedNoteId = note?.id || null;
       if (note) {
@@ -1370,6 +1431,5 @@
   </script>
     <script src="search-target.js"></script>
     <script src="../assets/js/theme.js"></script>
-    <script src="modo-estudo.js"></script>
 </body>
 </html>

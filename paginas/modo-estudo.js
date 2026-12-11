@@ -1,6 +1,7 @@
 (() => {
   const client = window.catolicWebSupabase;
   if (!client || document.body.dataset.studyModeReady) return;
+  if (location.pathname.replace(/\/$/, '').endsWith('/rotina.html')) return;
   document.body.dataset.studyModeReady = 'true';
 
   const prayer = 'Criador inefável, que, em meio aos tesouros de Vossa Sabedoria, elegestes três hierarquias de anjos e as dispusestes em uma ordem admirável acima dos Céus, que dispusestes com tanta beleza as partes do universo; Vós, a quem chamamos a verdadeira Fonte de Luz e de Sabedoria, e o Princípio supereminente, dignai-vos derramar sobre as trevas de minha inteligência um raio de Vossa clareza. Afastai para longe de mim a dupla obscuridade na qual nasci: o pecado e a ignorância.\n\nVós, que tornais eloquente a língua das criancinhas, modelai minha palavra e derramai nos meus lábios a graça de Vossa bênção. Dai-me a penetração da inteligência, a faculdade de lembrar-me, o método e a facilidade do estudo, a profundidade na interpretação e uma graça abundante de expressão. Fortificai meu estudo, dirigi o seu curso, aperfeiçoai o seu fim, Vós que sois verdadeiro Deus e verdadeiro homem, e que viveis nos séculos dos séculos. Amém.';
@@ -16,6 +17,8 @@
     #study-selection-preview{max-height:86px;overflow:auto;margin:14px 0;padding:10px 12px;border-left:3px solid var(--accent);border-radius:4px 10px 10px 4px;background:var(--surface-2);color:var(--fg-muted);font:italic 13px/1.45 Georgia,serif}
     .study-actions{display:flex;flex-wrap:wrap;gap:8px}#study-panel button,#study-prayer button,#study-highlight-menu button{border:1px solid var(--accent);border-radius:10px;padding:9px 12px;background:var(--accent);color:var(--on-accent);font:600 13px system-ui;cursor:pointer}
     #study-panel button.secondary,#study-highlight-menu button.secondary{background:transparent;color:var(--accent)}
+    .study-login-link{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;padding:8px 12px;border-radius:9px;background:var(--accent);color:var(--on-accent)!important;font:600 13px system-ui;text-decoration:none}
+    .study-login-link:hover{filter:brightness(1.12);text-decoration:none}
     #study-note-composer,#study-highlight-form{display:grid;gap:9px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
     #study-panel input,#study-panel textarea,#study-highlight-menu input,#study-highlight-menu textarea{box-sizing:border-box;width:100%;border:1px solid var(--input-border);border-radius:10px;padding:10px 12px;background:var(--input-bg);color:var(--fg);font:14px/1.5 system-ui}
     #study-panel textarea,#study-highlight-menu textarea{min-height:90px;resize:vertical}#study-status,#study-highlight-status{min-height:1.3em;font-size:12px}
@@ -34,7 +37,7 @@
   document.head.append(style);
 
   const toggle = document.createElement('button');
-  toggle.id = 'study-toggle'; toggle.type = 'button'; toggle.title = 'Ativar modo estudo'; toggle.setAttribute('aria-label', toggle.title); toggle.setAttribute('aria-pressed', 'false'); toggle.textContent = '✎';
+  toggle.id = 'study-toggle'; toggle.type = 'button'; toggle.title = 'Ativar modo estudo'; toggle.setAttribute('aria-label', toggle.title); toggle.setAttribute('aria-pressed', 'false'); toggle.textContent = '📚';
   const panel = document.createElement('section'); panel.id = 'study-panel'; panel.hidden = true;
   panel.innerHTML = '<strong>Modo estudo</strong><p>Selecione um trecho para grifar ou registrar uma reflexão.</p><blockquote id="study-selection-preview">Selecione um trecho do texto.</blockquote><div class="study-actions"><button type="button" id="study-highlight-action">✦ Grifar seleção</button><button type="button" class="secondary" id="study-note-action">✎ Anotar</button><button type="button" class="secondary" id="study-prayer-action">Oração de Santo Tomás</button></div><form id="study-note-composer" hidden><input id="study-note-title" maxlength="100" placeholder="Título da anotação" aria-label="Título da anotação"><textarea id="study-note-content" required maxlength="5000" placeholder="Escreva sua reflexão..." aria-label="Texto da anotação"></textarea><div class="study-actions"><button type="submit">Salvar anotação</button><button type="button" class="secondary" id="study-note-cancel">Cancelar</button></div></form><p id="study-status" role="status" aria-live="polite"></p>';
   const prayerModal = document.createElement('div'); prayerModal.id = 'study-prayer'; prayerModal.hidden = true;
@@ -52,6 +55,13 @@
   const status = panel.querySelector('#study-status'), preview = panel.querySelector('#study-selection-preview');
   const composer = panel.querySelector('#study-note-composer');
   const menuForm = menu.querySelector('#study-highlight-form'), menuStatus = menu.querySelector('#study-highlight-status');
+
+  function showLoginPrompt(message) {
+    status.replaceChildren(document.createTextNode(message + ' '));
+    const link = document.createElement('a');
+    link.className = 'study-login-link'; link.href = 'perfil.html'; link.textContent = 'Ir para o login';
+    status.append(link);
+  }
 
   function textNodes() {
     const walker = document.createTreeWalker(root(), NodeFilter.SHOW_TEXT, { acceptNode(node) {
@@ -140,7 +150,7 @@
   toggle.addEventListener('click', () => setActive(!active));
   panel.querySelector('#study-prayer-action').addEventListener('click', () => { prayerModal.hidden = false; });
   panel.querySelector('#study-highlight-action').addEventListener('click', async () => {
-    if (!user) { status.textContent = 'Entre na sua conta para salvar seus grifos.'; return; }
+    if (!user) { showLoginPrompt('Entre na sua conta para salvar seus grifos.'); return; }
     const selected = getSelection() || pendingSelection;
     if (!selected) { status.textContent = 'Selecione um trecho do texto primeiro.'; return; }
     const { error } = await client.from('study_highlights').insert([{ user_id: user.id, page_path: pagePath, ...selected }]);
@@ -148,12 +158,12 @@
     pendingSelection = null; window.getSelection()?.removeAllRanges(); status.textContent = 'Grifo salvo. Clique nele para editar, refletir ou excluir.'; await refreshHighlights();
   });
   panel.querySelector('#study-note-action').addEventListener('click', () => {
-    if (!user) { status.textContent = 'Entre na sua conta para salvar anotações.'; return; }
+    if (!user) { showLoginPrompt('Entre na sua conta para salvar anotações.'); return; }
     composer.hidden = false; panel.querySelector('#study-note-title').focus();
   });
   panel.querySelector('#study-note-cancel').addEventListener('click', () => { composer.reset(); composer.hidden = true; });
   composer.addEventListener('submit', async event => {
-    event.preventDefault(); if (!user) return;
+    event.preventDefault(); if (!user) { showLoginPrompt('Entre na sua conta para salvar anotações.'); return; }
     const selected = getSelection() || pendingSelection, title = panel.querySelector('#study-note-title').value.trim(), content = panel.querySelector('#study-note-content').value.trim();
     const noteContent = selected ? `> ${selected.quote}\n\n${content}\n\nFonte: ${pagePath}` : content;
     const { error } = await client.from('notes').insert([{ user_id: user.id, title, content: noteContent }]);

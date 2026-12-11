@@ -14,12 +14,50 @@ body::after {
     animation: content-page-shine 8s cubic-bezier(.65, 0, .35, 1) 1 both;
 }
 
+body.home-page::after {
+    display: none;
+}
+
 .feature-card {
     isolation: isolate;
+    background-color: var(--surface);
     transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
 }
 
-.feature-card::before {
+/* No index, os cards precisam cobrir a imagem e manter o fundo opaco ao subir. */
+.home-page .feature-card:hover,
+.home-page .feature-card:focus-within,
+.home-page .feature-card:active {
+    z-index: 4;
+}
+
+/* O banner conserva a mesma imagem nos dois temas e recebe reflexo dourado no hover. */
+.home-page .home-banner {
+    background-color: #000;
+    background-blend-mode: normal;
+    filter: none;
+}
+
+.home-page .home-banner > div {
+    background-color: transparent !important;
+    background-image: none !important;
+    text-shadow: none;
+}
+
+.home-page .home-banner::before {
+    display: block;
+    background: linear-gradient(100deg, transparent 20%, rgba(218, 165, 32, .08) 38%, rgba(255, 215, 90, .48) 50%, rgba(218, 165, 32, .14) 62%, transparent 80%);
+}
+
+.bgs {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
+}
+
+.feature-card::before,
+.bgs::before {
     content: "";
     position: absolute;
     z-index: 3;
@@ -36,12 +74,23 @@ body::after {
 .feature-card:focus-within,
 .feature-card:active {
     transform: translateY(-6px);
+    z-index: 2;
     box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2) !important;
+}
+
+.bgs:hover,
+.bgs:focus-within,
+.bgs:active {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2);
 }
 
 .feature-card:hover::before,
 .feature-card:focus-within::before,
-.feature-card:active::before {
+.feature-card:active::before,
+.bgs:hover::before,
+.bgs:focus-within::before,
+.bgs:active::before {
     animation: feature-card-reflection 1.15s cubic-bezier(.65, 0, .35, 1) both;
 }
 
@@ -64,9 +113,19 @@ body::after {
     }
 }
 
-/* No tema claro a faixa é bem mais sutil para não ofuscar o texto */
-[data-theme="light"] body::after,
-[data-theme="light"] .feature-card::before {
+/* No tema claro, os reflexos ficam dourados e discretos. */
+[data-theme="light"] body:not(.home-page)::after {
     opacity: 0.35;
+}
+
+[data-theme="light"] .feature-card::before,
+[data-theme="light"] .bgs::before {
+    opacity: 0.7;
+    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .04) 30%, rgba(218, 165, 32, .24) 50%, rgba(218, 165, 32, .06) 70%, transparent);
+}
+
+[data-theme="light"] .home-page .home-banner::before {
+    opacity: 1;
+    background: linear-gradient(100deg, transparent 20%, rgba(218, 165, 32, .08) 38%, rgba(255, 215, 90, .48) 50%, rgba(218, 165, 32, .14) 62%, transparent 80%);
 }
 

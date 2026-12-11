@@ -70,11 +70,15 @@ body {
   color: var(--on-accent) !important;
 }
 
-/* Banner com imagem: no tema claro precisa de um véu para manter contraste */
-[data-theme="light"] .bgs > div {
-  background-color: transparent;
-  background-image: linear-gradient(90deg, rgba(247, 245, 239, 0.82) 0%, rgba(247, 245, 239, 0.68) 34%, rgba(247, 245, 239, 0.12) 70%, rgba(247, 245, 239, 0) 100%);
-  text-shadow: 0 1px 3px rgba(247, 245, 239, 0.95), 0 0 8px rgba(247, 245, 239, 0.75);
+/* Mantém o texto do banner inicial legível sem cobrir a imagem no tema claro. */
+[data-theme="light"] .bgs.home-banner h1,
+[data-theme="light"] .bgs.home-banner p {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+[data-theme="light"] .bgs.home-banner h1 span {
+  color: #efc200 !important;
 }
 
 /* Cartões que permanecem escuros nos dois temas precisam de texto claro */

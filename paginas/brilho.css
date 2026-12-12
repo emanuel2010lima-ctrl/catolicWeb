@@ -14,10 +14,6 @@ body::after {
     animation: content-page-shine 8s cubic-bezier(.65, 0, .35, 1) 1 both;
 }
 
-body.home-page::after {
-    display: none;
-}
-
 .feature-card {
     isolation: isolate;
     background-color: var(--surface);

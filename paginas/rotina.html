@@ -76,6 +76,10 @@
     .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
     .day-picker summary { cursor: pointer; list-style: none; }
     .day-picker summary::-webkit-details-marker { display: none; }
+    #eucaristia-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--site-gold); background: #171717; color: var(--site-gold); box-shadow: 0 8px 28px #0009; font-size: 1.35rem; }
+    #eucaristia-window { position: fixed; right: 22px; bottom: 92px; z-index: 80; width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 120px)); background: var(--site-surface); border: 1px solid var(--site-gold); border-radius: 14px; box-shadow: 0 12px 40px #000b; overflow: hidden; }
+    #eucaristia-window iframe { width: 100%; height: calc(100% - 48px); border: 0; background: white; }
+    @media (max-width: 640px) { #eucaristia-launcher { right: 14px; bottom: 14px; } #eucaristia-window { right: 10px; bottom: 82px; } }
     @media (max-width: 640px) {
       .cic-dashboard-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       #app-screen > header { padding: 12px; gap: 10px; flex-wrap: wrap; }
@@ -169,6 +173,11 @@
 
   <!-- PAINEL PRINCIPAL -->
   <div id="app-screen" class="hidden flex-1 flex flex-col">
+    <button id="eucaristia-launcher" type="button" aria-label="Abrir EUCARIST IA" aria-expanded="false" title="Pergunte à EUCARIST IA sobre o Ordo Vitae"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>
+    <section id="eucaristia-window" class="hidden" role="dialog" aria-label="EUCARIST IA — pesquisa do Ordo Vitae">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-yellow-600/40"><div><strong class="text-yellow-800">EUCARIST IA</strong><p class="text-xs text-gray-500">Pergunte sobre rotina, Catecismo, Bíblia e orações do Ordo Vitae.</p></div><button id="eucaristia-close" type="button" class="px-2 py-1 rounded border" aria-label="Fechar EUCARIST IA">Fechar</button></div>
+      <iframe src="https://ia-catolica.vercel.app/" title="EUCARIST IA para pesquisar o conteúdo do Ordo Vitae" loading="lazy"></iframe>
+    </section>
     <!-- Cabeçalho -->
     <header class="bg-marian text-white py-4 px-6 shadow-md border-b-4 gold-border flex justify-between items-center">
       <div class="flex items-center gap-3">
@@ -1096,7 +1105,7 @@
           <button onclick="toggleBibleDone(${day}, ${!isDone})" class="px-4 py-2 rounded text-sm font-semibold ${isDone ? 'bg-green-700 text-white' : 'border border-yellow-700 text-yellow-900'}">${isDone ? 'Conclu\u00eddo' : 'Marcar como Lido'}</button>
         </div>
         <div class="flex flex-wrap gap-2">${dayReadings}</div>
-        <p class="mt-3 text-sm text-gray-600">Cada livro abre no capitulo correspondente da tradu\u00e7\u00e3o cat\u00f3lica de Matos Soares.</p>`;
+        <p class="mt-3 text-sm text-gray-600">Selecione um livro e cap\u00edtulo para ler o texto completo da tradu\u00e7\u00e3o de Matos Soares nesta p\u00e1gina.</p>`;
       renderBibleDashboard();
     }
 
@@ -1148,6 +1157,41 @@
       }
     }
 
+    // Links oficiais do Vaticano: a página escolhida contém o parágrafo indicado.
+    const vaticanCatechismPages = [
+      [1, 25, 'prologo%201-25_po.html'],
+      [26, 49, 'p1s1c1_26-49_po.html'],
+      [50, 141, 'p1s1c2_50-141_po.html'],
+      [142, 184, 'p1s1c3_142-184_po.html'],
+      [185, 197, 'p1s2_185-197_po.html'],
+      [198, 421, 'p1s2c1_198-421_po.html'],
+      [422, 682, 'p1s2cap2_422-682_po.html'],
+      [683, 1065, 'p1s2cap3_683-1065_po.html'],
+      [1066, 1075, 'p2s1cap1_1066-1075_po.html'],
+      [1076, 1134, 'p2s1cap1_1076-1134_po.html'],
+      [1135, 1209, 'p2s1cap2_1135-1209_po.html'],
+      [1210, 1419, 'p2s2cap1_1210-1419_po.html'],
+      [1420, 1532, 'p2s2cap2_1420-1532_po.html'],
+      [1533, 1666, 'p2s2cap3_1533-1666_po.html'],
+      [1667, 1690, 'p2s2cap4_1667-1690_po.html'],
+      [1691, 1698, 'p3-intr_1691-1698_po.html'],
+      [1699, 1876, 'p3s1cap1_1699-1876_po.html'],
+      [1877, 1948, 'p3s1cap2_1877-1948_po.html'],
+      [1949, 2051, 'p3s1cap3_1949-2051_po.html'],
+      [2052, 2082, 'p3s2-intr_2052-2082_po.html'],
+      [2083, 2195, 'p3s2cap1_2083-2195_po.html'],
+      [2196, 2557, 'p3s2cap2_2196-2557_po.html'],
+      [2558, 2565, 'p4-intr_2558-2565_po.html'],
+      [2566, 2649, 'p4s1cap1_2566-2649_po.html'],
+      [2650, 2696, 'p4s1cap2_2650-2696_po.html'],
+      [2697, 2758, 'p4s1cap3_2697-2758_po.html'],
+      [2759, 2865, 'p4s2_2759-2865_po.html']
+    ];
+
+    function getVaticanParagraphPages(start, end) {
+      return vaticanCatechismPages.filter(([first, last]) => end >= first && start <= last);
+    }
+
     // CATECISMO EM 1 ANO + INTERDISCIPLINARIDADE
     async function renderCicDay() {
       const input = document.getElementById('cic-day-input');
@@ -1160,6 +1204,7 @@
 
       const block = cicInterdisciplinaryMap.find(b => day >= b.startDay && day <= b.endDay) || cicInterdisciplinaryMap[0];
       const isDone = cicCompletedDays.has(day);
+      const vaticanPages = getVaticanParagraphPages(startP, endP);
 
       document.getElementById('cic-card').innerHTML = `
         <div class="flex justify-between items-center border-b border-yellow-600/30 pb-3 mb-4">
@@ -1172,6 +1217,13 @@
             ${isDone ? '✓ Concluído' : 'Marcar como Lido'}
           </button>
         </div>
+        <div class="flex flex-wrap gap-2 mb-2">${vaticanPages.map(([first, last, file]) => {
+          const pageStart = Math.max(startP, first);
+          const pageEnd = Math.min(endP, last);
+          const url = `https://www.vatican.va/archive/cathechism_po/index_new/${file}#${pageStart}`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded border border-yellow-700 px-4 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" aria-label="Abrir os parágrafos ${pageStart} a ${pageEnd} no site do Vaticano; você será redirecionado">Ler §§ ${pageStart}–${pageEnd} no Vaticano ↗</a>`;
+        }).join('')}</div>
+        <p class="mb-5 text-xs text-gray-500">VocÃª serÃ¡ redirecionado Ã  pÃ¡gina oficial do Vaticano que contÃ©m cada trecho.</p>
         <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">📚 Conteúdos Interdisciplinares Necessários para Compreensão:</h4>
         <div class="space-y-3">
           ${block.interdisciplinary.map(item => `
@@ -1502,6 +1554,16 @@
       });
     }
 
+    const aiLauncher = document.getElementById('eucaristia-launcher');
+    const aiWindow = document.getElementById('eucaristia-window');
+    const closeAi = () => { aiWindow.classList.add('hidden'); aiLauncher.setAttribute('aria-expanded', 'false'); };
+    aiLauncher.addEventListener('click', () => {
+      const opening = aiWindow.classList.contains('hidden');
+      aiWindow.classList.toggle('hidden', !opening);
+      aiLauncher.setAttribute('aria-expanded', String(opening));
+    });
+    document.getElementById('eucaristia-close').addEventListener('click', closeAi);
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAi(); });
     document.getElementById('schedule-list').addEventListener('change', updateScheduleCompletion);
     document.getElementById('schedule-edit-form').addEventListener('submit', saveEditedScheduleItem);
     checkSession();

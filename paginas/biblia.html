@@ -125,6 +125,24 @@
       .bible-search-result-text { display: block; color: #dedbd0; line-height: 1.55; }
       #bible-search-status { color: #c9c5b8; font-size: .875rem; padding: .5rem .15rem; }
       #leitor-texto .bible-search-target { background: #3b310d; border-left: 3px solid #f0c928; border-radius: .25rem; padding: .55rem .65rem; scroll-margin: 1rem; }
+
+      /* Leitor da Bíblia: manter contraste nos dois temas. */
+      [data-theme="light"] .bible-search-input { background: var(--surface) !important; border-color: var(--border) !important; color: var(--fg) !important; }
+      [data-theme="light"] .bible-search-input::placeholder { color: var(--fg-muted); }
+      [data-theme="light"] .bible-search-result { background: var(--surface); color: var(--fg); border-color: var(--border); }
+      [data-theme="light"] .bible-search-result:hover,
+      [data-theme="light"] .bible-search-result:focus-visible { background: var(--surface-2); border-color: var(--accent); }
+      [data-theme="light"] .bible-search-result-reference,
+      [data-theme="light"] #leitor-texto .text-warning { color: var(--accent-strong) !important; }
+      [data-theme="light"] .bible-search-result-text,
+      [data-theme="light"] #bible-search-status { color: var(--fg-muted); }
+      [data-theme="light"] #leitor-texto { background: var(--surface) !important; color: var(--fg); border-color: var(--border) !important; }
+      [data-theme="light"] #leitor-texto hr { border-color: var(--border); }
+      [data-theme="light"] #leitor-texto .bible-search-target { background: #f3e8b8; border-left-color: var(--accent); }
+      [data-theme="light"] .btn-warning { --bs-btn-color: #fff; --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent-strong); --bs-btn-hover-border-color: var(--accent-strong); }
+      [data-theme="light"] .btn-outline-warning { --bs-btn-color: var(--accent-strong); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent); --bs-btn-hover-color: #fff; }
+      [data-theme="light"] .text-warning { color: var(--accent-strong) !important; }
+      [data-theme="light"] .text-secondary { color: var(--fg-muted) !important; }
     
     </style>
     <link rel="stylesheet" href="brilho.css">

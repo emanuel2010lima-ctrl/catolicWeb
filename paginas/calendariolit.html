@@ -47,6 +47,33 @@
         .roxo { border-top: 5px solid #6f42c1; }
         .branco { border-top: 5px solid #f8f9fa; }
         .vermelho { border-top: 5px solid #dc3545; }
+
+        [data-theme="light"] .cor-card {
+            background-color: var(--surface);
+            border-color: var(--border);
+            color: var(--fg);
+        }
+        [data-theme="light"] .cor-card.roxo { border-top-color: #6f42c1; }
+        [data-theme="light"] .cor-card.branco { border-top-color: #d8d2c4; }
+        [data-theme="light"] .cor-card h4,
+        [data-theme="light"] .text-warning { color: var(--accent-strong) !important; }
+        [data-theme="light"] .tempo-comum {
+            background: linear-gradient(145deg, #fffaff, #f1e8f6) !important;
+            border-color: #6f42c1 !important;
+            color: var(--fg);
+        }
+        [data-theme="light"] .tempo-comum h3 { color: #6f42c1 !important; }
+        [data-theme="light"] .tempo-comum p { color: #493653; }
+        [data-theme="light"] .calendario-cores { background: var(--surface) !important; color: var(--fg); }
+        [data-theme="light"] .table-dark {
+            --bs-table-color: var(--fg);
+            --bs-table-bg: var(--surface);
+            --bs-table-border-color: var(--border);
+            --bs-table-striped-bg: var(--surface-2);
+            --bs-table-striped-color: var(--fg);
+            --bs-table-hover-bg: var(--surface-2);
+            --bs-table-hover-color: var(--fg);
+        }
     </style>
     <link rel="stylesheet" href="brilho.css">
 </head>
@@ -277,9 +304,9 @@
     <div class="container">
         <div class="row mb-5 justify-content-center">
             <div class="col-md-8 text-center">
-                <div class="p-4 rounded-4" style="background: linear-gradient(145deg, #1a1a1a, #000); border: 1px solid #28a745;">
-                    <h3 style="color: #28a745;">Tempo Comum</h3>
-                    <p>Estamos no período de crescimento e esperança, simbolizado pela cor verde.</p>
+                <div class="tempo-comum p-4 rounded-4" style="background: linear-gradient(145deg, #1a1a1a, #000); border: 1px solid #6f42c1;">
+                    <h3 style="color: #6f42c1;">Advento</h3>
+                    <p>Estamos no período de espera e preparação para o Natal, simbolizado pela cor roxa reforçando a oração e penitência.</p>
                 </div>
             </div>
         </div>
@@ -314,7 +341,7 @@
             </div>
         </div>
 
-        <div class="mt-5 p-4 bg-dark rounded shadow">
+        <div class="calendario-cores mt-5 p-4 bg-dark rounded shadow">
             <h3 class="text-warning mb-4">As Cores e seus Significados</h3>
             <div class="table-responsive">
                 <table class="table table-dark table-hover border-secondary">

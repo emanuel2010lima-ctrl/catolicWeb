@@ -127,22 +127,34 @@
       #leitor-texto .bible-search-target { background: #3b310d; border-left: 3px solid #f0c928; border-radius: .25rem; padding: .55rem .65rem; scroll-margin: 1rem; }
 
       /* Leitor da Bíblia: manter contraste nos dois temas. */
-      [data-theme="light"] .bible-search-input { background: var(--surface) !important; border-color: var(--border) !important; color: var(--fg) !important; }
-      [data-theme="light"] .bible-search-input::placeholder { color: var(--fg-muted); }
-      [data-theme="light"] .bible-search-result { background: var(--surface); color: var(--fg); border-color: var(--border); }
+      [data-theme="light"] .bible-search-input { background: #fff7f5 !important; border-color: #d9a4a4 !important; color: #382326 !important; }
+      [data-theme="light"] .bible-search-input::placeholder { color: #85464d; }
+      [data-theme="light"] .bible-search-result { background: #fff7f5; color: #382326; border-color: #e4c3c0; }
       [data-theme="light"] .bible-search-result:hover,
-      [data-theme="light"] .bible-search-result:focus-visible { background: var(--surface-2); border-color: var(--accent); }
+      [data-theme="light"] .bible-search-result:focus-visible { background: #f9e5e3; border-color: #a83245; }
       [data-theme="light"] .bible-search-result-reference,
-      [data-theme="light"] #leitor-texto .text-warning { color: var(--accent-strong) !important; }
+      [data-theme="light"] #leitor-texto .text-warning { color: #9b263d !important; }
       [data-theme="light"] .bible-search-result-text,
-      [data-theme="light"] #bible-search-status { color: var(--fg-muted); }
-      [data-theme="light"] #leitor-texto { background: var(--surface) !important; color: var(--fg); border-color: var(--border) !important; }
-      [data-theme="light"] #leitor-texto hr { border-color: var(--border); }
-      [data-theme="light"] #leitor-texto .bible-search-target { background: #f3e8b8; border-left-color: var(--accent); }
-      [data-theme="light"] .btn-warning { --bs-btn-color: #fff; --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent-strong); --bs-btn-hover-border-color: var(--accent-strong); }
-      [data-theme="light"] .btn-outline-warning { --bs-btn-color: var(--accent-strong); --bs-btn-border-color: var(--accent); --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent); --bs-btn-hover-color: #fff; }
-      [data-theme="light"] .text-warning { color: var(--accent-strong) !important; }
-      [data-theme="light"] .text-secondary { color: var(--fg-muted) !important; }
+      [data-theme="light"] #bible-search-status { color: #754248; }
+      [data-theme="light"] #leitor-texto { background: #fff7f5 !important; color: #382326; border-color: #e4c3c0 !important; }
+      [data-theme="light"] #leitor-texto hr { border-color: #e4c3c0; }
+      [data-theme="light"] #leitor-texto .bible-search-target { background: #f9e5e3; border-left-color: #a83245; }
+      [data-theme="light"] .btn-warning,
+      [data-theme="light"] #carregar-capitulo,
+      [data-theme="light"] #proximo-capitulo { --bs-btn-color: #fff7f5; --bs-btn-bg: #a83245; --bs-btn-border-color: #a83245; --bs-btn-hover-bg: #812536; --bs-btn-hover-border-color: #812536; }
+      [data-theme="light"] .btn-outline-warning,
+      [data-theme="light"] #capitulo-anterior,
+      [data-theme="light"] #bible-search-form button { --bs-btn-color: #92283b; --bs-btn-border-color: #a83245; --bs-btn-hover-bg: #a83245; --bs-btn-hover-border-color: #a83245; --bs-btn-hover-color: #fff7f5; }
+      [data-theme="light"] #carregar-capitulo,
+      [data-theme="light"] #proximo-capitulo,
+      [data-theme="light"] #capitulo-anterior,
+      [data-theme="light"] #bible-search-form button { color: var(--bs-btn-color) !important; border-color: var(--bs-btn-border-color) !important; }
+      [data-theme="light"] #capitulo-anterior:hover,
+      [data-theme="light"] #bible-search-form button:hover { color: #fff7f5 !important; background: #a83245 !important; }
+      [data-theme="light"] .text-warning { color: #9b263d !important; }
+      [data-theme="light"] .text-secondary { color: #754248 !important; }
+      [data-theme="light"] .row > .col-md-8 > section.bg-dark { background: #fff0ee !important; color: #382326 !important; border: 1px solid #e4c3c0; }
+      [data-theme="light"] .row > .col-md-8 > section.bg-dark > p { color: #57343a; }
     
     </style>
     <link rel="stylesheet" href="brilho.css">
@@ -448,7 +460,7 @@
         </div>
         <form id="bible-search-form" class="row g-2 align-items-center mb-3" role="search">
           <div class="col"><label class="visually-hidden" for="bible-search-query">Buscar palavras na B&#237;blia</label><input id="bible-search-query" class="form-control bible-search-input" type="search" placeholder="Buscar palavra ou passagem" autocomplete="off"></div>
-          <div class="col-auto"><button class="btn btn-outline-warning" type="submit">Buscar na B&#237;blia</button></div>
+          <div class="col-auto d-flex gap-2"><button class="btn btn-outline-warning" type="submit">Buscar na B&#237;blia</button><button id="bible-search-clear" class="btn btn-outline-warning" type="button">Limpar</button></div>
         </form>
         <div id="bible-search-results" class="mb-3" aria-live="polite"></div>
         <div id="leitor-texto" class="p-3 rounded bg-black border border-secondary" style="min-height: 22rem; max-height: 65vh; overflow-y: auto; line-height: 1.8;" aria-live="polite">Carregando a B&#237;blia&#8230;</div>
@@ -502,6 +514,7 @@
   const searchForm = document.getElementById('bible-search-form');
   const searchInput = document.getElementById('bible-search-query');
   const searchResults = document.getElementById('bible-search-results');
+  const clearSearchButton = document.getElementById('bible-search-clear');
   let books = [];
   let allVerses = [];
   let vocabulary = new Set();
@@ -527,9 +540,10 @@
       previousButton.addEventListener('click', () => moveChapter(-1));
       nextButton.addEventListener('click', () => moveChapter(1));
       searchForm.addEventListener('submit', event => { event.preventDefault(); searchBible(searchInput.value); });
+      clearSearchButton.addEventListener('click', clearSearch);
       searchInput.addEventListener('input', () => {
         clearTimeout(searchTimer);
-        if (!searchInput.value.trim()) { searchResults.replaceChildren(); return; }
+        if (!searchInput.value.trim()) { clearSearch(); return; }
         searchResults.innerHTML = '<div id="bible-search-status" role="status">Pesquisando nas passagens…</div>';
         searchTimer = setTimeout(() => searchBible(searchInput.value), 220);
       });
@@ -672,6 +686,13 @@
       list.append(button);
     });
     searchResults.replaceChildren(heading, list);
+  }
+
+  function clearSearch() {
+    clearTimeout(searchTimer);
+    searchInput.value = '';
+    searchResults.replaceChildren();
+    reader.querySelectorAll('.bible-search-target').forEach(verse => verse.classList.remove('bible-search-target'));
   }
 
   initialize();

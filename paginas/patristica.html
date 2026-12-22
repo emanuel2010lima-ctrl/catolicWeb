@@ -484,6 +484,41 @@
       background-color: var(--accent-strong);
       color: var(--on-accent);
     }
+    #app .reader-dialog header.reader-title {
+      position: static;
+      top: auto;
+      z-index: auto;
+      width: auto;
+      background: transparent;
+    }
+    #app .library-app {font-size:14px;color:var(--foreground)}
+    #app .library-app .breadcrumb,
+    #app .library-app .catalog-guide,
+    #app .library-app .about-meta-summary summary {font-size:11px}
+    #app .library-app .hero-copy>p,
+    #app .library-app .volume-description p,
+    #app .library-app .about-dialog-panel p {font-size:14px}
+    #app .library-app .sources-section p {font-size:12px}
+    #app .library-app .collection-stats {font-size:11px}
+    #app .library-app .search-box input {font-size:12px}
+    #app .library-app .collection-tabs button,
+    #app .library-app .text-button,
+    #app .library-app .chapter-navigation>span {font-size:11px}
+    #app .library-app .primary-button {font-size:12px}
+    #app .library-app .book-info p,
+    #app .library-app .source-links small,
+    #app .library-app .list-book small,
+    #app .library-app .list-status,
+    #app .library-app .detail-status,
+    #app .library-app .rotation-control,
+    #app .library-app .reader-title p {font-size:10px}
+    #app .library-app .book-status {font-size:8px}
+    #app .library-app .copyright-note,
+    #app .library-app .footer-inner p,
+    #app .library-app .about-meta-content {font-size:10px}
+    #app .library-app .reader-text p {font-size:calc(1.2em + 2px)!important}
+    body #study-toggle {color:var(--accent-strong);border-color:var(--accent-strong)}
+    body #study-toggle svg {stroke-width:2.2}
   </style>
 </head>
 <body>
@@ -620,7 +655,7 @@
       </ul>
     </div>
   </header>
-  <div id="app"></div>
+  <div id="app" data-study-root></div>
   <script src="../js5.js"></script>
   <script src="../assets/js/theme.js"></script>
   <script>
@@ -1726,7 +1761,7 @@
               <div class="book-top"></div>
               <div class="book-spine">
                 <span class="spine-band"></span>
-                <span>${escapeHtml(book.title)}</span>
+                <span class="spine-title">${escapeHtml(book.title)}</span>
                 ${crossSvg()}
                 <span class="spine-band"></span>
               </div>
@@ -2191,6 +2226,7 @@
         `;
 
         bindEvents(selectedBook);
+        window.catolicWebStudyMode?.refresh();
       }
 
       function openBookById(bookId) {
@@ -2468,5 +2504,8 @@
       render();
     })();
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-client.js"></script>
+  <script src="modo-estudo.js"></script>
 </body>
 </html>

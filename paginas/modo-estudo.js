@@ -53,7 +53,7 @@
   const pagePath = location.pathname;
   const storageKey = id => `catolicWebStudyMode:${id}`;
   const prayerSeenKey = id => `catolicWebStudyPrayerSeen:${id}`;
-  const root = () => document.querySelector('main') || document.querySelector('article') || document.body;
+  const root = () => document.querySelector('[data-study-root]') || document.querySelector('main') || document.querySelector('article') || document.body;
   const status = panel.querySelector('#study-status'), preview = panel.querySelector('#study-selection-preview');
   const composer = panel.querySelector('#study-note-composer');
   const menuForm = menu.querySelector('#study-highlight-form'), menuStatus = menu.querySelector('#study-highlight-status');
@@ -148,6 +148,14 @@
       try { mark.append(range.extractContents()); range.insertNode(mark); } catch (_) { /* O restante da página continua utilizável */ }
     }
   }
+  let refreshTimer;
+  window.catolicWebStudyMode = {
+    refresh() {
+      if (!active) return;
+      window.clearTimeout(refreshTimer);
+      refreshTimer = window.setTimeout(refreshHighlights, 120);
+    }
+  };
 
   toggle.addEventListener('click', () => setActive(!active));
   panel.querySelector('#study-prayer-action').addEventListener('click', () => { prayerModal.hidden = false; });

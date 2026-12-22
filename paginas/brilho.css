@@ -20,6 +20,12 @@ body::after {
     transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
 }
 
+.feature-card-church,
+.feature-card-baptism {
+    height: auto;
+    min-height: 250px;
+}
+
 /* No index, os cards precisam cobrir a imagem e manter o fundo opaco ao subir. */
 .home-page .feature-card:hover,
 .home-page .feature-card:focus-within,

@@ -20,7 +20,9 @@
 
         :root {
             color-scheme: dark;
-            --gold: #efc200;
+            --gold: #d4af37;
+            --gold-light: #edd27b;
+            --gold-old: #b8953d;
             --surface: #171717;
             --muted: #c3c3c3;
         }
@@ -34,7 +36,7 @@
             margin: 0;
             background: var(--bg);
             color: var(--fg);
-            font-family: "Segoe UI", Tahoma, sans-serif;
+            font-family: times, "Times New Roman", serif;
             line-height: 1.65;
         }
 
@@ -90,7 +92,7 @@
         }
 
         h1, h2, h3 {
-            font-family: Georgia, "Times New Roman", serif;
+            font-family: times, "Times New Roman", serif;
             line-height: 1.2;
         }
 
@@ -306,9 +308,753 @@
             }
         }
 
-        :root[data-theme="light"] { color-scheme: light; --gold: #8a6d00; --surface: #ffffff; --muted: #5a5a5a; }
+        :root[data-theme="light"] { color-scheme: light; --gold: #8a6d00; --gold-light: #8a6d00; --gold-old: #7a5e00; --surface: #ffffff; --muted: #5a5a5a; }
 
         [data-theme="light"] .notice { border-color: var(--border); border-left-color: var(--accent); }
+
+        /* =========================================
+           BIBLIOTECA 3D: ESTILO PRETO E DOURADO
+           ========================================= */
+        .patristic-library {
+            --library-gold: #d4af37;
+            --library-gold-light: #edd27b;
+            --library-gold-old: #b8953d;
+            --library-ink: #ede6d6;
+            --library-muted: #a99d88;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            margin: 34px 0 46px;
+            padding: clamp(22px, 4vw, 42px);
+            border: 1px solid rgba(212, 175, 55, .28);
+            border-radius: 14px;
+            color: var(--library-ink);
+            background:
+                radial-gradient(ellipse 64% 40% at 50% 42%, rgba(212, 175, 55, .075) 0%, rgba(212, 175, 55, .02) 45%, transparent 72%),
+                linear-gradient(180deg, #070708 0%, #0e0d0b 48%, #070708 100%);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, .75), inset 0 0 40px rgba(212, 175, 55, .03);
+        }
+
+        .patristic-library::before {
+            position: absolute;
+            z-index: -1;
+            inset: 10px;
+            border: 1px solid rgba(212, 175, 55, .14);
+            border-radius: 10px;
+            pointer-events: none;
+            content: "";
+        }
+
+        .patristic-library-heading {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            justify-items: center;
+            gap: 6px;
+            margin: 0 0 22px;
+            text-align: center;
+        }
+
+        .patristic-library .patristic-library-heading,
+        .patristic-reader .patristic-reader-header {
+            position: relative;
+            top: auto;
+            z-index: 2;
+            width: auto;
+            padding: 0;
+            background: transparent;
+        }
+
+        .patristic-library-emblem {
+            width: 44px;
+            height: 50px;
+            margin-bottom: 4px;
+            fill: var(--library-gold);
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, .32));
+        }
+
+        .patristic-library-kicker {
+            margin: 0;
+            color: var(--library-gold-old);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+
+        .patristic-library-title {
+            margin: 0;
+            color: var(--library-gold);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 18px rgba(212, 175, 55, .24);
+        }
+
+        .patristic-library-caption {
+            max-width: 580px;
+            margin: 2px 0 0;
+            color: var(--library-muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.04rem;
+            font-style: italic;
+        }
+
+        .patristic-header-ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: min(320px, 75%);
+            margin: 8px auto 0;
+        }
+
+        .patristic-header-ornament::before,
+        .patristic-header-ornament::after {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--library-gold-old), transparent);
+            content: "";
+        }
+
+        .patristic-header-ornament span {
+            width: 6px;
+            height: 6px;
+            background: var(--library-gold);
+            transform: rotate(45deg);
+            box-shadow: 0 0 6px rgba(212, 175, 55, .35);
+        }
+
+        .patristic-shelf-hint {
+            margin: 0 0 24px;
+            color: var(--library-muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.02rem;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .patristic-arch {
+            position: relative;
+            padding: 24px 20px 22px;
+            border: 1px solid rgba(212, 175, 55, .18);
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(16, 15, 13, .72) 0%, rgba(10, 9, 8, .88) 100%);
+            box-shadow: inset 0 1px 0 rgba(212, 175, 55, .08), 0 20px 48px rgba(0, 0, 0, .72);
+        }
+
+        .patristic-bookcase {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            gap: 34px;
+        }
+
+        .patristic-shelf-row {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+        }
+
+        .patristic-shelf-name {
+            justify-self: center;
+            margin: 0 0 4px;
+            padding: 2px 14px 6px;
+            border-bottom: 1px solid rgba(212, 175, 55, .28);
+            color: var(--library-gold-light);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .84rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .patristic-shelf-books {
+            display: flex;
+            min-width: 0;
+            min-height: 256px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 24px 28px;
+            padding: 14px 8px 0;
+            perspective: 1400px;
+        }
+
+        /* Prateleira arquitetônica preta laqueada com friso dourado fino */
+        .patristic-shelf-row::after {
+            display: block;
+            width: 100%;
+            height: 14px;
+            border-top: 1px solid rgba(212, 175, 55, .5);
+            border-bottom: 1px solid rgba(212, 175, 55, .12);
+            border-radius: 1px 1px 3px 3px;
+            background: linear-gradient(180deg, #1b1915 0%, #0d0c0a 55%, #070708 100%);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, .88), 0 1px 12px rgba(212, 175, 55, .08);
+            content: "";
+        }
+
+        .patristic-book-link {
+            position: relative;
+            display: flex;
+            width: 156px;
+            height: 242px;
+            flex: 0 0 156px;
+            align-items: flex-end;
+            justify-content: center;
+            color: inherit;
+            text-decoration: none;
+            outline: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Sombra de contato suave na prateleira */
+        .patristic-book-link::before {
+            position: absolute;
+            z-index: 0;
+            bottom: -3px;
+            left: 50%;
+            width: 72%;
+            height: 10px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .55) 50%, transparent 82%);
+            content: "";
+            pointer-events: none;
+            transition: transform .55s cubic-bezier(.22, 1, .36, 1), opacity .4s ease;
+        }
+
+        .patristic-book-link:hover::before,
+        .patristic-book-link:focus-visible::before {
+            transform: translateX(-50%) scale(1.16);
+            opacity: .55;
+        }
+
+        .patristic-book-model {
+            --book-w: 144px;
+            --book-h: 224px;
+            --book-d: 38px;
+            position: relative;
+            z-index: 2;
+            width: var(--book-w);
+            height: var(--book-h);
+            transform: rotateY(var(--book-rest-rot, -38deg)) rotateZ(var(--book-lean, 0deg)) translateZ(-6px);
+            transform-style: preserve-3d;
+            transition: transform .78s cubic-bezier(.22, 1, .36, 1), filter .6s ease;
+            will-change: transform;
+        }
+
+        .patristic-book-link:hover .patristic-book-model,
+        .patristic-book-link:focus-visible .patristic-book-model {
+            transform: translateY(-16px) translateZ(48px) rotateY(-4deg) rotateX(2deg) rotateZ(0deg);
+            filter: drop-shadow(0 24px 32px rgba(0, 0, 0, .85)) drop-shadow(0 0 18px rgba(212, 175, 55, .24));
+        }
+
+        .patristic-book-link.is-opening {
+            z-index: 4;
+        }
+
+        .patristic-book-link.is-opening .patristic-book-model {
+            transition-duration: .5s;
+            transform: translateY(-26px) translateZ(92px) rotateY(0deg) rotateX(4deg) rotateZ(0deg) scale(1.05);
+            filter: drop-shadow(0 28px 42px rgba(0, 0, 0, .92)) drop-shadow(0 0 28px rgba(212, 175, 55, .36));
+        }
+
+        .patristic-book-link.is-opening .patristic-book-hint {
+            opacity: 0;
+        }
+
+        .patristic-book-face {
+            position: absolute;
+            top: 0;
+            left: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .patristic-book-cover {
+            display: flex;
+            width: var(--book-w);
+            height: var(--book-h);
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 11px;
+            overflow: hidden;
+            transform: translateZ(calc(var(--book-d) / 2));
+            border: 1px solid rgba(212, 175, 55, .48);
+            border-radius: 2px 4px 4px 2px;
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E"),
+                linear-gradient(155deg, rgba(255, 255, 255, .06) 0%, transparent 45%, rgba(0, 0, 0, .42) 100%),
+                var(--book-color, #161412);
+            box-shadow: inset 10px 0 14px rgba(0, 0, 0, .5), inset 0 0 20px rgba(0, 0, 0, .35);
+            text-align: center;
+        }
+
+        .patristic-book-frame {
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(212, 175, 55, .55);
+            border-radius: 1px;
+            pointer-events: none;
+        }
+
+        /* Cantoneiras douradas metálicas */
+        .patristic-book-corner {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            background: linear-gradient(135deg, #edd27b 0%, #d4af37 50%, #8f6b19 100%);
+            opacity: .92;
+            pointer-events: none;
+        }
+
+        .patristic-corner-tl { top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+        .patristic-corner-tr { top: 0; right: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+        .patristic-corner-bl { bottom: 0; left: 0; clip-path: polygon(0 0, 0 100%, 100% 100%); }
+        .patristic-corner-br { bottom: 0; right: 0; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+
+        .patristic-book-cross {
+            z-index: 1;
+            width: 24px;
+            height: 30px;
+            margin-top: 2px;
+            fill: var(--library-gold-light);
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .85));
+        }
+
+        .patristic-book-title {
+            z-index: 1;
+            display: -webkit-box;
+            max-height: 76px;
+            overflow: hidden;
+            color: var(--library-gold-light);
+            font-family:times, "Times New Roman", serif;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .035em;
+            line-height: 1.28;
+            text-transform: uppercase;
+            text-shadow: 0 1px 2px #000, 0 0 4px rgba(0, 0, 0, .9);
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+        }
+
+        .patristic-book-link:hover .patristic-book-title,
+        .patristic-book-link:focus-visible .patristic-book-title {
+            color: #fff0b5;
+            text-shadow: 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, .95);
+        }
+
+        .patristic-book-author {
+            z-index: 1;
+            display: -webkit-box;
+            max-height: 32px;
+            margin-bottom: 2px;
+            overflow: hidden;
+            color: #d8ccb4;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .78rem;
+            font-style: italic;
+            letter-spacing: .02em;
+            line-height: 1.22;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .patristic-book-back {
+            width: var(--book-w);
+            height: var(--book-h);
+            transform: rotateY(180deg) translateZ(calc(var(--book-d) / 2));
+            border: 1px solid rgba(212, 175, 55, .25);
+            border-radius: 4px 2px 2px 4px;
+            background:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='nb'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23nb)' opacity='0.05'/%3E%3C/svg%3E"),
+                var(--book-dark, #0c0b0a);
+        }
+
+        /* Lombada com nervuras douradas duplas */
+        .patristic-book-spine {
+            display: flex;
+            width: var(--book-d);
+            height: var(--book-h);
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            transform: rotateY(-90deg) translateZ(calc(var(--book-d) / 2));
+            border-top: 1px solid rgba(212, 175, 55, .55);
+            border-bottom: 1px solid rgba(212, 175, 55, .55);
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .58) 0%, rgba(255, 255, 255, .06) 28%, rgba(0, 0, 0, .18) 70%, rgba(0, 0, 0, .68) 100%),
+                var(--book-color, #161412);
+        }
+
+        .patristic-spine-band-double {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .patristic-book-band {
+            width: 100%;
+            height: 2.5px;
+            background: linear-gradient(180deg, #edd27b 0%, #d4af37 45%, #8a6616 100%);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .8);
+        }
+
+        .patristic-book-spine-title {
+            max-height: 126px;
+            overflow: hidden;
+            color: var(--library-gold-light);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, .9);
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        /* Laterais das páginas com corte dourado */
+        .patristic-book-pages {
+            width: var(--book-d);
+            height: calc(var(--book-h) - 4px);
+            top: 2px;
+            transform: rotateY(90deg) translateZ(calc(var(--book-w) - (var(--book-d) / 2)));
+            background:
+                linear-gradient(180deg, rgba(212, 175, 55, .35) 0%, rgba(212, 175, 55, .08) 15%, rgba(212, 175, 55, .08) 85%, rgba(180, 142, 48, .35) 100%),
+                repeating-linear-gradient(90deg, #e8dac0 0px, #d1bd95 1px, #b8a173 2px);
+            box-shadow: inset 0 0 8px rgba(0, 0, 0, .32);
+        }
+
+        .patristic-book-top {
+            width: calc(var(--book-w) - 2px);
+            height: var(--book-d);
+            left: 1px;
+            transform: rotateX(90deg) translateZ(calc(var(--book-d) / 2));
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .3) 0%, rgba(212, 175, 55, .25) 15%, transparent 50%, rgba(212, 175, 55, .25) 85%, rgba(0, 0, 0, .2) 100%),
+                repeating-linear-gradient(0deg, #e8dac0 0px, #d1bd95 1px, #b8a173 2px);
+        }
+
+        .patristic-book-bottom {
+            width: calc(var(--book-w) - 2px);
+            height: var(--book-d);
+            left: 1px;
+            transform: rotateX(-90deg) translateZ(calc(var(--book-h) - (var(--book-d) / 2)));
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, .35) 0%, rgba(212, 175, 55, .15) 50%, rgba(0, 0, 0, .25) 100%),
+                repeating-linear-gradient(0deg, #bfa87b 0px, #9d875c 2px);
+        }
+
+        .patristic-book-hint {
+            position: absolute;
+            z-index: 20;
+            bottom: 6px;
+            left: 50%;
+            padding: 5px 11px;
+            transform: translateX(-50%) translateY(8px);
+            border: 1px solid rgba(212, 175, 55, .6);
+            border-radius: 999px;
+            background: rgba(12, 11, 10, .92);
+            color: var(--library-gold-light);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .62rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .3s ease, transform .3s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .8);
+            white-space: nowrap;
+        }
+
+        .patristic-book-link:hover .patristic-book-hint,
+        .patristic-book-link:focus-visible .patristic-book-hint {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .patristic-book-link:focus-visible .patristic-book-model {
+            outline: 2px solid var(--library-gold-light);
+            outline-offset: 6px;
+        }
+
+        .patristic-library-view[hidden],
+        .patristic-reader[hidden],
+        .patristic-books-ready .work-list,
+        .patristic-books-ready .author-group {
+            display: none !important;
+        }
+
+        .patristic-reader {
+            color: var(--library-ink);
+            animation: patristicReaderReveal .45s cubic-bezier(.22, 1, .36, 1) both;
+        }
+
+        @keyframes patristicReaderReveal {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .patristic-reader-toolbar {
+            display: flex;
+            max-width: 860px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 0 auto 20px;
+        }
+
+        .patristic-reader-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .patristic-reader-button {
+            padding: 8px 14px;
+            border: 1px solid rgba(212, 175, 55, .4);
+            border-radius: 6px;
+            background: rgba(16, 15, 13, .88);
+            color: var(--library-gold);
+            cursor: pointer;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .74rem;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            transition: all .25s ease;
+        }
+
+        .patristic-reader-button:hover,
+        .patristic-reader-button:focus-visible {
+            border-color: var(--library-gold);
+            background: var(--library-gold);
+            color: #0b0a09;
+            box-shadow: 0 0 14px rgba(212, 175, 55, .3);
+        }
+
+        .patristic-reader-paper {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: clamp(26px, 5vw, 56px) clamp(20px, 6vw, 60px);
+            border: 1px solid rgba(212, 175, 55, .28);
+            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(18, 16, 14, .95) 0%, rgba(12, 11, 10, .97) 100%);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, .82), inset 0 0 40px rgba(212, 175, 55, .03);
+            transition: background .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease;
+        }
+
+        .patristic-reader-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .patristic-reader-meta {
+            margin: 0 0 8px;
+            color: var(--library-gold-old);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: .76rem;
+            font-weight: 700;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .patristic-reader-title {
+            margin: 0 0 8px;
+            color: var(--library-gold);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.75rem, 4vw, 2.55rem);
+            font-weight: 700;
+            line-height: 1.22;
+        }
+
+        .patristic-reader-author {
+            margin: 0;
+            color: var(--library-muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.12rem;
+            font-style: italic;
+        }
+
+        .patristic-reader-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            max-width: 280px;
+            margin: 22px auto 0;
+            color: var(--library-gold);
+        }
+
+        .patristic-reader-divider::before,
+        .patristic-reader-divider::after {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, .52), transparent);
+            content: "";
+        }
+
+        .patristic-reader-content {
+            --reader-font-size: 1.18rem;
+            color: var(--library-ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: var(--reader-font-size);
+            line-height: 1.85;
+        }
+
+        .patristic-reader-content > .work-entry {
+            padding: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        .patristic-reader-content > .work-entry > h3 {
+            display: none;
+        }
+
+        .patristic-reader-content .work-entry p {
+            color: inherit;
+        }
+
+        .patristic-reader-content .work-status {
+            margin: 0 0 14px;
+            border-color: rgba(212, 175, 55, .45);
+            color: var(--library-gold-light);
+        }
+
+        .patristic-reader-content .translation {
+            border-color: rgba(212, 175, 55, .28);
+            background: rgba(9, 8, 7, .55);
+        }
+
+        .patristic-reader-content .chapter {
+            border-color: rgba(212, 175, 55, .2);
+            background: rgba(14, 12, 10, .65);
+        }
+
+        .patristic-reader-content .chapter summary {
+            color: var(--library-gold-light);
+        }
+
+        .patristic-reader-content a {
+            color: var(--library-gold-light);
+        }
+
+        .patristic-reader-footer {
+            margin-top: 32px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(212, 175, 55, .2);
+            text-align: center;
+        }
+
+        .patristic-reader.is-parchment {
+            color: #2b1d12;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-paper {
+            border-color: rgba(139, 101, 41, .42);
+            background: radial-gradient(circle at center, #f4ead2 0%, #e5d4b0 100%);
+            color: #2f2116;
+            box-shadow: 0 20px 60px rgba(43, 29, 18, .22);
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-title,
+        .patristic-reader.is-parchment .patristic-reader-content .work-entry h3,
+        .patristic-reader.is-parchment .patristic-reader-content .chapter summary {
+            color: #7c1d1d;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-meta,
+        .patristic-reader.is-parchment .patristic-reader-author,
+        .patristic-reader.is-parchment .patristic-reader-content .work-entry p,
+        .patristic-reader.is-parchment .patristic-reader-content {
+            color: #2f2116;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-divider,
+        .patristic-reader.is-parchment .patristic-reader-content a {
+            color: #7c1d1d;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-content .work-status {
+            border-color: rgba(139, 101, 41, .45);
+            background: rgba(255, 250, 235, .65);
+            color: #5c401b;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-content .translation,
+        .patristic-reader.is-parchment .patristic-reader-content .chapter {
+            border-color: rgba(139, 101, 41, .32);
+            background: rgba(255, 250, 235, .58);
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-content .chapter summary:hover,
+        .patristic-reader.is-parchment .patristic-reader-content .chapter summary:focus-visible {
+            background: rgba(139, 101, 41, .12);
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-button {
+            border-color: rgba(139, 101, 41, .5);
+            background: rgba(255, 250, 235, .72);
+            color: #5c401b;
+        }
+
+        .patristic-reader.is-parchment .patristic-reader-button:hover,
+        .patristic-reader.is-parchment .patristic-reader-button:focus-visible {
+            border-color: #7c1d1d;
+            background: #7c1d1d;
+            color: #f4ead2;
+        }
+
+        @media (max-width: 700px) {
+            .patristic-library { padding: 22px 14px; }
+            .patristic-library-emblem { width: 38px; height: 44px; }
+            .patristic-arch { padding: 18px 12px 18px; }
+            .patristic-shelf-books { min-height: 214px; gap: 18px 18px; }
+            .patristic-book-link { width: 128px; height: 204px; flex-basis: 128px; }
+            .patristic-book-model { --book-w: 118px; --book-h: 186px; --book-d: 32px; }
+            .patristic-book-cross { width: 22px; height: 27px; }
+            .patristic-reader-toolbar { justify-content: center; }
+            .patristic-reader-controls { justify-content: center; }
+        }
+
+        @media (max-width: 460px) {
+            .patristic-bookcase { gap: 22px; }
+            .patristic-shelf-books { min-height: 192px; flex-wrap: nowrap; justify-content: flex-start; gap: 14px 16px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; -ms-overflow-style: none; }
+            .patristic-shelf-books::-webkit-scrollbar { display: none; }
+            .patristic-book-link { width: 118px; height: 186px; flex: 0 0 118px; scroll-snap-align: center; }
+            .patristic-book-model { --book-w: 110px; --book-h: 170px; --book-d: 28px; transform: rotateY(-32deg) rotateZ(var(--book-lean, 0deg)) translateZ(-4px); }
+            .patristic-library-emblem { width: 34px; height: 40px; }
+            .patristic-book-cross { width: 20px; height: 25px; }
+            .patristic-book-title { font-size: .72rem; }
+            .patristic-book-author { font-size: .7rem; }
+            .patristic-book-spine-title { font-size: .54rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .patristic-reader, .patristic-book-model, .patristic-book-hint, .patristic-book-link::before, .patristic-reader-button, .patristic-reader-paper { transition: none; animation: none; }
+        }
     </style>
     <link rel="stylesheet" href="brilho.css">
 </head>
@@ -547,6 +1293,52 @@
             há obras perdidas, fragmentos, línguas diferentes e traduções ainda protegidas por direitos autorais.
         </p>
 
+        <h2 class="section-heading">A biblioteca em volumes</h2>
+        <section class="patristic-library" aria-labelledby="patristic-library-title">
+            <div class="patristic-library-view" id="patristic-library-view">
+                <header class="patristic-library-heading">
+                    <svg class="patristic-library-emblem" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M11 2h2v6h6v2h-6v12h-2V10H5V8h6V2z" />
+                    </svg>
+                    <p class="patristic-library-kicker">Bibliotheca Patrum</p>
+                    <h3 class="patristic-library-title" id="patristic-library-title">Biblioteca Patrística</h3>
+                    <p class="patristic-library-caption">Tesouros da Tradição e dos escritos dos Padres da Igreja em volumes 3D.</p>
+                    <div class="patristic-header-ornament" aria-hidden="true"><span></span></div>
+                </header>
+               <!-- <p class="patristic-shelf-hint" style="font-family: times, 'Times New Roman', serif;">Passe o cursor sobre um volume para incliná-lo em 3D e clique para abrir a leitura.</p>-->
+                <div class="patristic-arch">
+                    <div class="patristic-bookcase" id="patristic-books"></div>
+                </div>
+                <noscript><p class="patristic-shelf-hint">Ative JavaScript para abrir a estante interativa. A lista completa de obras segue abaixo.</p></noscript>
+            </div>
+            <section class="patristic-reader" id="patristic-reader" aria-labelledby="patristic-reader-title" hidden>
+                <div class="patristic-reader-toolbar">
+                    <button class="patristic-reader-button" id="patristic-reader-back" type="button">← Voltar à biblioteca</button>
+                    <div class="patristic-reader-controls" aria-label="Controles de leitura">
+                        <button class="patristic-reader-button" id="patristic-reader-font-dec" type="button" aria-label="Diminuir tamanho do texto">A−</button>
+                        <button class="patristic-reader-button" id="patristic-reader-font-inc" type="button" aria-label="Aumentar tamanho do texto">A+</button>
+                        <button class="patristic-reader-button" id="patristic-reader-theme" type="button">Modo pergaminho</button>
+                    </div>
+                </div>
+                <article class="patristic-reader-paper">
+                    <header class="patristic-reader-header">
+                        <p class="patristic-reader-meta">Bibliotheca Patrum</p>
+                        <h2 class="patristic-reader-title" id="patristic-reader-title" tabindex="-1"></h2>
+                        <p class="patristic-reader-author" id="patristic-reader-author"></p>
+                        <div class="patristic-reader-divider" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M11 2h2v6h6v2h-6v12h-2V10H5V8h6V2z" />
+                            </svg>
+                        </div>
+                    </header>
+                    <div class="patristic-reader-content" id="patristic-reader-content"></div>
+                    <footer class="patristic-reader-footer">
+                        <button class="patristic-reader-button" id="patristic-reader-back-bottom" type="button">← Retornar à estante 3D</button>
+                    </footer>
+                </article>
+            </section>
+        </section>
+
         <aside class="notice">
             <p><strong>Importante:</strong> o texto antigo pode estar em domínio público, mas uma tradução moderna,
                 introdução, notas e edição crítica podem ter direitos próprios. Por isso, os links abaixo levam
@@ -586,7 +1378,6 @@
             de referência. Os estados abaixo distinguem o que já está disponível do que ainda precisa ser traduzido.
         </p>
 
-        <h3 class="section-heading">Padres apostólicos</h3>
         <div class="work-list">
             <section class="author-group">
                 <h4>Didaqué — autor anônimo</h4>
@@ -1027,5 +1818,251 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="auth-client.js"></script>
     <script src="modo-estudo.js"></script>
+    <script>
+        (() => {
+            const bookGroups = [
+                {
+                    name: "Padres apostólicos",
+                    books: [
+                        { title: "Didaqué — capítulos 1 a 16", author: "Autor anônimo", targetTitle: "Didaqué — capítulos 1 a 16", color: "#2b0e12", dark: "#170709", thickness: 40, restRot: -38 },
+                        { title: "Primeira Carta aos Coríntios", author: "São Clemente de Roma", targetTitle: "Clemente de Roma — Primeira Carta aos Coríntios", color: "#111621", dark: "#090c12", thickness: 44, restRot: -36 },
+                        { title: "Sete cartas", author: "Santo Inácio de Antioquia", targetTitle: "Inácio de Antioquia — sete cartas", color: "#141913", dark: "#0b0e0b", thickness: 36, restRot: -40 }
+                    ]
+                },
+                {
+                    name: "Santo Agostinho · Escritura e formação",
+                    books: [
+                        { title: "Da doutrina cristã", author: "Santo Agostinho", targetTitle: "Da doutrina cristã", color: "#1d1917", dark: "#0f0d0c", thickness: 40, restRot: -37 },
+                        { title: "Sobre a Trindade", author: "Santo Agostinho", targetTitle: "Sobre a Trindade", color: "#19131c", dark: "#0d0a0f", thickness: 46, restRot: -39 },
+                        { title: "Enquirídio", author: "Santo Agostinho", targetTitle: "Manual sobre a fé, a esperança e a caridade (Enquirídio)", color: "#121212", dark: "#090909", thickness: 36, restRot: -36 },
+                        { title: "A catequese dos principiantes", author: "Santo Agostinho", targetTitle: "A catequese dos principiantes", color: "#2b0e12", dark: "#170709", thickness: 38, restRot: -38 },
+                        { title: "Sobre a fé e o Símbolo", author: "Santo Agostinho", targetTitle: "Sobre a fé e o Símbolo — capítulo 1", color: "#111621", dark: "#090c12", thickness: 38, restRot: -37 },
+                        { title: "Sobre a utilidade de crer", author: "Santo Agostinho", targetTitle: "Sobre a utilidade de crer", color: "#141913", dark: "#0b0e0b", thickness: 36, restRot: -39 }
+                    ]
+                },
+                {
+                    name: "Santo Agostinho · Igreja e controvérsias",
+                    books: [
+                        { title: "Costumes da Igreja Católica", author: "Santo Agostinho", targetTitle: "Sobre os costumes da Igreja Católica", color: "#19131c", dark: "#0d0a0f", thickness: 40, restRot: -38 },
+                        { title: "Sobre duas almas", author: "Santo Agostinho", targetTitle: "Sobre duas almas, contra os maniqueus", color: "#121212", dark: "#090909", thickness: 36, restRot: -36 },
+                        { title: "Natureza do bem", author: "Santo Agostinho", targetTitle: "Sobre a natureza do bem, contra os maniqueus", color: "#1d1917", dark: "#0f0d0c", thickness: 36, restRot: -38 },
+                        { title: "Sobre o batismo", author: "Santo Agostinho", targetTitle: "Sobre o batismo, contra os donatistas", color: "#2b0e12", dark: "#170709", thickness: 42, restRot: -37 },
+                        { title: "Méritos e remissão dos pecados", author: "Santo Agostinho", targetTitle: "Sobre os méritos e a remissão dos pecados e o batismo das crianças", color: "#111621", dark: "#090c12", thickness: 40, restRot: -39 },
+                        { title: "Sobre o Espírito e a letra", author: "Santo Agostinho", targetTitle: "Sobre o Espírito e a letra", color: "#141913", dark: "#0b0e0b", thickness: 38, restRot: -36 }
+                    ]
+                },
+                {
+                    name: "Santo Agostinho · Graça e vida cristã",
+                    books: [
+                        { title: "Sobre a natureza e a graça", author: "Santo Agostinho", targetTitle: "Sobre a natureza e a graça", color: "#121212", dark: "#090909", thickness: 38, restRot: -38 },
+                        { title: "Graça de Cristo e pecado original", author: "Santo Agostinho", targetTitle: "Sobre a graça de Cristo e o pecado original", color: "#19131c", dark: "#0d0a0f", thickness: 40, restRot: -37 },
+                        { title: "Graça e livre-arbítrio", author: "Santo Agostinho", targetTitle: "Sobre a graça e o livre-arbítrio", color: "#1d1917", dark: "#0f0d0c", thickness: 38, restRot: -39 },
+                        { title: "A cidade de Deus", author: "Santo Agostinho", targetTitle: "A cidade de Deus", color: "#2b0e12", dark: "#170709", thickness: 48, restRot: -38 },
+                        { title: "Outros tratados e sermões", author: "Santo Agostinho", targetTitle: "Outros tratados, comentários e sermões doutrinais", color: "#111621", dark: "#090c12", thickness: 40, restRot: -36 }
+                    ]
+                }
+            ];
+
+            const normalize = value => (value || "").replace(/\s+/g, " ").trim();
+            const entries = [...document.querySelectorAll(".work-entry")];
+            const bookcase = document.getElementById("patristic-books");
+            if (!bookcase) return;
+
+            function createBook(book, index) {
+                const target = entries.find(entry => normalize(entry.querySelector("h3")?.textContent) === normalize(book.targetTitle));
+                if (!target) return null;
+
+                const targetId = `patristic-work-${index + 1}`;
+                target.id = targetId;
+                target.tabIndex = -1;
+
+                const link = document.createElement("a");
+                link.className = "patristic-book-link";
+                link.href = `#${targetId}`;
+                link.dataset.target = targetId;
+                link.dataset.bookTitle = book.title;
+                link.dataset.bookAuthor = book.author;
+                link.setAttribute("aria-label", `Abrir ${book.title}, de ${book.author}`);
+                link.title = `${book.title} — ${book.author}`;
+
+                const model = document.createElement("span");
+                model.className = "patristic-book-model";
+                model.style.setProperty("--book-color", book.color);
+                model.style.setProperty("--book-dark", book.dark);
+                if (book.thickness) model.style.setProperty("--book-d", `${book.thickness}px`);
+                if (typeof book.restRot === "number") model.style.setProperty("--book-rest-rot", `${book.restRot}deg`);
+                model.style.setProperty("--book-lean", "0deg");
+
+                const cover = document.createElement("span");
+                cover.className = "patristic-book-face patristic-book-cover";
+                cover.innerHTML = '<span class="patristic-book-frame" aria-hidden="true"></span><span class="patristic-book-corner patristic-corner-tl" aria-hidden="true"></span><span class="patristic-book-corner patristic-corner-tr" aria-hidden="true"></span><span class="patristic-book-corner patristic-corner-bl" aria-hidden="true"></span><span class="patristic-book-corner patristic-corner-br" aria-hidden="true"></span><svg class="patristic-book-cross" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2h2v6h6v2h-6v12h-2V10H5V8h6V2z"></path></svg>';
+                const coverTitle = document.createElement("span");
+                coverTitle.className = "patristic-book-title";
+                coverTitle.textContent = book.title;
+                const author = document.createElement("span");
+                author.className = "patristic-book-author";
+                author.textContent = book.author;
+                cover.append(coverTitle, author);
+
+                const back = document.createElement("span");
+                back.className = "patristic-book-face patristic-book-back";
+                back.setAttribute("aria-hidden", "true");
+
+                const spine = document.createElement("span");
+                spine.className = "patristic-book-face patristic-book-spine";
+                spine.innerHTML = '<span class="patristic-spine-band-double"><span class="patristic-book-band"></span><span class="patristic-book-band"></span></span><span class="patristic-book-spine-title"></span><span class="patristic-spine-band-double"><span class="patristic-book-band"></span><span class="patristic-book-band"></span></span>';
+                spine.querySelector(".patristic-book-spine-title").textContent = book.title;
+
+                const pages = document.createElement("span");
+                pages.className = "patristic-book-face patristic-book-pages";
+                pages.setAttribute("aria-hidden", "true");
+                const top = document.createElement("span");
+                top.className = "patristic-book-face patristic-book-top";
+                top.setAttribute("aria-hidden", "true");
+
+                const bottom = document.createElement("span");
+                bottom.className = "patristic-book-face patristic-book-bottom";
+                bottom.setAttribute("aria-hidden", "true");
+
+                model.append(cover, back, spine, pages, top, bottom);
+                link.append(model);
+                const hint = document.createElement("span");
+                hint.className = "patristic-book-hint";
+                hint.textContent = "Clique para abrir";
+                link.append(hint);
+                return link;
+            }
+
+            let bookIndex = 0;
+            bookGroups.forEach(group => {
+                const row = document.createElement("section");
+                row.className = "patristic-shelf-row";
+                row.setAttribute("aria-label", group.name);
+                const heading = document.createElement("h3");
+                heading.className = "patristic-shelf-name";
+                heading.textContent = group.name;
+                const shelf = document.createElement("div");
+                shelf.className = "patristic-shelf-books";
+                shelf.setAttribute("role", "group");
+                shelf.setAttribute("aria-label", `Volumes: ${group.name}`);
+                group.books.forEach(book => {
+                    const element = createBook(book, bookIndex++);
+                    if (element) shelf.append(element);
+                });
+                row.append(heading, shelf);
+                bookcase.append(row);
+            });
+
+            if (bookcase.querySelector(".patristic-book-link")) {
+                document.body.classList.add("patristic-books-ready");
+            }
+
+            const libraryView = document.getElementById("patristic-library-view");
+            const reader = document.getElementById("patristic-reader");
+            const readerContent = document.getElementById("patristic-reader-content");
+            const readerTitle = document.getElementById("patristic-reader-title");
+            const readerAuthor = document.getElementById("patristic-reader-author");
+            const readerThemeButton = document.getElementById("patristic-reader-theme");
+            let activeEntry = null;
+            let activePlaceholder = null;
+            let activeLink = null;
+            let isTransitioning = false;
+            let readerFontSize = 1.2;
+
+            function showReader(link, target) {
+                if (isTransitioning) return;
+                isTransitioning = true;
+                activeLink = link;
+                window.history.replaceState(null, "", link.hash);
+                link.classList.add("is-opening");
+
+                const open = () => {
+                    activeEntry = target;
+                    activePlaceholder = document.createComment("patristic-work-placeholder");
+                    target.parentNode.insertBefore(activePlaceholder, target);
+                    readerContent.append(target);
+
+                    target.querySelector("details.chapter")?.setAttribute("open", "");
+                    readerTitle.textContent = link.dataset.bookTitle;
+                    readerAuthor.textContent = link.dataset.bookAuthor;
+                    libraryView.hidden = true;
+                    reader.hidden = false;
+                    reader.scrollIntoView({
+                        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                        block: "start"
+                    });
+                    readerTitle.focus({ preventScroll: true });
+                    isTransitioning = false;
+                };
+
+                if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                    open();
+                } else {
+                    window.setTimeout(open, 480);
+                }
+            }
+
+            function closeReader() {
+                if (!activeEntry || !activePlaceholder) return;
+                reader.hidden = true;
+                if (window.location.hash === activeLink.hash) {
+                    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+                }
+                activePlaceholder.replaceWith(activeEntry);
+                readerContent.replaceChildren();
+                reader.classList.remove("is-parchment");
+                readerThemeButton.textContent = "Modo pergaminho";
+                libraryView.hidden = false;
+                libraryView.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                    block: "start"
+                });
+                const slotToReset = activeLink;
+                activeEntry = null;
+                activePlaceholder = null;
+                activeLink = null;
+                isTransitioning = false;
+                if (slotToReset) {
+                    requestAnimationFrame(() => slotToReset.classList.remove("is-opening"));
+                    slotToReset.focus({ preventScroll: true });
+                }
+            }
+
+            bookcase.addEventListener("click", event => {
+                const link = event.target.closest(".patristic-book-link");
+                if (!link) return;
+                const target = document.getElementById(link.dataset.target);
+                if (!target) return;
+                event.preventDefault();
+                showReader(link, target);
+            });
+
+            document.getElementById("patristic-reader-back").addEventListener("click", closeReader);
+            document.getElementById("patristic-reader-back-bottom").addEventListener("click", closeReader);
+
+            document.getElementById("patristic-reader-font-inc").addEventListener("click", () => {
+                readerFontSize = Math.min(1.75, readerFontSize + .12);
+                readerContent.style.setProperty("--reader-font-size", `${readerFontSize.toFixed(2)}rem`);
+            });
+
+            document.getElementById("patristic-reader-font-dec").addEventListener("click", () => {
+                readerFontSize = Math.max(.95, readerFontSize - .12);
+                readerContent.style.setProperty("--reader-font-size", `${readerFontSize.toFixed(2)}rem`);
+            });
+
+            readerThemeButton.addEventListener("click", () => {
+                const parchmentMode = reader.classList.toggle("is-parchment");
+                readerThemeButton.textContent = parchmentMode ? "Modo escuro" : "Modo pergaminho";
+            });
+
+            const initialBook = [...bookcase.querySelectorAll(".patristic-book-link")]
+                .find(link => link.dataset.target === window.location.hash.slice(1));
+            const initialTarget = initialBook
+                ? document.getElementById(initialBook.dataset.target)
+                : null;
+            if (initialBook && initialTarget) showReader(initialBook, initialTarget);
+        })();
+    </script>
 </body>
 </html>
+```[cite: 1, 2]

@@ -111,6 +111,22 @@
         background-image: url(../imagens/bannerSf.png);
         background-position: 50% 20%;
       }
+      .home-page .feature-card-church,
+      .home-page .feature-card-baptism {
+        min-height: 250px;
+      }
+      .home-page .feature-card-image {
+        width: 200px;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+      }
+      @media (min-width: 768px) {
+        .home-page .feature-card-church,
+        .home-page .feature-card-baptism {
+          height: 250px;
+        }
+      }
    
    
 
@@ -427,7 +443,7 @@
               <h3 class="mb-0">Fundada por Cristo</h3>
               <!--<div class="mb-1 text-body-secondary">Nov 12</div>-->
               <p class="card-text mb-auto">
-                Por que dizemos que a Igreja foi fundada por Cristo Jesus?<br>
+                A Igreja foi fundada por Cristo Jesus?<br>
                 Quais passagens bíblicas confirmam isso?<br> a Igreja pode mudar a
                 bíblia hoje e quando ela quiser?  
               </p>
@@ -455,7 +471,7 @@
                 <rect width="100%" height="100%" fill="#55595c"></rect>
                 <text x="60%" y="50%" fill="#eceeef" dy=".3em">Thumbnail</text>
               </svg>-->
-              <img src="../imagens/jsPd.jpg" height="250" width="200">
+              <img class="feature-card-image" src="../imagens/jsPd.jpg" alt="Igreja fundada por Cristo" width="200" height="250">
             </div>
           </div>
         </div>
@@ -498,7 +514,7 @@
                 <rect width="100%" height="100%" fill="#55595c"></rect>
                 <text x="50%" y="50%" fill="#eceeef" dy=".3em">Thumbnail</text>
               </svg> -->
-              <img src="../imagens/jbJc.avif" height="250" width="200">
+              <img class="feature-card-image" src="../imagens/jbJc.avif" alt="Jesus batizando" width="200" height="250">
             </div>
           </div>
         </div>

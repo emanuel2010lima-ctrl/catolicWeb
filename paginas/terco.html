@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <script src="../assets/js/theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda a rezar o Santo Rosário e acompanhe cada oração e mistério bíblico, passo a passo.">
+  <title>Santo Rosário | O que é ser Católico?</title>
+  <link rel="icon" type="image/png" href="../imagens/logo2.png">
+  <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../header.css">
+  <link rel="stylesheet" href="brilho.css">
+  <link rel="stylesheet" href="terco.css">
+</head>
+<body class="rosary-page-body">
+  <div class="container-fluid px-0">
+    <header>
+    <nav id="navbar">
+        <a href="index.html" aria-label="Voltar à página inicial"><img src="../imagens/logo1.png" id="nav_logo" class="lg"alt="Logo"></a>
+
+        <ul id="nav_list">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="perfil.html">Perfil</a></li>
+            <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
+            <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
+            <li class="nav-item"><a href="breviario.html">Breviário</a></li>
+            <li class="nav-item"><a href="rotina.html">ORDO VITAE</a></li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="#">Comunidade</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li>
+                    <li><a href="#">Paróquia Santo Antônio de Lisboa</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="igreja.html">Igreja</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="igreja.html">Fundada por Cristo</a></li>
+                    <li><a href="calendariolit.html">Calendário</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="batismo.html">Sacramentos</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="batismo.html">Batismo</a></li>
+                    <li><a href="confissao.html">Confissão</a></li>
+                    <li><a href="comunhao.html">Eucaristia</a></li>
+                    <li><a href="crisma.html">Crisma</a></li>
+                    <li><a href="sacraordem.html">Ordem</a></li>
+                    <li><a href="sacramatri.html">Matrimônio</a></li>
+                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li> 
+
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="santidade.html">Santidade</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li class="nav-item"><a href="santidade.html">Santos</a></li>
+                    <li><a href="#">Beatos</a></li>
+                    <li><a href="#">Veneráveis</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="paginas/oracoes.html">Orações</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li class="nav-item active"><a href="terco.html" aria-current="page">Terços</a></li>
+                    <li><a href="#">Novenas</a></li>
+                    <li><a href="#">Orações próprias</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="#">Veja Mais</a>
+                    <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="patristica.html">Patrística</a></li>
+                    <li><a href="liturgia.html">Liturgia Diária</a></li>
+                </ul>
+            </li>
+        </ul>
+
+        <button id="mobile_btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="search.html" style="text-decoration: none;" class="input-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+    </nav>
+
+    <div id="mobile_menu">
+        <ul id="mobile_nav_list">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="perfil.html">Perfil</a></li>
+            <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
+            <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
+            <li class="nav-item"><a href="breviario.html">Breviário</a></li>
+            <li class="nav-item"><a href="rotina.html">ORDO VITAE</a></li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="#">Comunidade</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Paróquia Santo Antônio de Lisboa</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="igreja.html">Igreja</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="igreja.html">Fundada por Cristo</a></li><hr style="color: var(--fg);">
+                    <li><a href="calendariolit.html">Calendário</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="batismo.html">Sacramentos</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="batismo.html">Batismo</a></li><hr style="color: var(--fg);">
+                    <li><a href="confissao.html">Confissão</a></li><hr style="color: var(--fg);">
+                    <li><a href="comunhao.html">Eucaristia</a></li><hr style="color: var(--fg);">
+                    <li><a href="crisma.html">Crisma</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacraordem.html">Ordem</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacramatri.html">Matrimônio</a></li><hr style="color: var(--fg);">
+                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li> 
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="santidade.html">Santidade</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li class="nav-item"><a href="santidade.html">Santos</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Beatos</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Veneráveis</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="paginas/oracoes.html">Orações</a>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li class="nav-item active"><a href="terco.html" aria-current="page">Terços</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Novenas</a></li><hr style="color: var(--fg);">
+                    <li><a href="#">Orações próprias</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <a href="#">Veja Mais</a>
+                    <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="patristica.html">Patrística</a></li>
+                    <li><a href="liturgia.html">Liturgia Diária</a></li>
+                </ul>
+            </li>
+        </ul>
+       
+    </div>
+</header>
+    <main class="rosary-page">
+      <section class="rosary-hero bgs" aria-labelledby="page-title">
+        <div class="hero-mark" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+        <p class="eyebrow">Contemplando a vida de Cristo com Maria</p>
+        <h1 id="page-title">Santo Rosário</h1>
+        <p class="hero-copy">Um caminho de oração, Palavra e contemplação. Conheça a sequência do terço e reze no seu ritmo, acompanhando cada etapa na tela.</p>
+        <a class="hero-action" href="#rezar"><i class="fa-solid fa-play" aria-hidden="true"></i> Começar a rezar</a>
+        <div class="hero-note"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span id="today-mystery">Mistérios de hoje</span></div>
+      </section>
+
+      <section class="intro-grid" aria-label="Sobre o Rosário">
+        <article class="intro-card bgs">
+          <span class="section-kicker">A oração</span>
+          <h2>O que é o Rosário?</h2>
+          <p>O Rosário percorre, em oração, momentos da vida de Jesus e de Maria. São vinte mistérios, organizados em quatro grupos; cada terço contempla um grupo de cinco mistérios e tem cinco dezenas.</p>
+        </article>
+        <article class="intro-card intro-card-accent bgs">
+          <span class="section-kicker">Uma dezena</span>
+          <h2>Uma oração, um mistério</h2>
+          <p>Anuncia-se o mistério e faz-se uma breve meditação. Em seguida: um Pai-Nosso, dez Ave-Marias e um Glória ao Pai. A invocação de Fátima pode ser acrescentada ao final.</p>
+        </article>
+      </section>
+
+      <section class="content-section prayer-section" id="rezar" aria-labelledby="prayer-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Acompanhamento passo a passo</span>
+            <h2 id="prayer-heading">Rezar junto</h2>
+            <p>Escolha os mistérios e avance quando terminar cada oração. Você pode voltar a qualquer etapa.</p>
+          </div>
+          <span class="section-icon" aria-hidden="true"><i class="fa-solid fa-hands-praying"></i></span>
+        </div>
+
+        <div class="guide-setup" id="guide-setup">
+          <label for="mystery-select">Mistérios para este terço</label>
+          <select id="mystery-select" class="mystery-select">
+            <option value="gozosos">Mistérios Gozosos</option>
+            <option value="luminosos">Mistérios Luminosos</option>
+            <option value="dolorosos">Mistérios Dolorosos</option>
+            <option value="gloriosos">Mistérios Gloriosos</option>
+          </select>
+          <label class="optional-invocation"><input id="include-invocation" type="checkbox"> <span>Acrescentar a invocação de Fátima ao fim de cada dezena</span></label>
+          <label class="optional-invocation"><input id="include-clause" type="checkbox"> <span>Inserir a cláusula meditativa após “Jesus” nas dez Ave-Marias</span></label>
+          <p class="clause-explanation">São João Paulo II recomendou destacar o nome de Jesus com uma breve cláusula ligada ao mistério. Ela ajuda a manter a contemplação durante as Ave-Marias. As frases abaixo são propostas meditativas baseadas nos textos bíblicos, não uma lista de orações escrita pelo santo. <a href="https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" target="_blank" rel="noopener noreferrer">Leia a carta apostólica <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>
+          <button type="button" class="primary-button" id="start-prayer"><i class="fa-solid fa-play" aria-hidden="true"></i> Iniciar oração</button>
+          <p class="guide-hint"><i class="fa-regular fa-hand-pointer" aria-hidden="true"></i> O avanço é manual, para você acompanhar com calma.</p>
+        </div>
+
+        <div class="guided-card bgs" id="guided-card" hidden>
+          <div class="guide-progress-head">
+            <span id="step-count">Etapa 1</span>
+            <span id="step-category">Abertura</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Progresso da oração" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
+          <article class="prayer-step" aria-live="polite" aria-atomic="true">
+            <p class="step-kicker" id="step-kicker"></p>
+            <h3 id="step-title"></h3>
+            <p class="step-clause-label" id="step-clause-label" hidden>Cláusula para inserir após “Jesus” nas Ave-Marias</p>
+            <p class="step-clause" id="step-clause" hidden></p>
+            <p class="step-scripture-ref" id="step-reference" hidden></p>
+            <blockquote class="step-scripture" id="step-scripture" hidden></blockquote>
+            <p class="step-instruction" id="step-instruction" hidden></p>
+            <p class="prayer-text" id="step-text"></p>
+          </article>
+          <div class="guide-controls">
+            <button type="button" class="secondary-button" id="previous-step"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</button>
+            <button type="button" class="text-button" id="restart-prayer">Recomeçar</button>
+            <button type="button" class="primary-button" id="next-step">Próxima oração <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <p class="guide-complete bgs" id="guide-complete" role="status" hidden><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Terço concluído. Que a contemplação dos mistérios fortaleça sua fé.</span><button type="button" class="text-button" id="pray-again">Rezar novamente</button></p>
+      </section>
+
+     
+
+      <section class="content-section how-section" aria-labelledby="how-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">Guia rápido</span>
+            <h2 id="how-heading">Como rezar o terço</h2>
+            <p>A estrutura tradicional reúne a abertura, cinco dezenas e uma oração final.</p>
+          </div>
+          <span class="section-icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+        </div>
+        <ol class="how-list">
+          <li class="bgs"><span class="how-number">01</span><div><h3>Início</h3><p>Faça o sinal da cruz e reze o Creio. Depois, um Pai-Nosso, três Ave-Marias e um Glória ao Pai.</p></div></li>
+          <li class="bgs"><span class="how-number">02</span><div><h3>Anuncie o primeiro mistério</h3><p>Leia ou recorde a passagem bíblica e reserve um breve momento para contemplá-la.</p></div></li>
+          <li class="bgs"><span class="how-number">03</span><div><h3>Reze a dezena</h3><p>Reze um Pai-Nosso, dez Ave-Marias e um Glória ao Pai. Se desejar, acrescente a invocação de Fátima.</p></div></li>
+          <li class="bgs"><span class="how-number">04</span><div><h3>Continue pelos cinco mistérios</h3><p>Repita a sequência para cada mistério do grupo escolhido, mantendo a meditação na vida de Cristo.</p></div></li>
+          <li class="bgs"><span class="how-number">05</span><div><h3>Conclua</h3><p>Reze a Salve-Rainha e termine com o sinal da cruz.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="content-section mysteries-section" aria-labelledby="mysteries-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">A Palavra em cada dezena</span>
+            <h2 id="mysteries-heading">Mistérios e textos bíblicos</h2>
+            <p>Selecione uma coroa para ler os cinco mistérios e meditar com a passagem indicada.</p>
+          </div>
+        </div>
+        <div class="mystery-tabs" role="tablist" aria-label="Grupos de mistérios">
+          <button type="button" role="tab" id="tab-gozosos" aria-controls="mystery-list" data-group="gozosos">Gozosos</button>
+          <button type="button" role="tab" id="tab-luminosos" aria-controls="mystery-list" data-group="luminosos">Luminosos</button>
+          <button type="button" role="tab" id="tab-dolorosos" aria-controls="mystery-list" data-group="dolorosos">Dolorosos</button>
+          <button type="button" role="tab" id="tab-gloriosos" aria-controls="mystery-list" data-group="gloriosos">Gloriosos</button>
+        </div>
+        <div class="mystery-day" id="mystery-day"></div>
+        <div class="mystery-list" id="mystery-list" role="tabpanel" aria-labelledby="tab-gozosos"></div>
+      </section>
+
+      <section class="closing-prayer bgs" aria-labelledby="closing-heading">
+        <span class="closing-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+        <div><span class="section-kicker">Ao final do terço</span><h2 id="closing-heading">Salve-Rainha</h2><p>Salve Rainha, Mãe de Misericórdia, vida, doçura e esperança nossa, salve! A Vós bradamos, os degredados filhos de Eva. A Vós suspiramos, gemendo e chorando neste vale de lágrimas.
+Eia, pois, Advogada nossa, esses Vossos olhos misericordiosos a nós volvei, e, depois deste desterro, mostrai-nos Jesus, bendito fruto de Vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.
+Rogai por nós, santa Mãe de Deus,
+Para que sejamos dignos das promessas de Cristo.
+Amém. </p></div>
+      </section>
+ <section class="content-section video-section bgs" aria-labelledby="video-heading">
+        <div class="section-heading video-heading">
+          <div>
+            <span class="section-kicker">Também em vídeo</span>
+            <h2 id="video-heading">Aprenda com o vídeo</h2>
+            <p>Abra o vídeo indicado ou continue com o roteiro interativo acima.</p>
+          </div>
+          <a class="video-open" href="https://www.youtube.com/watch?v=FXB4VM13DSY&amp;list=PLrwanULrWdL7cpDXHZLpOWqVPxOu4W4RA&amp;index=9" target="_blank" rel="noopener noreferrer">Abrir no YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+        <div class="video-frame-wrap bgs">
+          <iframe src="https://www.youtube-nocookie.com/embed/FXB4VM13DSY?list=PLrwanULrWdL7cpDXHZLpOWqVPxOu4W4RA&amp;index=9&amp;rel=0" title="Vídeo para acompanhar a oração do Rosário" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </section>
+      <aside class="sources-note" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Fontes e leituras</h2>
+        <p>A organização das coroas e as referências dos mistérios seguem as páginas do Vaticano. Os excertos bíblicos usam a tradução de Matos Soares presente na Bíblia deste site. As cláusulas são propostas meditativas para o costume recomendado por São João Paulo II: destacar o nome de Jesus com uma breve evocação do mistério.</p>
+        <div class="source-links">
+          <a href="https://www.vatican.va/special/rosary/documents/misteri_po.html" target="_blank" rel="noopener noreferrer">Como recitar e calendário <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" target="_blank" rel="noopener noreferrer">Carta de São João Paulo II sobre o Rosário <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/special/rosary/documents/misteri_gaudiosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Gozosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/special/rosary/documents/misteri_luminosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Luminosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/special/rosary/documents/misteri_dolorosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Dolorosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/special/rosary/documents/misteri_gloriosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Gloriosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        </div>
+      </aside>
+    </main>
+    <footer class="rosary-footer">
+      <a href="index.html" aria-label="Voltar à página inicial"><img src="../imagens/logo1.png" alt="O que é ser Católico?" loading="lazy"></a>
+      <p>2026 © Todos os direitos reservados.</p>
+    </footer>
+  </div>
+  <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/theme.js"></script>
+  <script src="terco.js"></script>
+  <script>
+    document.querySelectorAll('#navbar a, #navbar button, #mobile_menu a, #mobile_menu button').forEach((element) => element.classList.add('bgs'));
+    const mobileBtn = document.getElementById('mobile_btn');
+    const mobileMenu = document.getElementById('mobile_menu');
+    if (mobileBtn && mobileMenu) mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+  </script>
+</body>
+</html>

@@ -124,6 +124,27 @@
       .bible-search-result-reference { display: block; color: #f0c928; font-weight: 700; margin-bottom: .2rem; }
       .bible-search-result-text { display: block; color: #dedbd0; line-height: 1.55; }
       #bible-search-status { color: #c9c5b8; font-size: .875rem; padding: .5rem .15rem; }
+      .bible-book-filter { position: relative; }
+      .bible-book-filter summary {
+        display: block; position: relative; list-style: none; cursor: pointer; overflow: hidden; white-space: nowrap;
+        text-overflow: ellipsis; padding: .375rem 2.25rem .375rem .75rem; min-height: 38px;
+        background: var(--surface-2); color: var(--fg); border: 1px solid var(--border); border-radius: .375rem;
+      }
+      .bible-book-filter summary::-webkit-details-marker { display: none; }
+      .bible-book-filter summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .bible-book-filter summary::after {
+        content: ""; position: absolute; right: 1rem; top: calc(50% - 5px); width: 8px; height: 8px;
+        border-right: 1.5px solid var(--fg-muted); border-bottom: 1.5px solid var(--fg-muted); transform: rotate(45deg);
+      }
+      .bible-book-options {
+        position: absolute; z-index: 20; top: calc(100% + .25rem); left: 0; right: 0; max-height: 18rem;
+        overflow-y: auto; padding: .75rem; background: var(--surface); color: var(--fg); border: 1px solid var(--border);
+        border-radius: .375rem; box-shadow: 0 .25rem .75rem var(--shadow);
+      }
+      .bible-book-options-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .25rem .75rem; }
+      .bible-book-options .form-check-input { background-color: var(--surface-2); border-color: var(--border); accent-color: var(--accent); }
+      .bible-book-options .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+      .bible-book-options .form-check-input:focus { border-color: var(--accent); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent) 25%, transparent); }
       #leitor-texto .bible-search-target { background: #3b310d; border-left: 3px solid #f0c928; border-radius: .25rem; padding: .55rem .65rem; scroll-margin: 1rem; }
 
       /* Leitor da Bíblia: manter contraste nos dois temas. */
@@ -136,6 +157,13 @@
       [data-theme="light"] #leitor-texto .text-warning { color: #9b263d !important; }
       [data-theme="light"] .bible-search-result-text,
       [data-theme="light"] #bible-search-status { color: #754248; }
+      [data-theme="light"] .bible-book-filter summary,
+      [data-theme="light"] .bible-book-options { background: #fff7f5; color: #382326; border-color: #e4c3c0; }
+      [data-theme="light"] .bible-book-filter summary::after { border-color: #754248; }
+      [data-theme="light"] .bible-book-options .form-check-input { background-color: #fff; border-color: #d9a4a4; accent-color: #a83245; }
+      [data-theme="light"] .bible-book-options .form-check-input:checked { background-color: #a83245; border-color: #a83245; }
+      [data-theme="light"] .bible-book-options .form-check-input:focus { border-color: #a83245; box-shadow: 0 0 0 .2rem #a832452e; }
+      [data-theme="light"] .bible-book-filter summary:focus-visible { outline-color: #a83245; }
       [data-theme="light"] #leitor-texto { background: #fff7f5 !important; color: #382326; border-color: #e4c3c0 !important; }
       [data-theme="light"] #leitor-texto hr { border-color: #e4c3c0; }
       [data-theme="light"] #leitor-texto .bible-search-target { background: #f9e5e3; border-left-color: #a83245; }
@@ -458,7 +486,19 @@
           <button id="carregar-capitulo" class="btn btn-warning" type="button">Ler cap&#237;tulo</button>
         </div>
         <form id="bible-search-form" class="row g-2 align-items-center mb-3" role="search">
-          <div class="col"><label class="visually-hidden" for="bible-search-query">Buscar palavras na B&#237;blia</label><input id="bible-search-query" class="form-control bible-search-input" type="search" placeholder="Buscar palavra ou passagem" autocomplete="off"></div>
+          <div class="col-12"><label class="visually-hidden" for="bible-search-query">Buscar palavras na B&#237;blia</label><input id="bible-search-query" class="form-control bible-search-input" type="search" placeholder="Buscar palavra ou passagem" autocomplete="off"></div>
+          <div class="col-12 col-sm-5"><label class="visually-hidden" for="bible-search-testament">Testamento</label><select id="bible-search-testament" class="form-select" aria-label="Filtrar por testamento"><option value="all">Toda a B&#237;blia</option><option value="AT">Antigo Testamento</option><option value="NT">Novo Testamento</option></select></div>
+          <details id="bible-search-book-filter" class="col-12 col-sm-7 bible-book-filter">
+            <summary id="bible-search-book-summary" aria-label="Selecionar livros para pesquisar">Todos os livros</summary>
+            <div class="bible-book-options">
+              <div class="form-check mb-2">
+                <input id="bible-search-all-books" class="form-check-input" type="checkbox" checked>
+                <label class="form-check-label" for="bible-search-all-books">Todos os livros</label>
+              </div>
+              <hr class="my-2">
+              <div id="bible-search-books" class="bible-book-options-list"></div>
+            </div>
+          </details>
           <div class="col-auto d-flex gap-2"><button class="btn btn-outline-warning" type="submit">Buscar na B&#237;blia</button><button id="bible-search-clear" class="btn btn-outline-warning" type="button">Limpar</button></div>
         </form>
         <div id="bible-search-results" class="mb-3" aria-live="polite"></div>
@@ -512,12 +552,19 @@
   const nextButton = document.getElementById('proximo-capitulo');
   const searchForm = document.getElementById('bible-search-form');
   const searchInput = document.getElementById('bible-search-query');
+  const testamentFilter = document.getElementById('bible-search-testament');
+  const allBooksCheckbox = document.getElementById('bible-search-all-books');
+  const bookOptions = document.getElementById('bible-search-books');
+  const bookFilterSummary = document.getElementById('bible-search-book-summary');
   const searchResults = document.getElementById('bible-search-results');
   const clearSearchButton = document.getElementById('bible-search-clear');
   let books = [];
   let allVerses = [];
   let vocabulary = new Set();
   let searchTimer = null;
+  let searchMatches = [];
+  let displayedMatches = 0;
+  const resultsPageSize = 40;
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
   async function initialize() {
@@ -530,6 +577,7 @@
       allVerses = books.flatMap((book, bookIndex) => Object.entries(book.chapters || {}).flatMap(([chapter, verses]) => verses.map(verse => ({ bookIndex, book, chapter: Number(chapter), verse: verse.v ?? verse.number ?? '', text: verse.t ?? verse.text ?? '' }))));
       vocabulary = new Set(allVerses.flatMap(item => normalize(item.text).match(/[a-z0-9]+/g) || []));
       bookSelect.replaceChildren(...books.map((book, position) => new Option(book.name, String(position))));
+      updateSearchBookOptions();
       const params = new URLSearchParams(window.location.search);
       const requestedBook = books.findIndex(book => book.id === params.get('livro'));
       if (requestedBook >= 0) bookSelect.value = String(requestedBook);
@@ -540,6 +588,19 @@
       nextButton.addEventListener('click', () => moveChapter(1));
       searchForm.addEventListener('submit', event => { event.preventDefault(); searchBible(searchInput.value); });
       clearSearchButton.addEventListener('click', clearSearch);
+      testamentFilter.addEventListener('change', () => {
+        updateSearchBookOptions();
+        if (searchInput.value.trim()) searchBible(searchInput.value);
+      });
+      allBooksCheckbox.addEventListener('change', () => {
+        bookOptions.querySelectorAll('input[type="checkbox"]').forEach(checkbox => { checkbox.checked = allBooksCheckbox.checked; });
+        updateSearchBookSummary();
+        if (searchInput.value.trim()) searchBible(searchInput.value);
+      });
+      bookOptions.addEventListener('change', () => {
+        updateSearchBookSummary();
+        if (searchInput.value.trim()) searchBible(searchInput.value);
+      });
       searchInput.addEventListener('input', () => {
         clearTimeout(searchTimer);
         if (!searchInput.value.trim()) { clearSearch(); return; }
@@ -561,6 +622,43 @@
     chapterInput.min = '1';
     chapterInput.max = String(book.chaptersCount);
     chapterInput.value = String(Math.min(Math.max(Number(chapterInput.value) || 1, 1), book.chaptersCount));
+  }
+
+  function updateSearchBookOptions() {
+    const testament = testamentFilter.value;
+    const availableBooks = books
+      .map((book, bookIndex) => ({ book, bookIndex }))
+      .filter(({ book }) => testament === 'all' || book.testament === testament);
+    bookOptions.replaceChildren(...availableBooks.map(({ book, bookIndex }) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'form-check';
+      const checkbox = document.createElement('input');
+      checkbox.id = `bible-search-book-${bookIndex}`;
+      checkbox.className = 'form-check-input';
+      checkbox.type = 'checkbox';
+      checkbox.value = String(bookIndex);
+      checkbox.checked = true;
+      const label = document.createElement('label');
+      label.className = 'form-check-label';
+      label.htmlFor = checkbox.id;
+      label.textContent = book.name;
+      wrapper.append(checkbox, label);
+      return wrapper;
+    }));
+    updateSearchBookSummary();
+  }
+
+  function updateSearchBookSummary() {
+    const checkboxes = [...bookOptions.querySelectorAll('input[type="checkbox"]')];
+    const selectedCount = checkboxes.filter(checkbox => checkbox.checked).length;
+    const totalCount = checkboxes.length;
+    allBooksCheckbox.checked = totalCount > 0 && selectedCount === totalCount;
+    allBooksCheckbox.indeterminate = selectedCount > 0 && selectedCount < totalCount;
+    bookFilterSummary.textContent = selectedCount === totalCount
+      ? `Todos os livros (${totalCount})`
+      : selectedCount === 0
+        ? 'Nenhum livro selecionado'
+        : `${selectedCount} de ${totalCount} livros`;
   }
 
   async function loadChapter() {
@@ -632,7 +730,7 @@
   function searchBible(query) {
     const normalizedQuery = normalize(query).trim();
     const terms = normalizedQuery.match(/[a-z0-9]+/g) || [];
-    if (!terms.length) { searchResults.textContent = 'Digite uma palavra ou expressão para pesquisar.'; return; }
+    if (!terms.length) { searchMatches = []; displayedMatches = 0; searchResults.textContent = 'Digite uma palavra ou expressão para pesquisar.'; return; }
     const candidates = new Map(terms.map(term => [term, new Set([term])]));
     for (const term of terms) {
       if (term.length < 4) continue;
@@ -642,8 +740,14 @@
         if (sharedRoot || closeSpelling) candidates.get(term).add(word);
       }
     }
+    const selectedTestament = testamentFilter.value;
+    const selectedBookIndices = new Set([...bookOptions.querySelectorAll('input[type="checkbox"]:checked')].map(checkbox => Number(checkbox.value)));
+    const scopedVerses = allVerses.filter(item =>
+      (selectedTestament === 'all' || item.book.testament === selectedTestament) &&
+      selectedBookIndices.has(item.bookIndex)
+    );
     const matches = [];
-    for (const item of allVerses) {
+    for (const item of scopedVerses) {
       const normalizedText = normalize(item.text);
       const words = normalizedText.match(/[a-z0-9]+/g) || [];
       const exactPhrase = normalizedText.includes(normalizedQuery);
@@ -651,46 +755,68 @@
       if (exactPhrase || matchedTerms.length) matches.push({ item, exactPhrase, matched: new Set(matchedTerms).size });
     }
     matches.sort((a, b) => Number(b.exactPhrase) - Number(a.exactPhrase) || b.matched - a.matched);
-    const shown = matches.slice(0, 40);
-    if (!shown.length) { searchResults.textContent = 'Nenhuma passagem encontrada. Tente outras palavras ou uma grafia próxima.'; return; }
+    searchMatches = matches;
+    displayedMatches = 0;
+    renderSearchResults();
+  }
+
+  function renderSearchResults() {
+    if (!searchMatches.length) { searchResults.textContent = 'Nenhuma passagem encontrada. Tente outras palavras ou uma grafia próxima.'; return; }
     const heading = document.createElement('div');
     heading.id = 'bible-search-status';
     heading.setAttribute('role', 'status');
-    heading.textContent = `${matches.length} passagem(ns) encontrada(s). Mostrando ${shown.length}. Clique em uma para abrir o versículo.`;
+    heading.textContent = `${searchMatches.length} passagem(ns) encontrada(s). Clique em uma para abrir o versículo.`;
     const list = document.createElement('div');
     list.className = 'bible-search-list';
-    shown.forEach(({ item }) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'bible-search-result';
-      const reference = document.createElement('span');
-      reference.className = 'bible-search-result-reference';
-      reference.textContent = `${item.book.name} ${item.chapter}:${item.verse}`;
-      const text = document.createElement('span');
-      text.className = 'bible-search-result-text';
-      text.textContent = item.text;
-      button.append(reference, text);
-      button.addEventListener('click', () => {
-        bookSelect.value = String(item.bookIndex);
-        updateChapterLimit();
-        chapterInput.value = String(item.chapter);
-        loadChapter().then(() => {
-          const target = reader.querySelector(`[data-verse="${item.verse}"]`);
-          if (target) {
-            target.classList.add('bible-search-target');
-            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-        });
-      });
-      list.append(button);
-    });
+    const moreButton = document.createElement('button');
+    moreButton.type = 'button';
+    moreButton.className = 'btn btn-outline-warning mt-2';
+    moreButton.textContent = 'Mostrar mais resultados';
+    moreButton.addEventListener('click', appendNextResults);
     searchResults.replaceChildren(heading, list);
+
+    function appendNextResults() {
+      const nextResults = searchMatches.slice(displayedMatches, displayedMatches + resultsPageSize);
+      nextResults.forEach(({ item }) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'bible-search-result';
+        const reference = document.createElement('span');
+        reference.className = 'bible-search-result-reference';
+        reference.textContent = `${item.book.name} ${item.chapter}:${item.verse}`;
+        const text = document.createElement('span');
+        text.className = 'bible-search-result-text';
+        text.textContent = item.text;
+        button.append(reference, text);
+        button.addEventListener('click', () => {
+          bookSelect.value = String(item.bookIndex);
+          updateChapterLimit();
+          chapterInput.value = String(item.chapter);
+          loadChapter().then(() => {
+            const target = reader.querySelector(`[data-verse="${item.verse}"]`);
+            if (target) {
+              target.classList.add('bible-search-target');
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        });
+        list.append(button);
+      });
+      displayedMatches += nextResults.length;
+      heading.textContent = `${searchMatches.length} passagem(ns) encontrada(s). Mostrando ${displayedMatches}. Clique em uma para abrir o versículo.`;
+      if (displayedMatches < searchMatches.length) searchResults.append(moreButton);
+      else moreButton.remove();
+    }
+
+    appendNextResults();
   }
 
   function clearSearch() {
     clearTimeout(searchTimer);
     searchInput.value = '';
     searchResults.replaceChildren();
+    searchMatches = [];
+    displayedMatches = 0;
     reader.querySelectorAll('.bible-search-target').forEach(verse => verse.classList.remove('bible-search-target'));
   }
 

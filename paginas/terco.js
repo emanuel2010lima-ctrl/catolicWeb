@@ -178,4 +178,10 @@
   });
   document.getElementById('restart-prayer').addEventListener('click', startPrayer);
   document.getElementById('pray-again').addEventListener('click', startPrayer);
+  document.getElementById('exit-prayer').addEventListener('click', () => {
+    guidedCard.hidden = true;
+    completeMessage.hidden = true;
+    guideSetup.hidden = false;
+    guideSetup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
 })();

@@ -1,20 +1,4 @@
-﻿/* Faixa luminosa decorativa das páginas de conteúdo */
-body::after {
-    content: "";
-    position: fixed;
-    z-index: 9;
-    inset: 0 auto 0 0;
-    width: 24vw;
-    min-width: 150px;
-    max-width: 320px;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.22) 43%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0.22) 57%, rgba(255, 255, 255, 0.03) 75%, transparent 100%);
-    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.4));
-    transform: translateX(-120vw) skewX(-18deg);
-    animation: content-page-shine 8s cubic-bezier(.65, 0, .35, 1) 1 both;
-}
-
-.feature-card {
+﻿.feature-card {
     isolation: isolate;
     background-color: var(--surface);
     transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
@@ -33,7 +17,6 @@ body::after {
     z-index: 4;
 }
 
-/* O banner conserva a mesma imagem nos dois temas e recebe reflexo dourado no hover. */
 .home-page .home-banner {
     background-color: #000;
     background-blend-mode: normal;
@@ -46,11 +29,6 @@ body::after {
     text-shadow: none;
 }
 
-.home-page .home-banner::before {
-    display: block;
-    background: linear-gradient(100deg, transparent 20%, rgba(218, 165, 32, .08) 38%, rgba(255, 215, 90, .48) 50%, rgba(218, 165, 32, .14) 62%, transparent 80%);
-}
-
 .bgs {
     position: relative;
     isolation: isolate;
@@ -58,76 +36,18 @@ body::after {
     transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
 }
 
-.feature-card::before,
-.bgs::before {
-    content: "";
-    position: absolute;
-    z-index: 3;
-    top: -45%;
-    bottom: -45%;
-    left: 0;
-    width: 38%;
-    pointer-events: none;
-    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .08) 30%, rgba(255, 248, 220, .72) 50%, rgba(218, 165, 32, .16) 70%, transparent);
-    transform: translateX(-150%) skewX(-20deg);
-}
-
 .feature-card:hover,
 .feature-card:focus-within,
 .feature-card:active {
     transform: translateY(-6px);
     z-index: 2;
-    box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2) !important;
+    box-shadow: 0 12px 28px rgba(218, 165, 32, .28) !important;
 }
 
 .bgs:hover,
 .bgs:focus-within,
 .bgs:active {
     transform: translateY(-6px);
-    box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2);
-}
-
-.feature-card:hover::before,
-.feature-card:focus-within::before,
-.feature-card:active::before,
-.bgs:hover::before,
-.bgs:focus-within::before,
-.bgs:active::before {
-    animation: feature-card-reflection 1.15s cubic-bezier(.65, 0, .35, 1) both;
-}
-
-@keyframes feature-card-reflection {
-    to { transform: translateX(360%) skewX(-20deg); }
-}
-
-@keyframes content-page-shine {
-    0% {
-        transform: translateX(-120vw) skewX(-18deg);
-        opacity: 1;
-    }
-    28% {
-        transform: translateX(120vw) skewX(-18deg);
-        opacity: 1;
-    }
-    29%, 100% {
-        transform: translateX(120vw) skewX(-18deg);
-        opacity: 0;
-    }
-}
-
-/* No tema claro, os reflexos ficam dourados e discretos. */
-[data-theme="light"] body:not(.home-page)::after {
-    opacity: 0.35;
-}
-
-[data-theme="light"] .feature-card::before,
-[data-theme="light"] .bgs::before {
-    opacity: 0.7;
-    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .04) 30%, rgba(218, 165, 32, .24) 50%, rgba(218, 165, 32, .06) 70%, transparent);
-}
-
-[data-theme="light"] .home-page .home-banner::before {
-    opacity: 1;
-    background: linear-gradient(100deg, transparent 20%, rgba(218, 165, 32, .08) 38%, rgba(255, 215, 90, .48) 50%, rgba(218, 165, 32, .14) 62%, transparent 80%);
+    box-shadow: 0 12px 28px rgba(218, 165, 32, .28);
 }
 

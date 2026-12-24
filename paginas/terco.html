@@ -225,6 +225,8 @@
 </header>
     <main class="rosary-page">
       <section class="rosary-hero bgs" aria-labelledby="page-title">
+        <span class="hero-orbit hero-orbit-left" aria-hidden="true"></span>
+        <span class="hero-orbit hero-orbit-right" aria-hidden="true"></span>
         <div class="hero-mark" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
         <p class="eyebrow">Contemplando a vida de Cristo com Maria</p>
         <h1 id="page-title">Santo Rosário</h1>
@@ -246,7 +248,7 @@
         </article>
       </section>
 
-      <section class="content-section prayer-section" id="rezar" aria-labelledby="prayer-heading">
+      <section class="content-section prayer-section bgs" id="rezar" aria-labelledby="prayer-heading">
         <div class="section-heading">
           <div>
             <span class="section-kicker">Acompanhamento passo a passo</span>
@@ -256,7 +258,7 @@
           <span class="section-icon" aria-hidden="true"><i class="fa-solid fa-hands-praying"></i></span>
         </div>
 
-        <div class="guide-setup" id="guide-setup">
+        <div class="guide-setup bgs" id="guide-setup">
           <label for="mystery-select">Mistérios para este terço</label>
           <select id="mystery-select" class="mystery-select">
             <option value="gozosos">Mistérios Gozosos</option>
@@ -352,7 +354,7 @@ Amém. </p></div>
           </div>
           <a class="video-open" href="https://www.youtube.com/watch?v=FXB4VM13DSY&amp;list=PLrwanULrWdL7cpDXHZLpOWqVPxOu4W4RA&amp;index=9" target="_blank" rel="noopener noreferrer">Abrir no YouTube <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </div>
-        <div class="video-frame-wrap bgs">
+        <div class="video-frame-wrap">
           <iframe src="https://www.youtube-nocookie.com/embed/FXB4VM13DSY?list=PLrwanULrWdL7cpDXHZLpOWqVPxOu4W4RA&amp;index=9&amp;rel=0" title="Vídeo para acompanhar a oração do Rosário" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
       </section>
@@ -378,7 +380,6 @@ Amém. </p></div>
   <script src="../assets/js/theme.js"></script>
   <script src="terco.js"></script>
   <script>
-    document.querySelectorAll('#navbar a, #navbar button, #mobile_menu a, #mobile_menu button').forEach((element) => element.classList.add('bgs'));
     const mobileBtn = document.getElementById('mobile_btn');
     const mobileMenu = document.getElementById('mobile_menu');
     if (mobileBtn && mobileMenu) mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));

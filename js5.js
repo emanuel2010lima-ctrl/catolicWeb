@@ -18,31 +18,32 @@ document.querySelectorAll('#mobile_menu .nav-item').forEach(item => {
     }
 });
 
-// Seleciona a DIV que contém o link e o botão
+// Mobile dropdowns close their siblings while keeping ancestor menus open.
 document.querySelectorAll('#mobile_menu .nav-link').forEach(container => {
     container.addEventListener('click', function (e) {
-        // Se houver um submenu abaixo desta div
         const submenu = this.nextElementSibling;
-        if (submenu && submenu.classList.contains('dropdown-menu')) {
-            e.preventDefault();
+        if (!submenu || !submenu.classList.contains('dropdown-menu')) return;
 
-            const isOpen = submenu.style.display === 'block';
-            document.querySelectorAll('#mobile_menu .dropdown-menu').forEach(menu => {
-                if (menu !== submenu) {
-                    menu.style.display = 'none';
-                    const parentIcon = menu.previousElementSibling?.querySelector('.dropdown-btn i');
-                    parentIcon?.classList.remove('fa-caret-up');
-                    parentIcon?.classList.add('fa-caret-down');
-                }
-            });
-            submenu.style.display = isOpen ? 'none' : 'block';
-
-            const icon = this.querySelector('.dropdown-btn i');
-            if(icon) {
-                icon.classList.toggle('fa-caret-up');
-                icon.classList.toggle('fa-caret-down');
+        e.preventDefault();
+        const isOpen = submenu.style.display === 'block';
+        const parentList = this.parentElement.parentElement;
+        const setOpen = (menu, open) => {
+            menu.style.display = open ? 'block' : 'none';
+            const icon = menu.previousElementSibling?.querySelector('.dropdown-btn i');
+            if (icon) {
+                icon.classList.toggle('fa-caret-up', open);
+                icon.classList.toggle('fa-caret-down', !open);
             }
+        };
+
+        parentList.querySelectorAll(':scope > li > .dropdown-menu').forEach(menu => {
+            if (menu !== submenu) setOpen(menu, false);
+        });
+
+        if (isOpen) {
+            submenu.querySelectorAll('.dropdown-menu').forEach(menu => setOpen(menu, false));
         }
+        setOpen(submenu, !isOpen);
     });
 });
 

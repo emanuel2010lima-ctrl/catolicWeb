@@ -110,12 +110,26 @@ body::after {
 }
 
 [data-theme="light"] body::after {
-    opacity: 0.35;
+    opacity: 0.95;
+    background: linear-gradient(100deg, transparent 0%, rgba(138, 109, 0, 0.04) 25%, rgba(218, 165, 32, 0.3) 43%, rgba(255, 215, 0, 0.92) 50%, rgba(218, 165, 32, 0.34) 57%, rgba(138, 109, 0, 0.05) 75%, transparent 100%);
+    filter: drop-shadow(0 0 22px rgba(184, 134, 11, 0.5));
 }
 
 [data-theme="light"] .feature-card::before,
 [data-theme="light"] .bgs::before {
-    opacity: 0.7;
-    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .04) 30%, rgba(218, 165, 32, .24) 50%, rgba(218, 165, 32, .06) 70%, transparent);
+    opacity: 1;
+    background: linear-gradient(100deg, transparent, rgba(138, 109, 0, .22) 30%, rgba(255, 215, 0, .86) 50%, rgba(184, 134, 11, .38) 70%, transparent);
+}
+
+[data-theme="light"] .feature-card:hover,
+[data-theme="light"] .feature-card:focus-within,
+[data-theme="light"] .feature-card:active {
+    box-shadow: 0 12px 28px rgba(138, 109, 0, .34), 0 0 0 1px rgba(138, 109, 0, .46), 0 0 18px rgba(184, 134, 11, .34) !important;
+}
+
+[data-theme="light"] .bgs:hover,
+[data-theme="light"] .bgs:focus-within,
+[data-theme="light"] .bgs:active {
+    box-shadow: 0 12px 28px rgba(138, 109, 0, .34), 0 0 0 1px rgba(138, 109, 0, .46), 0 0 18px rgba(184, 134, 11, .34);
 }
 

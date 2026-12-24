@@ -194,6 +194,37 @@
 .rosary-footer img { width: auto; height: 40px; }
 .rosary-footer p { margin: 0; color: var(--fg-muted); font-size: 10px; }
 
+[data-theme="light"] .rosary-page-body .rosary-hero,
+[data-theme="light"] .rosary-page-body .intro-card,
+[data-theme="light"] .rosary-page-body .prayer-section,
+[data-theme="light"] .rosary-page-body .guide-setup,
+[data-theme="light"] .rosary-page-body .guided-card,
+[data-theme="light"] .rosary-page-body .video-section,
+[data-theme="light"] .rosary-page-body .how-list li,
+[data-theme="light"] .rosary-page-body .mystery-tabs,
+[data-theme="light"] .rosary-page-body .mystery-card,
+[data-theme="light"] .rosary-page-body .closing-prayer {
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+}
+
+[data-theme="light"] .rosary-page-body .mystery-select,
+[data-theme="light"] .rosary-page-body .secondary-button,
+[data-theme="light"] .rosary-page-body .video-open {
+  border-color: color-mix(in srgb, var(--accent) 72%, var(--border));
+}
+
+[data-theme="light"] .rosary-page-body .mystery-tabs button[aria-selected="true"] {
+  border: 1px solid var(--accent);
+}
+
+[data-theme="light"] .rosary-page-body .mystery-tabs button:focus-visible,
+[data-theme="light"] .rosary-page-body .mystery-select:focus-visible,
+[data-theme="light"] .rosary-page-body .secondary-button:focus-visible,
+[data-theme="light"] .rosary-page-body .video-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 [hidden] { display: none !important; }
 
 @media (max-width: 680px) {

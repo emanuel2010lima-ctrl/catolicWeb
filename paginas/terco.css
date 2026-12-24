@@ -230,10 +230,27 @@
 @media (max-width: 680px) {
   .rosary-page { width: min(100% - 28px, 1080px); padding-top: 18px; }
   .rosary-hero { padding-right: 17px; padding-left: 17px; border-radius: 20px; }
-  .rosary-page-body::after { width: clamp(72px, 18vw, 130px); min-width: 0; }
+  .rosary-page-body::after { display: none; }
   .rosary-hero .hero-orbit-left { top: -105px; left: -78px; width: clamp(130px, 38vw, 165px); height: clamp(130px, 38vw, 165px); }
   .rosary-hero .hero-orbit-right { right: -92px; bottom: -112px; width: clamp(190px, 52vw, 220px); height: clamp(190px, 52vw, 220px); }
-  .rosary-hero.bgs::before { top: -16%; bottom: -16%; width: 27%; }
+  .rosary-page .bgs::before {
+    top: -14%;
+    bottom: -14%;
+    width: 30%;
+    opacity: 0;
+    transform: translateX(-150%) skewX(-20deg);
+    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .04) 30%, rgba(255, 248, 220, .34) 50%, rgba(218, 165, 32, .08) 70%, transparent);
+  }
+  .rosary-page .bgs.is-reflecting::before {
+    opacity: 1;
+    animation: rosary-mobile-reflection 1.15s cubic-bezier(.65, 0, .35, 1);
+  }
+  [data-theme="light"] .rosary-page .bgs.is-reflecting::before {
+    background: linear-gradient(100deg, transparent, rgba(138, 109, 0, .22) 30%, rgba(255, 215, 0, .86) 50%, rgba(184, 134, 11, .38) 70%, transparent);
+  }
+  .rosary-page .bgs:hover,
+  .rosary-page .bgs:focus-within,
+  .rosary-page .bgs:active { transform: none; }
   .intro-grid { grid-template-columns: 1fr; }
   .intro-card { padding: 20px; }
   .content-section { margin-top: 39px; }
@@ -264,6 +281,11 @@
   .mystery-number { display: block; margin-bottom: 4px; }
   .closing-prayer { align-items: flex-start; padding: 19px; }
   .rosary-footer { width: min(100% - 28px, 1080px); }
+}
+
+@keyframes rosary-mobile-reflection {
+  from { transform: translateX(-150%) skewX(-20deg); }
+  to { transform: translateX(360%) skewX(-20deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,22 @@
 (() => {
+  const mobileEffect = window.matchMedia('(max-width: 680px)');
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!mobileEffect.matches) return;
+    const card = event.target.closest('.bgs');
+    if (!card) return;
+
+    card.classList.remove('is-reflecting');
+    void card.offsetWidth;
+    card.classList.add('is-reflecting');
+    window.setTimeout(() => card.classList.remove('is-reflecting'), 1300);
+  });
+
+  document.addEventListener('animationend', (event) => {
+    if (event.animationName !== 'rosary-mobile-reflection') return;
+    event.target.classList.remove('is-reflecting');
+  });
+
   const prayers = {
     sinal: `Em nome do Pai,\ne do Filho,\ne do Espírito Santo.\n\nAmém.`,
     credo: `Creio em Deus Pai todo-poderoso,\ncriador do céu e da terra.\nE em Jesus Cristo, seu único Filho, nosso Senhor,\nque foi concebido pelo poder do Espírito Santo;\nnasceu da Virgem Maria,\npadeceu sob Pôncio Pilatos,\nfoi crucificado, morto e sepultado;\ndesceu à mansão dos mortos;\nressuscitou ao terceiro dia;\nsubiu aos céus,\nestá sentado à direita de Deus Pai todo-poderoso,\nde onde há de vir a julgar os vivos e os mortos.\n\nCreio no Espírito Santo,\nna santa Igreja Católica,\nna comunhão dos santos,\nna remissão dos pecados,\nna ressurreição da carne\ne na vida eterna.\n\nAmém.`,

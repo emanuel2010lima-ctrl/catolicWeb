@@ -520,6 +520,24 @@
     #app .library-app .reader-text p {font-size:calc(1.2em + 2px)!important}
     body #study-toggle {color:var(--accent-strong);border-color:var(--accent-strong)}
     body #study-toggle svg {stroke-width:2.2}
+    :root {
+      --primary: oklch(.77 .13 82);
+      --book-gold: oklch(.81 .12 85);
+      --gold-soft: oklch(.86 .09 84);
+    }
+    .reader-dialog.parchment { --primary: oklch(.50 .09 75); }
+    .light-library {
+      --primary: oklch(.52 .10 77);
+      --gold-soft: oklch(.52 .08 75);
+    }
+    #site-header {
+      --accent: #efc200;
+      --accent-strong: #f8c200;
+    }
+    [data-theme="light"] #site-header {
+      --accent: #8a6d00;
+      --accent-strong: #6f5700;
+    }
   </style>
 </head>
 <body>
@@ -578,10 +596,10 @@
             <li><a href="#">Orações próprias</a></li>
           </ul>
         </li>
-        <li class="nav-item has-dropdown active">
+        <li class="nav-item has-dropdown">
           <div class="nav-link"><a href="#">Veja Mais</a><button class="dropdown-btn" aria-label="Abrir menu Veja Mais"><i class="fa-solid fa-caret-down"></i></button></div>
           <ul class="dropdown-menu">
-            <li><a href="patristica.html" aria-current="page">Patrística</a></li>
+            <li><a href="patristica.html" aria-current="page" class="nav-item active">Patrística</a></li>
             <li><a href="liturgia.html">Liturgia Diária</a></li>
           </ul>
         </li>

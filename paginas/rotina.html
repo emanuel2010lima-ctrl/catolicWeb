@@ -307,7 +307,7 @@
           <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
             <div>
               <h2 class="text-xl font-bold text-gray-800">Itinerário Anual — Catecismo da Igreja Católica</h2>
-              <p class="text-sm text-gray-600">Leitura diária estruturada (~7 a 8 parágrafos/dia) com apoios interdisciplinares.</p>
+              <p class="text-sm text-gray-600">Leitura diária de cerca de 8 parágrafos, com indicações interdisciplinares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
             </div>
             <div class="flex items-center gap-2">
               <label class="text-sm font-semibold">Dia (1 a 365):</label>
@@ -340,7 +340,7 @@
           <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
             <div>
               <h2 class="text-xl font-bold text-gray-800">Plano anual &#8212; Bíblia Católica (73 livros)</h2>
-              <p class="text-sm text-gray-600">Plano distribuído pelos 73 livros e pelos capítulos disponíveis na Bíblia de Matos Soares.</p>
+              <p class="text-sm text-gray-600">Plano distribuído pelos 73 livros e pelos capítulos disponíveis na Bíblia de Matos Soares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="bible-day-input" class="text-sm font-semibold">Dia (1 a 365):</label>
@@ -443,58 +443,58 @@
       return `${year}-${month}-${day}`;
     }
 
-    // BASE INTERDISCIPLINAR DO CATECISMO (Amostra estruturada dos principais blocos)
+    // BASE INTERDISCIPLINAR DO CATECISMO (indicações por etapa do plano)
     const cicInterdisciplinaryMap = [
       {
         startDay: 1, endDay: 7,
-        part: "Prólogo & Profissão de Fé (§§ 1–49)",
+        part: "Prólogo e Profissão de Fé (§§ 1–49)",
         interdisciplinary: [
-          { area: "Filosofia (Metafísica e Teodiceia)", topic: "As Cinco Vias de São Tomás de Aquino e o conceito de 'Motor Imóvel' e 'Causa Primeira' em Aristóteles (Metafísica, Livro XII) para entender como a razão humana conhece Deus." },
-          { area: "História da Igreja", topic: "O Concílio Vaticano II e o Sínodo Extraordinário de 1985 que motivou a redação do Catecismo." }
+          { area: "Filosofia (metafísica e teodiceia)", topic: "As Cinco Vias de São Tomás de Aquino partem do movimento, das causas, da contingência, dos graus de perfeição e da ordem para argumentar que a realidade depende de Deus. O conceito aristotélico de motor imóvel ajuda a compreender esse raciocínio." },
+          { area: "História da Igreja", topic: "O Catecismo foi elaborado após o Concílio Vaticano II. O Sínodo Extraordinário de 1985 pediu uma exposição orgânica da fé católica, que levou à preparação do Catecismo." }
         ]
       },
       {
         startDay: 8, endDay: 25,
         part: "A Revelação Divina e a Sagrada Escritura (§§ 50–141)",
         interdisciplinary: [
-          { area: "Hermenêutica Bíblica", topic: "Os quatro sentidos da Escritura (Literal, Alegórico, Moral e Anagógico) desenvolvidos pelos Padres da Igreja (Orígenes e Santo Agostinho)." },
-          { area: "Patrística", topic: "O conceito de Tradição Apostólica em Santo Irineu de Lyon (Adversus Haereses)." }
+          { area: "Hermenêutica bíblica", topic: "A tradição cristã lê a Escritura considerando os sentidos literal, alegórico, moral e anagógico. Esses sentidos ajudam a relacionar o texto, a fé em Cristo, a vida cristã e a esperança eterna." },
+          { area: "Patrística", topic: "Santo Irineu de Lyon defende a transmissão da fé recebida dos apóstolos em sua obra Contra as Heresias (Adversus Haereses)." }
         ]
       },
       {
         startDay: 26, endDay: 60,
         part: "A Criação, os Anjos e o Homem (§§ 279–421)",
         interdisciplinary: [
-          { area: "Antropologia Filosófica (Hilemorfismo)", topic: "A união substancial de corpo e alma segundo Aristóteles (De Anima) e São Tomás de Aquino: a alma como 'forma' do corpo (CIC § 365)." },
-          { area: "Ciência e Fé", topic: "Distinção entre causa primeira (criação ex nihilo) e causas secundárias (evolução e leis físicas)." }
+          { area: "Antropologia filosófica (hilemorfismo)", topic: "Para Aristóteles e São Tomás de Aquino, o ser humano é uma unidade de corpo e alma. A alma é a forma do corpo, não uma pessoa separada dele (CIC § 365)." },
+          { area: "Ciência e fé", topic: "A criação ex nihilo afirma que tudo depende de Deus. As causas segundas, como processos naturais e leis físicas, descrevem como as criaturas agem; não precisam ser tratadas como concorrentes da ação criadora de Deus." }
         ]
       },
       {
         startDay: 61, endDay: 150,
         part: "Cristologia e Mistério Pascal (§§ 422–682)",
         interdisciplinary: [
-          { area: "Filosofia Grega (Ontologia)", topic: "Os conceitos de 'Substância' (Ousia), 'Natureza' (Physis) e 'Pessoa' (Hypostasis) definidos nos Concílios de Niceia, Éfeso e Calcedônia." }
+          { area: "Filosofia grega (ontologia)", topic: "Ousia (substância), physis (natureza) e hypostasis (pessoa) são termos usados pela reflexão cristã antiga. Eles ajudam a expressar que Jesus Cristo é uma só pessoa, verdadeiramente divina e verdadeiramente humana." }
         ]
       },
       {
         startDay: 151, endDay: 240,
         part: "Os Sacramentos da Igreja (§§ 1066–1690)",
         interdisciplinary: [
-          { area: "Filosofia Aristotélico-Tomista", topic: "Teoria da 'Substância e Acidentes' para compreender a Transubstanciação na Eucaristia (§ 1376), além da distinção entre 'Matéria e Forma' nos sacramentos." }
+          { area: "Filosofia aristotélico-tomista", topic: "A distinção entre substância e acidentes ajuda a compreender a transubstanciação eucarística: muda a realidade do pão e do vinho, enquanto permanecem suas características perceptíveis (CIC § 1376). A distinção entre matéria e forma também é usada para explicar os sinais sacramentais." }
         ]
       },
       {
         startDay: 241, endDay: 320,
-        part: "A Vida em Cristo e Moral Católica (§§ 1691–2557)",
+        part: "A Vida em Cristo e a Moral Católica (§§ 1691–2557)",
         interdisciplinary: [
-          { area: "Ética das Virtudes", topic: "Ética a Nicômaco de Aristóteles (o justo meio e o hábito virtuoso) integrada às Virtudes Teologais e à Lei Natural em São Tomás de Aquino." }
+          { area: "Ética das virtudes (Aristóteles e São Tomás)", topic: "Aristóteles entende a virtude como uma disposição estável formada pela prática do bem. São Tomás integra essa reflexão à lei natural e distingue virtudes humanas das virtudes teologais: fé, esperança e caridade." }
         ]
       },
       {
         startDay: 321, endDay: 365,
         part: "A Oração Cristã e o Pai-Nosso (§§ 2558–2865)",
         interdisciplinary: [
-          { area: "Teologia Mística e Espiritualidade", topic: "As três vias da vida espiritual (Purgativa, Iluminativa e Unitiva) em Santa Teresa d'Ávila e São João da Cruz." }
+          { area: "Espiritualidade cristã", topic: "A tradição espiritual descreve caminhos de purificação, iluminação e união com Deus. Santa Teresa d’Ávila e São João da Cruz ajudam a compreender esse crescimento na oração." }
         ]
       }
     ];
@@ -1117,11 +1117,19 @@
       renderBibleDashboard();
     }
 
+    function getNextIncompleteReadingDay(completedDays) {
+      for (let day = 1; day <= 365; day += 1) {
+        if (!completedDays.has(day)) return day;
+      }
+      return 365;
+    }
+
     async function loadBibleProgress() {
       const { data, error } = await supabaseClient.from('bible_progress').select('day_number').eq('user_id', currentUser.id).eq('completed', true);
       if (error) { showAppMessage(`Não foi possível carregar o progresso da Bíblia. ${error.message}`); return; }
-      bibleCompletedDays = new Set((data || []).map(item => item.day_number));
-      renderBibleDashboard();
+      bibleCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
+      document.getElementById('bible-day-input').value = getNextIncompleteReadingDay(bibleCompletedDays);
+      renderBibleDay();
     }
 
     function renderBibleDashboard() {
@@ -1210,7 +1218,7 @@
       const startP = Math.floor(((day - 1) * totalParagraphs) / 365) + 1;
       const endP = Math.floor((day * totalParagraphs) / 365);
 
-      const block = cicInterdisciplinaryMap.find(b => day >= b.startDay && day <= b.endDay) || cicInterdisciplinaryMap[0];
+      const block = cicInterdisciplinaryMap.find(item => day >= item.startDay && day <= item.endDay) || cicInterdisciplinaryMap[0];
       const isDone = cicCompletedDays.has(day);
       const vaticanPages = getVaticanParagraphPages(startP, endP);
 
@@ -1231,15 +1239,12 @@
           const url = `https://www.vatican.va/archive/cathechism_po/index_new/${file}#${pageStart}`;
           return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded border border-yellow-700 px-4 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" aria-label="Abrir os parágrafos ${pageStart} a ${pageEnd} no site do Vaticano; você será redirecionado">Ler §§ ${pageStart}–${pageEnd} no Vaticano ↗</a>`;
         }).join('')}</div>
-        <p class="mb-5 text-xs text-gray-500">VocÃª serÃ¡ redirecionado Ã  pÃ¡gina oficial do Vaticano que contÃ©m cada trecho.</p>
-        <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">📚 Conteúdos Interdisciplinares Necessários para Compreensão:</h4>
+        <p class="mb-5 text-xs text-gray-500">Você será direcionado à página oficial do Vaticano que contém cada trecho.</p>
+        <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">📚 Conteúdos interdisciplinares para compreender a leitura</h4>
         <div class="space-y-3">
-          ${block.interdisciplinary.map(item => `
-            <div class="bg-white p-3 rounded border border-gray-200">
-              <span class="text-xs font-bold text-yellow-800 block">${item.area}</span>
-              <p class="text-sm text-gray-700 mt-0.5">${item.topic}</p>
-            </div>
-          `).join('')}
+          ${block.interdisciplinary.map(item => '<article class="bg-white p-3 rounded border border-gray-200">' +
+            '<span class="text-xs font-bold text-yellow-800 block">' + item.area + '</span>' +
+            '<p class="text-sm text-gray-700 mt-1">' + item.topic + '</p></article>').join('')}
         </div>
       `;
       renderCicDashboard();
@@ -1255,8 +1260,9 @@
         showAppMessage(`Não foi possível carregar o progresso do Catecismo. ${error.message}`);
         return;
       }
-      cicCompletedDays = new Set((data || []).map(item => item.day_number));
-      renderCicDashboard();
+      cicCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
+      document.getElementById('cic-day-input').value = getNextIncompleteReadingDay(cicCompletedDays);
+      renderCicDay();
     }
 
     function renderCicDashboard() {

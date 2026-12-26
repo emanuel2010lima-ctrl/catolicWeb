@@ -109,7 +109,17 @@
 .guide-progress-head span:last-child { color: var(--accent-strong); }
 .progress-track { height: 4px; margin: 11px 0 28px; overflow: hidden; background: var(--surface-3); border-radius: 9px; }
 .progress-track span { display: block; width: 0; height: 100%; background: var(--accent); border-radius: inherit; transition: width .25s ease; }
-.prayer-step { min-height: 235px; text-align: center; }
+.prayer-step {
+  min-height: min(235px, 35vh);
+  max-height: min(52vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 14px 14px 4px;
+  text-align: center;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+.prayer-step:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .step-kicker { margin: 0 0 8px; color: var(--accent-strong); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; }
 .prayer-step h3 { margin: 0 0 12px; font-size: clamp(24px, 4vw, 32px); }
 .step-clause-label { margin: 0 0 4px; color: var(--accent-strong); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
@@ -250,7 +260,10 @@
   }
   .rosary-page .bgs:hover,
   .rosary-page .bgs:focus-within,
-  .rosary-page .bgs:active { transform: none; }
+  .rosary-page .bgs:active { transform: none; box-shadow: none; }
+  .rosary-page .bgs:hover:not(.is-reflecting)::before,
+  .rosary-page .bgs:focus-within:not(.is-reflecting)::before,
+  .rosary-page .bgs:active:not(.is-reflecting)::before { animation: none; }
   .intro-grid { grid-template-columns: 1fr; }
   .intro-card { padding: 20px; }
   .content-section { margin-top: 39px; }

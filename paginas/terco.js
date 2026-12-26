@@ -1,15 +1,20 @@
 (() => {
   const mobileEffect = window.matchMedia('(max-width: 680px)');
+  let lastReflectedCard = null;
 
   document.addEventListener('pointerdown', (event) => {
     if (!mobileEffect.matches) return;
     const card = event.target.closest('.bgs');
-    if (!card) return;
+    if (!card || card === lastReflectedCard) return;
+    lastReflectedCard = card;
 
-    card.classList.remove('is-reflecting');
-    void card.offsetWidth;
-    card.classList.add('is-reflecting');
-    window.setTimeout(() => card.classList.remove('is-reflecting'), 1300);
+    let currentCard = card;
+    while (currentCard) {
+      currentCard.classList.remove('is-reflecting');
+      void currentCard.offsetWidth;
+      currentCard.classList.add('is-reflecting');
+      currentCard = currentCard.parentElement?.closest('.bgs') || null;
+    }
   });
 
   document.addEventListener('animationend', (event) => {
@@ -148,6 +153,7 @@
   function renderStep() {
     const step = steps[stepIndex];
     const percent = Math.round(((stepIndex + 1) / steps.length) * 100);
+    document.querySelector('.prayer-step').scrollTop = 0;
     document.getElementById('step-count').textContent = `Etapa ${stepIndex + 1} de ${steps.length}`;
     document.getElementById('step-category').textContent = step.category;
     document.getElementById('step-kicker').textContent = step.kicker || '';

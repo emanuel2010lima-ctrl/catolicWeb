@@ -181,7 +181,7 @@
 .mystery-card { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
 .mystery-card-top { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
 .mystery-number { color: var(--accent-strong); font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
-.mystery-card h3 { margin: 0; font-size: 18px; }
+.mystery-card h3 { margin: 0; font-size: 22px; }
 .mystery-clause-label { margin: 12px 0 3px; color: var(--accent-strong); font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
 .mystery-clause { margin: 0 0 11px; color: var(--fg); font-family: Georgia, serif; font-size: 13px; font-style: italic; line-height: 1.65; }
 .mystery-card .scripture-citation { margin: 0 0 9px; color: var(--accent-strong); font-size: 11px; font-weight: 700; }

@@ -72,6 +72,8 @@
     .cic-dashboard-grid button { aspect-ratio: 1; min-width: 0; padding: 0; font-size: .7rem; }
     .cic-dashboard-grid button.completed { background: #166534; color: var(--fg); }
     .cic-dashboard-grid button.selected { outline: 2px solid var(--site-gold); outline-offset: 1px; }
+    .cic-reading-title { font-size: 1.5rem !important; line-height: 1.2; }
+    .cic-reading-part { font-size: .875rem !important; line-height: 1.35; }
     .weekly-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
     .schedule-form-control { background: #090909; border: 1px solid #454545; color: var(--fg); border-radius: .5rem; }
     .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
@@ -1226,8 +1228,8 @@
         <div class="flex justify-between items-center border-b border-yellow-600/30 pb-3 mb-4">
           <div>
             <span class="text-xs uppercase tracking-wider text-yellow-800 font-bold">Dia ${day} de 365</span>
-            <h3 class="text-xl font-bold text-gray-900">Leitura: Parágrafos §§ ${startP} a ${endP}</h3>
-            <p class="text-xs text-gray-500">${block.part}</p>
+            <h3 class="cic-reading-title font-bold text-gray-900">Leitura: Parágrafos §§ ${startP} a ${endP}</h3>
+            <p class="cic-reading-part text-gray-500">${block.part}</p>
           </div>
           <button onclick="toggleCicDone(${day}, ${!isDone})" class="px-4 py-2 rounded text-sm font-semibold ${isDone ? 'bg-green-700 text-white' : 'border border-yellow-700 text-yellow-900'}">
             ${isDone ? '✓ Concluído' : 'Marcar como Lido'}
@@ -1585,5 +1587,6 @@
     <script src="search-target.js"></script>
     <script src="../assets/js/theme.js"></script>
 <script src="image-credits.js"></script>
+    <script src="modo-estudo.js"></script>
 </body>
 </html>

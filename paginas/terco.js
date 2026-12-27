@@ -101,10 +101,10 @@
     list.innerHTML = group.mysteries.map(([title, citation, passage, clause], index) => `
       <article class="mystery-card bgs">
         <div class="mystery-card-top"><span class="mystery-number">${index + 1}º mistério</span><h3>${title}</h3></div>
-        <p class="mystery-clause-label">Cláusula para a Ave-Maria</p>
-        <p class="mystery-clause">Jesus, ${clause}.</p>
         <p class="scripture-citation">${citation}</p>
         <blockquote>${passage}</blockquote>
+        <p class="mystery-clause-label">Cláusula para a Ave-Maria</p>
+        <p class="mystery-clause">Jesus, ${clause}.</p>
         <p class="prayer-sequence"><strong>Depois da leitura:</strong> faça uma breve pausa; reze 1x Pai-Nosso, 10x Ave-Marias e 1x Glória ao Pai. Se ativar a cláusula, diga-a após “Jesus” em cada Ave-Maria. A invocação de Fátima é opcional.</p>
       </article>`).join('');
   }

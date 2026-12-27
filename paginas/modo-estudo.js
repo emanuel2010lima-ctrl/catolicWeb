@@ -1,10 +1,65 @@
 (() => {
+  const prayer = 'Criador inefável, que, em meio aos tesouros de Vossa Sabedoria, elegestes três hierarquias de anjos e as dispusestes em uma ordem admirável acima dos Céus, que dispusestes com tanta beleza as partes do universo; Vós, a quem chamamos a verdadeira Fonte de Luz e de Sabedoria, e o Princípio supereminente, dignai-vos derramar sobre as trevas de minha inteligência um raio de Vossa clareza. Afastai para longe de mim a dupla obscuridade na qual nasci: o pecado e a ignorância.\n\nVós, que tornais eloquente a língua das criancinhas, modelai minha palavra e derramai nos meus lábios a graça de Vossa bênção. Dai-me a penetração da inteligência, a faculdade de lembrar-me, o método e a facilidade do estudo, a profundidade na interpretação e uma graça abundante de expressão. Fortificai meu estudo, dirigi o seu curso, aperfeiçoai o seu fim, Vós que sois verdadeiro Deus e verdadeiro homem, e que viveis nos séculos dos séculos. Amém.';
+  const isPrayerOnlyPage = location.pathname.replace(/\/$/, '').endsWith('/rotina.html');
+
+  if (isPrayerOnlyPage) {
+    if (document.body.dataset.studyPrayerReady) return;
+    document.body.dataset.studyPrayerReady = 'true';
+
+    const style = document.createElement('style');
+    style.textContent = `
+      #study-toggle{position:fixed;right:22px;bottom:92px;z-index:2147483000;display:grid;place-items:center;width:56px;height:56px;border:2px solid var(--site-gold,#efc200);border-radius:50%;background:var(--surface,var(--site-surface,#171717));color:var(--site-gold,#efc200);box-shadow:0 8px 28px #0009;cursor:pointer;transition:transform .2s,box-shadow .2s}
+      #study-toggle svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      #study-toggle:hover{transform:translateY(-3px);box-shadow:0 12px 32px #0009}
+      #study-toggle:focus-visible,#study-prayer button:focus-visible{outline:3px solid color-mix(in srgb,var(--site-gold,#efc200) 55%,white);outline-offset:3px}
+      #study-prayer{position:fixed;inset:0;z-index:2147483001;display:grid;place-items:center;padding:18px;background:#0009}
+      #study-prayer[hidden]{display:none}
+      #study-prayer-card{box-sizing:border-box;width:min(650px,100%);max-height:85vh;overflow:auto;padding:24px;border:1px solid color-mix(in srgb,var(--site-gold,#efc200) 35%,transparent);border-radius:16px;background:var(--surface,var(--site-surface,#171717));color:var(--fg,#f5f5f5);box-shadow:0 12px 48px #0008;font:16px/1.7 Georgia,serif}
+      #study-prayer-card h2{margin:0 0 12px;font:600 22px/1.3 system-ui,sans-serif}
+      #study-prayer-card p{white-space:pre-line}
+      #study-prayer button{border:1px solid var(--site-gold,#efc200);border-radius:10px;padding:9px 14px;background:var(--site-gold,#efc200);color:#171717;font:600 13px system-ui,sans-serif;cursor:pointer}
+      @media(max-width:640px){#study-toggle{right:14px;bottom:86px}}
+    `;
+    document.head.append(style);
+
+    const toggle = document.createElement('button');
+    toggle.id = 'study-toggle';
+    toggle.type = 'button';
+    toggle.title = 'Abrir oração de Santo Tomás de Aquino';
+    toggle.setAttribute('aria-label', toggle.title);
+    toggle.setAttribute('aria-haspopup', 'dialog');
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2C9.7 4.5 6.4 4.1 3 5.2v13.1c3.5-1.1 6.7-.7 9 1.1 2.3-1.8 5.5-2.2 9-1.1V5.2c-3.4-1.1-6.7-.7-9 1z"/><path d="M12 6.5v12.7M6.5 8.4c1.3-.1 2.5.1 3.5.6m8-0.6c-1.3-.1-2.5.1-3.5.6M6.5 11.8c1.3-.1 2.5.1 3.5.6m8-0.6c-1.3-.1-2.5.1-3.5.6"/></svg>';
+
+    const prayerModal = document.createElement('div');
+    prayerModal.id = 'study-prayer';
+    prayerModal.hidden = true;
+    prayerModal.innerHTML = '<section id="study-prayer-card" role="dialog" aria-modal="true" aria-labelledby="study-prayer-title"><h2 id="study-prayer-title">Oração de Santo Tomás de Aquino para antes dos estudos</h2><p></p><button type="button" id="study-prayer-close">Começar a estudar</button></section>';
+    prayerModal.querySelector('p').textContent = prayer;
+    document.body.append(toggle, prayerModal);
+
+    const closeButton = prayerModal.querySelector('#study-prayer-close');
+    const closePrayer = () => {
+      prayerModal.hidden = true;
+      toggle.focus();
+    };
+    toggle.addEventListener('click', () => {
+      prayerModal.hidden = false;
+      closeButton.focus();
+    });
+    closeButton.addEventListener('click', closePrayer);
+    prayerModal.addEventListener('click', event => {
+      if (event.target === prayerModal) closePrayer();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !prayerModal.hidden) closePrayer();
+    });
+    return;
+  }
+
   const client = window.catolicWebSupabase;
   if (!client || document.body.dataset.studyModeReady) return;
-  if (location.pathname.replace(/\/$/, '').endsWith('/rotina.html')) return;
   document.body.dataset.studyModeReady = 'true';
 
-  const prayer = 'Criador inefável, que, em meio aos tesouros de Vossa Sabedoria, elegestes três hierarquias de anjos e as dispusestes em uma ordem admirável acima dos Céus, que dispusestes com tanta beleza as partes do universo; Vós, a quem chamamos a verdadeira Fonte de Luz e de Sabedoria, e o Princípio supereminente, dignai-vos derramar sobre as trevas de minha inteligência um raio de Vossa clareza. Afastai para longe de mim a dupla obscuridade na qual nasci: o pecado e a ignorância.\n\nVós, que tornais eloquente a língua das criancinhas, modelai minha palavra e derramai nos meus lábios a graça de Vossa bênção. Dai-me a penetração da inteligência, a faculdade de lembrar-me, o método e a facilidade do estudo, a profundidade na interpretação e uma graça abundante de expressão. Fortificai meu estudo, dirigi o seu curso, aperfeiçoai o seu fim, Vós que sois verdadeiro Deus e verdadeiro homem, e que viveis nos séculos dos séculos. Amém.';
   const style = document.createElement('style');
   style.textContent = `
     #study-toggle{position:fixed;right:22px;bottom:22px;z-index:2147483000;display:grid;place-items:center;width:56px;height:56px;border:1px solid color-mix(in srgb,var(--accent) 78%,#fff);border-radius:50%;background:var(--surface);color:var(--accent);box-shadow:0 8px 28px var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}

@@ -74,6 +74,10 @@
     .cic-dashboard-grid button.selected { outline: 2px solid var(--site-gold); outline-offset: 1px; }
     .cic-reading-title { font-size: 1.5rem !important; line-height: 1.2; }
     .cic-reading-part { font-size: .875rem !important; line-height: 1.35; }
+    .password-field { position: relative; }
+    .password-toggle { position: absolute; top: 50%; right: 10px; display: grid; width: 36px; height: 36px; place-items: center; padding: 0; color: #555; background: transparent; border: 0; border-radius: 50%; cursor: pointer; transform: translateY(-50%); }
+    .password-toggle:hover { color: #8a6b00; }
+    .password-toggle:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 2px; }
     .weekly-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
     .schedule-form-control { background: #090909; border: 1px solid #454545; color: var(--fg); border-radius: .5rem; }
     .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
@@ -167,7 +171,10 @@
       <p id="auth-description" class="text-sm text-gray-500 italic mb-6">"Ora et Labora" — Regra de Vida e Estudo</p>
       <form id="auth-form" onsubmit="event.preventDefault(); handleLogin()">
         <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email" required class="w-full p-3 mb-3 border rounded focus:outline-none focus:border-yellow-600">
-        <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" minlength="6" required class="w-full p-3 mb-4 border rounded focus:outline-none focus:border-yellow-600">
+        <div class="password-field mb-4">
+          <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" minlength="6" required class="w-full p-3 pr-12 border rounded focus:outline-none focus:border-yellow-600">
+          <button id="password-visibility-toggle" type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+        </div>
         <div id="login-actions" class="flex gap-2">
           <button type="submit" class="flex-1 bg-marian text-white py-2.5 rounded font-semibold hover:opacity-90">Entrar</button>
           <button type="button" onclick="setAuthMode('sign-up')" class="flex-1 bg-gold text-white py-2.5 rounded font-semibold hover:opacity-90">Cadastrar</button>
@@ -570,7 +577,8 @@
         if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) {
-          showAuthMessage(error.message);
+          const isUnconfirmedEmail = error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message || '');
+          showAuthMessage(isUnconfirmedEmail ? 'Confirme seu e-mail antes de entrar.' : error.message);
           return;
         }
         await checkSession();
@@ -1579,6 +1587,17 @@
       aiLauncher.setAttribute('aria-expanded', String(opening));
     });
     document.getElementById('eucaristia-close').addEventListener('click', closeAi);
+    const passwordInput = document.getElementById('password');
+    const passwordToggle = document.getElementById('password-visibility-toggle');
+    passwordToggle.addEventListener('click', () => {
+      const showPassword = passwordInput.type === 'password';
+      passwordInput.type = showPassword ? 'text' : 'password';
+      passwordToggle.setAttribute('aria-pressed', String(showPassword));
+      passwordToggle.setAttribute('aria-label', showPassword ? 'Ocultar senha' : 'Mostrar senha');
+      passwordToggle.title = showPassword ? 'Ocultar senha' : 'Mostrar senha';
+      passwordToggle.querySelector('i').classList.toggle('fa-eye', !showPassword);
+      passwordToggle.querySelector('i').classList.toggle('fa-eye-slash', showPassword);
+    });
     document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAi(); });
     document.getElementById('schedule-list').addEventListener('change', updateScheduleCompletion);
     document.getElementById('schedule-edit-form').addEventListener('submit', saveEditedScheduleItem);

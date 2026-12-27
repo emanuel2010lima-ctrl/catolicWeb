@@ -35,7 +35,8 @@
     prayerModal.hidden = true;
     prayerModal.innerHTML = '<section id="study-prayer-card" role="dialog" aria-modal="true" aria-labelledby="study-prayer-title"><h2 id="study-prayer-title">Oração de Santo Tomás de Aquino para antes dos estudos</h2><p></p><button type="button" id="study-prayer-close">Começar a estudar</button></section>';
     prayerModal.querySelector('p').textContent = prayer;
-    document.body.append(toggle, prayerModal);
+    const appScreen = document.getElementById('app-screen');
+    (appScreen || document.body).append(toggle, prayerModal);
 
     const closeButton = prayerModal.querySelector('#study-prayer-close');
     const closePrayer = () => {

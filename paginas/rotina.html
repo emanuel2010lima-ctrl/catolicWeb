@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
     <script src="../assets/js/theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ordo Vitae â€” Rotina, OraÃ§Ã£o & Estudo do Catecismo</title>
+  <title>Ordo Vitae — Rotina, Oração & Estudo do Catecismo</title>
   <link rel="icon" type="image/png" href="../imagens/logo2.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -166,15 +166,14 @@
       <i class="fa-solid fa-moon" aria-hidden="true"></i>
     </button>
     <div class="bg-white p-8 rounded-lg shadow-lg border-2 gold-border max-w-md w-full text-center">
-      <a href="index.html" aria-label="Voltar Ã  pÃ¡gina inicial"><img class="ordo-logo" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
+      <a href="index.html" aria-label="Voltar à página inicial"><img class="ordo-logo" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
       <h1 id="auth-title" class="text-2xl font-bold text-gray-800 mb-1">Ordo Vitae</h1>
-      <p id="auth-description" class="text-sm text-gray-500 italic mb-6">"Ora et Labora" â€” Regra de Vida e Estudo</p>
+      <p id="auth-description" class="text-sm text-gray-500 italic mb-6">"Ora et Labora" — Regra de Vida e Estudo</p>
       <form id="auth-form" onsubmit="event.preventDefault(); handleLogin()">
         <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email" required class="w-full p-3 mb-3 border rounded focus:outline-none focus:border-yellow-600">
         <div class="password-field mb-4">
           <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" minlength="6" required class="w-full p-3 pr-12 border rounded focus:outline-none focus:border-yellow-600">
           <button id="password-visibility-toggle" type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
-        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
         </div>
         <div id="login-actions" class="flex gap-2">
           <button type="submit" class="flex-1 bg-marian text-white py-2.5 rounded font-semibold hover:opacity-90">Entrar</button>
@@ -191,27 +190,24 @@
 
   <!-- PAINEL PRINCIPAL -->
   <div id="app-screen" class="hidden flex-1 flex flex-col">
-    <button id="eucaristia-launcher" type="button" aria-label="Abrir EUCARIST IA" aria-expanded="false" title="Pergunte Ã  EUCARIST IA sobre o Ordo Vitae"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>
-    <section id="eucaristia-window" class="hidden" role="dialog" aria-label="EUCARIST IA â€” pesquisa do Ordo Vitae">
-      <div class="flex items-center justify-between px-4 py-3 border-b border-yellow-600/40"><div><strong class="text-yellow-800">EUCARIST IA</strong><p class="text-xs text-gray-500">Pergunte sobre rotina, Catecismo, BÃ­blia e oraÃ§Ãµes do Ordo Vitae.</p></div><button id="eucaristia-close" type="button" class="px-2 py-1 rounded border" aria-label="Fechar EUCARIST IA">Fechar</button></div>
-      <iframe src="https://ia-catolica.vercel.app/" title="EUCARIST IA para pesquisar o conteÃºdo do Ordo Vitae" loading="lazy"></iframe>
+    <button id="eucaristia-launcher" type="button" aria-label="Abrir EUCARIST IA" aria-expanded="false" title="Pergunte à EUCARIST IA sobre o Ordo Vitae"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>
+    <section id="eucaristia-window" class="hidden" role="dialog" aria-label="EUCARIST IA — pesquisa do Ordo Vitae">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-yellow-600/40"><div><strong class="text-yellow-800">EUCARIST IA</strong><p class="text-xs text-gray-500">Pergunte sobre rotina, Catecismo, Bíblia e orações do Ordo Vitae.</p></div><button id="eucaristia-close" type="button" class="px-2 py-1 rounded border" aria-label="Fechar EUCARIST IA">Fechar</button></div>
+      <iframe src="https://ia-catolica.vercel.app/" title="EUCARIST IA para pesquisar o conteúdo do Ordo Vitae" loading="lazy"></iframe>
     </section>
-    <!-- CabeÃ§alho -->
+    <!-- Cabeçalho -->
     <header class="bg-marian text-white py-4 px-6 shadow-md border-b-4 gold-border flex justify-between items-center">
       <div class="flex items-center gap-3">
-        <a href="index.html" aria-label="Voltar Ã  pÃ¡gina inicial"><img class="w-12 h-12 object-contain" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
+        <a href="index.html" aria-label="Voltar à página inicial"><img class="w-12 h-12 object-contain" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
         <div>
           <h1 class="text-xl font-bold tracking-wider">ORDO VITAE</h1>
-          <p class="text-xs text-gray-300">SantuÃ¡rio Interior & FormaÃ§Ã£o CatÃ³lica</p>
+          <p class="text-xs text-gray-300">Santuário Interior & Formação Católica</p>
         </div>
       </div>
       <div class="flex items-center gap-4">
-        <a href="index.html" class="text-white hover:text-yellow-400 transition">InÃ­cio</a>
+        <a href="index.html" class="text-white hover:text-yellow-400 transition">Início</a>
         <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" class="text-white hover:text-yellow-400 transition">Catecismo</a>
-        <a href="perfil.html" class="profile-link flex items-center gap-2" aria-label="Abrir perfil">
-          <img id="profile-avatar" src="../imagens/logo1.png" alt="">
-          <span id="profile-name" class="hidden sm:inline text-sm">Perfil</span>
-        </a>
+        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
         <button onclick="handleLogout()" class="text-xs border border-yellow-400 text-yellow-300 px-3 py-1.5 rounded hover:bg-yellow-400 hover:text-gray-900 transition">Sair</button>
         <button class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
           <i class="fa-solid fa-sun" aria-hidden="true"></i>
@@ -221,60 +217,60 @@
     </header>
     <p id="app-message" class="hidden text-sm" role="status" aria-live="polite"></p>
 
-    <!-- NavegaÃ§Ã£o -->
+    <!-- Navegação -->
     <nav class="bg-white border-b border-gray-200 px-6 flex gap-6 overflow-x-auto">
       <button onclick="switchTab('rotina')" id="tab-rotina" class="py-3 font-semibold border-b-2 border-yellow-600 text-yellow-800">Minha Rotina Hoje</button>
       <button onclick="switchTab('semanal')" id="tab-semanal" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Planejamento Semanal</button>
-      <button onclick="switchTab('oracoes')" id="tab-oracoes" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Minhas OraÃ§Ãµes</button>
+      <button onclick="switchTab('oracoes')" id="tab-oracoes" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Minhas Orações</button>
       <button onclick="switchTab('catecismo')" id="tab-catecismo" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Catecismo em 1 Ano</button>
-      <button onclick="switchTab('biblia')" id="tab-biblia" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">BÃ­blia CatÃ³lica em 1 Ano</button>
+      <button onclick="switchTab('biblia')" id="tab-biblia" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Bíblia Católica em 1 Ano</button>
       <button onclick="switchTab('notas')" id="tab-notas" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Caderno de Notas</button>
     </nav>
 
-    <!-- ConteÃºdo -->
+    <!-- Conteúdo -->
     <main class="flex-1 max-w-5xl w-full mx-auto p-6">
 
-      <!-- ABA 1: ROTINA DIÃRIA -->
+      <!-- ABA 1: ROTINA DIÁRIA -->
       <section id="view-rotina" class="space-y-6">
         <div class="bg-white p-6 rounded-xl shadow-lg border gold-border">
           <div class="mb-5 flex items-start gap-3">
-            <span class="rounded-lg bg-yellow-500/15 p-3 text-xl text-yellow-400" aria-hidden="true">âœ¦</span>
+            <span class="rounded-lg bg-yellow-500/15 p-3 text-xl text-yellow-400" aria-hidden="true">✦</span>
             <div><h2 class="text-lg font-bold text-gray-800">Planeje uma atividade</h2><p class="text-sm text-gray-500">Escolha quando ela acontece e organize sua semana.</p></div>
           </div>
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <label class="text-sm font-semibold">TÃ­tulo da atividade
+            <label class="text-sm font-semibold">Título da atividade
               <input id="sched-title" type="text" required placeholder="Ex.: Leitura espiritual" class="schedule-form-control mt-1 w-full p-3">
             </label>
-            <label class="text-sm font-semibold">HorÃ¡rio
+            <label class="text-sm font-semibold">Horário
               <input id="sched-time" type="time" required class="schedule-form-control mt-1 w-full p-3">
             </label>
             <label class="text-sm font-semibold">Tipo de atividade
             <select id="sched-type" onchange="togglePrayerSelect()" class="schedule-form-control mt-1 w-full p-3">
-              <option value="activity">Atividade DiÃ¡ria</option>
-              <option value="prayer">Momento de OraÃ§Ã£o</option>
+              <option value="activity">Atividade Diária</option>
+              <option value="prayer">Momento de Oração</option>
             </select>
             </label>
-            <label id="prayer-link-wrap" class="hidden text-sm font-semibold">OraÃ§Ã£o salva
+            <label id="prayer-link-wrap" class="hidden text-sm font-semibold">Oração salva
             <select id="sched-prayer-link" class="schedule-form-control mt-1 w-full p-3">
-              <option value="">Vincular oraÃ§Ã£o salva...</option>
+              <option value="">Vincular oração salva...</option>
             </select>
             </label>
           </div>
           <details class="day-picker mt-4 rounded-lg border border-gray-700 bg-black/30 p-4">
-            <summary class="flex items-center justify-between gap-2 font-semibold"><span>Escolher dias da semana <span class="text-red-400">*</span></span><span id="sched-days-summary" class="text-xs font-normal text-gray-400">Selecione um ou mais dias â–¾</span></summary>
+            <summary class="flex items-center justify-between gap-2 font-semibold"><span>Escolher dias da semana <span class="text-red-400">*</span></span><span id="sched-days-summary" class="text-xs font-normal text-gray-400">Selecione um ou mais dias ▾</span></summary>
             <div id="sched-days" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
           </details>
-          <label class="mt-4 block text-sm font-semibold">DescriÃ§Ã£o <span class="font-normal text-gray-500">(opcional)</span>
+          <label class="mt-4 block text-sm font-semibold">Descrição <span class="font-normal text-gray-500">(opcional)</span>
             <textarea id="sched-desc" rows="3" placeholder="Detalhes ou metas da atividade..." class="schedule-form-control mt-1 w-full p-3"></textarea>
           </label>
-          <button onclick="addScheduleItem()" class="mt-4 rounded-lg bg-gold px-5 py-3 text-sm font-bold hover:brightness-110">+ Adicionar Ã  rotina</button>
+          <button onclick="addScheduleItem()" class="mt-4 rounded-lg bg-gold px-5 py-3 text-sm font-bold hover:brightness-110">+ Adicionar à rotina</button>
         </div>
 
         <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
           <div class="mb-4">
             <h2 class="text-lg font-bold">Minha rotina de hoje</h2>
             <p id="today-date" class="text-sm text-gray-600"></p>
-            <p class="text-sm text-gray-600">Marque cada atividade ao concluÃ­-la.</p>
+            <p class="text-sm text-gray-600">Marque cada atividade ao concluí-la.</p>
           </div>
           <div id="schedule-list" class="space-y-3 border-l-2 border-yellow-600 pl-4 ml-2"></div>
         </div>
@@ -289,21 +285,21 @@
         </div>
       </section>
 
-      <!-- ABA 2: MINHAS ORAÃ‡Ã•ES -->
+      <!-- ABA 2: MINHAS ORAÇÕES -->
       <section id="view-oracoes" class="hidden space-y-6">
         <div class="bg-white p-6 rounded-lg shadow border gold-border">
-          <h2 class="text-lg font-bold mb-4">Cadastrar Nova OraÃ§Ã£o</h2>
-          <label for="prayer-library-select" class="block text-sm font-semibold">Escolher uma oraÃ§Ã£o da biblioteca
+          <h2 class="text-lg font-bold mb-4">Cadastrar Nova Oração</h2>
+          <label for="prayer-library-select" class="block text-sm font-semibold">Escolher uma oração da biblioteca
             <select id="prayer-library-select" onchange="selectLibraryPrayer()" class="mt-1 mb-2 w-full rounded border bg-white p-2 text-gray-800" disabled>
-              <option value="">Carregando oraÃ§Ãµes...</option>
+              <option value="">Carregando orações...</option>
             </select>
           </label>
           <p id="prayer-library-status" class="mb-2 text-sm text-gray-600" role="status" aria-live="polite">Carregando biblioteca...</p>
-          <p class="mb-4 text-xs text-gray-500">A seleÃ§Ã£o preenche os campos abaixo; revise e salve para adicionar Ã  sua coleÃ§Ã£o. 27 oraÃ§Ãµes em traduÃ§Ãµes livres, baseadas na coleÃ§Ã£o <a href="https://github.com/erickouassi/The-Collection-of-Catholic-Prayers-Api" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">The Collection of Catholic Prayers API</a> (licenÃ§a MIT; atribuiÃ§Ã£o e licenÃ§a em <a href="ORACOES-LICENSE.txt" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">ORACOES-LICENSE.txt</a>).</p>
-          <input id="prayer-title" type="text" placeholder="TÃ­tulo da OraÃ§Ã£o (ex: OraÃ§Ã£o a SÃ£o Miguel Arcanjo)" class="w-full p-2 border rounded mb-3">
-          <textarea id="prayer-content" rows="4" placeholder="Texto completo da oraÃ§Ã£o..." class="w-full p-2 border rounded mb-3"></textarea>
+          <p class="mb-4 text-xs text-gray-500">A seleção preenche os campos abaixo; revise e salve para adicionar à sua coleção. 27 orações em traduções livres, baseadas na coleção <a href="https://github.com/erickouassi/The-Collection-of-Catholic-Prayers-Api" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">The Collection of Catholic Prayers API</a> (licença MIT; atribuição e licença em <a href="ORACOES-LICENSE.txt" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">ORACOES-LICENSE.txt</a>).</p>
+          <input id="prayer-title" type="text" placeholder="Título da Oração (ex: Oração a São Miguel Arcanjo)" class="w-full p-2 border rounded mb-3">
+          <textarea id="prayer-content" rows="4" placeholder="Texto completo da oração..." class="w-full p-2 border rounded mb-3"></textarea>
           <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="addPrayer()" class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:opacity-90">Salvar OraÃ§Ã£o</button>
+            <button type="button" onclick="addPrayer()" class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:opacity-90">Salvar Oração</button>
             <button type="button" onclick="clearPrayerFields()" class="border border-gray-300 text-gray-700 px-5 py-2 rounded text-sm font-semibold hover:bg-gray-50">Limpar</button>
           </div>
         </div>
@@ -316,8 +312,8 @@
         <div class="bg-white p-6 rounded-lg shadow border gold-border">
           <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
             <div>
-              <h2 class="text-xl font-bold text-gray-800">ItinerÃ¡rio Anual â€” Catecismo da Igreja CatÃ³lica</h2>
-              <p class="text-sm text-gray-600">Leitura diÃ¡ria de cerca de 8 parÃ¡grafos, com indicaÃ§Ãµes interdisciplinares. Ao abrir esta aba, serÃ¡ selecionado o primeiro dia ainda nÃ£o concluÃ­do.</p>
+              <h2 class="text-xl font-bold text-gray-800">Itinerário Anual — Catecismo da Igreja Católica</h2>
+              <p class="text-sm text-gray-600">Leitura diária de cerca de 8 parágrafos, com indicações interdisciplinares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
             </div>
             <div class="flex items-center gap-2">
               <label class="text-sm font-semibold">Dia (1 a 365):</label>
@@ -332,7 +328,7 @@
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <div>
               <h2 class="text-lg font-bold">Seu progresso anual</h2>
-              <p id="cic-progress-count" class="text-sm text-gray-600">0 de 365 dias concluÃ­dos</p>
+              <p id="cic-progress-count" class="text-sm text-gray-600">0 de 365 dias concluídos</p>
             </div>
             <span id="cic-progress-percent" class="text-sm font-bold text-yellow-800">0%</span>
           </div>
@@ -340,17 +336,17 @@
             <div id="cic-progress-bar" class="h-2 rounded bg-yellow-600 transition-all"></div>
           </div>
           <div id="cic-dashboard-grid" class="cic-dashboard-grid" aria-label="Dias do Catecismo"></div>
-          <p class="text-xs text-gray-500 mt-3">Selecione um dia para abrir a leitura; os dias concluÃ­dos aparecem em verde.</p>
+          <p class="text-xs text-gray-500 mt-3">Selecione um dia para abrir a leitura; os dias concluídos aparecem em verde.</p>
         </div>
       </section>
 
-      <!-- PLANO DE LEITURA DA BÃBLIA CATÃ“LICA -->
+      <!-- PLANO DE LEITURA DA BÍBLIA CATÓLICA -->
       <section id="view-biblia" class="hidden space-y-6">
         <div class="bg-white p-6 rounded-lg shadow border gold-border">
           <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
             <div>
-              <h2 class="text-xl font-bold text-gray-800">Plano anual &#8212; BÃ­blia CatÃ³lica (73 livros)</h2>
-              <p class="text-sm text-gray-600">Plano distribuÃ­do pelos 73 livros e pelos capÃ­tulos disponÃ­veis na BÃ­blia de Matos Soares. Ao abrir esta aba, serÃ¡ selecionado o primeiro dia ainda nÃ£o concluÃ­do.</p>
+              <h2 class="text-xl font-bold text-gray-800">Plano anual &#8212; Bíblia Católica (73 livros)</h2>
+              <p class="text-sm text-gray-600">Plano distribuído pelos 73 livros e pelos capítulos disponíveis na Bíblia de Matos Soares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
             </div>
             <div class="flex items-center gap-2">
               <label for="bible-day-input" class="text-sm font-semibold">Dia (1 a 365):</label>
@@ -363,38 +359,38 @@
           <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
             <div>
               <h2 class="text-lg font-bold">Seu progresso anual</h2>
-              <p id="bible-progress-count" class="text-sm text-gray-600">0 de 365 dias concluÃ­dos</p>
+              <p id="bible-progress-count" class="text-sm text-gray-600">0 de 365 dias concluídos</p>
             </div>
             <span id="bible-progress-percent" class="text-sm font-bold text-yellow-800">0%</span>
           </div>
-          <div class="w-full h-2 rounded bg-gray-700 mb-5" role="progressbar" aria-label="Progresso da BÃ­blia CatÃ³lica em 1 ano" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
+          <div class="w-full h-2 rounded bg-gray-700 mb-5" role="progressbar" aria-label="Progresso da Bíblia Católica em 1 ano" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
             <div id="bible-progress-bar" class="h-2 rounded bg-yellow-600 transition-all"></div>
           </div>
-          <div id="bible-dashboard-grid" class="cic-dashboard-grid" aria-label="Dias do plano de leitura da BÃ­blia"></div>
-          <p class="text-xs text-gray-500 mt-3">Selecione um dia para ver os capÃ­tulos; os dias concluÃ­dos aparecem em verde.</p>
+          <div id="bible-dashboard-grid" class="cic-dashboard-grid" aria-label="Dias do plano de leitura da Bíblia"></div>
+          <p class="text-xs text-gray-500 mt-3">Selecione um dia para ver os capítulos; os dias concluídos aparecem em verde.</p>
         </div>
       </section>
 
       <!-- ABA 4: CADERNO DE NOTAS -->
       <section id="view-notas" class="hidden space-y-6">
         <div class="bg-white p-6 rounded-lg shadow border gold-border">
-          <h2 class="text-lg font-bold mb-4">Nova AnotaÃ§Ã£o Espiritual ou de Estudo</h2>
-          <input id="note-title" type="text" placeholder="Assunto / TÃ­tulo" class="w-full p-2 border rounded mb-3">
-          <textarea id="note-content" rows="4" placeholder="Escreva suas reflexÃµes, propÃ³sitos de confissÃ£o ou resumos..." class="w-full p-2 border rounded mb-3"></textarea>
+          <h2 class="text-lg font-bold mb-4">Nova Anotação Espiritual ou de Estudo</h2>
+          <input id="note-title" type="text" placeholder="Assunto / Título" class="w-full p-2 border rounded mb-3">
+          <textarea id="note-content" rows="4" placeholder="Escreva suas reflexões, propósitos de confissão ou resumos..." class="w-full p-2 border rounded mb-3"></textarea>
           <div class="flex flex-wrap gap-3">
-            <button id="note-save-button" onclick="saveNote()" class="bg-marian text-white px-5 py-2 rounded text-sm font-semibold">Salvar anotaÃ§Ã£o</button>
-            <button id="note-cancel-edit" onclick="cancelNoteEdit()" class="hidden rounded border border-gray-500 px-5 py-2 text-sm">Cancelar ediÃ§Ã£o</button>
+            <button id="note-save-button" onclick="saveNote()" class="bg-marian text-white px-5 py-2 rounded text-sm font-semibold">Salvar anotação</button>
+            <button id="note-cancel-edit" onclick="cancelNoteEdit()" class="hidden rounded border border-gray-500 px-5 py-2 text-sm">Cancelar edição</button>
             <button id="note-delete-selected" onclick="deleteSelectedNote()" disabled class="rounded border border-red-500 px-5 py-2 text-sm text-red-400 disabled:cursor-not-allowed disabled:opacity-40">Excluir selecionada</button>
           </div>
         </div>
-        <p id="notes-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda nÃ£o hÃ¡ anotaÃ§Ãµes salvas.</p>
+        <p id="notes-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há anotações salvas.</p>
         <div id="notes-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
         <section class="space-y-3 border-t border-gray-700 pt-6" aria-labelledby="study-highlights-heading">
           <div>
-            <h2 id="study-highlights-heading" class="text-lg font-bold">Grifos e reflexÃµes do modo estudo</h2>
-            <p class="mt-1 text-sm text-gray-400">Trechos que vocÃª grifou nas pÃ¡ginas de estudo e as reflexÃµes salvas em cada um.</p>
+            <h2 id="study-highlights-heading" class="text-lg font-bold">Grifos e reflexões do modo estudo</h2>
+            <p class="mt-1 text-sm text-gray-400">Trechos que você grifou nas páginas de estudo e as reflexões salvas em cada um.</p>
           </div>
-          <p id="study-highlights-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda nÃ£o hÃ¡ grifos salvos.</p>
+          <p id="study-highlights-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há grifos salvos.</p>
           <p id="study-highlights-error" class="hidden rounded-lg border border-red-800 p-4 text-sm text-red-300" role="status"></p>
           <div id="study-highlights-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
         </section>
@@ -404,10 +400,10 @@
     <dialog id="schedule-edit-dialog" class="w-full max-w-lg rounded-lg border border-yellow-600 bg-neutral-900 p-6 text-white backdrop:bg-black/70">
       <form id="schedule-edit-form" class="space-y-4">
         <h2 class="text-lg font-bold">Editar atividade</h2>
-        <label class="block text-sm">TÃ­tulo<input id="edit-sched-title" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
-        <label class="block text-sm">HorÃ¡rio<input id="edit-sched-time" type="time" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
+        <label class="block text-sm">Título<input id="edit-sched-title" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
+        <label class="block text-sm">Horário<input id="edit-sched-time" type="time" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
         <fieldset><legend class="mb-2 text-sm font-semibold">Dias da semana</legend><div id="edit-sched-days" class="grid grid-cols-2 gap-2 text-sm"></div></fieldset>
-        <label class="block text-sm">DescriÃ§Ã£o<textarea id="edit-sched-desc" rows="3" class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></textarea></label>
+        <label class="block text-sm">Descrição<textarea id="edit-sched-desc" rows="3" class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></textarea></label>
         <div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('schedule-edit-dialog').close()" class="rounded border border-gray-500 px-4 py-2">Cancelar</button><button type="submit" class="rounded bg-yellow-500 px-4 py-2 font-semibold text-black">Salvar</button></div>
       </form>
     </dialog>
@@ -428,11 +424,11 @@
 
     const weekdays = [
       { value: 1, name: 'Segunda-feira' },
-      { value: 2, name: 'TerÃ§a-feira' },
+      { value: 2, name: 'Terça-feira' },
       { value: 3, name: 'Quarta-feira' },
       { value: 4, name: 'Quinta-feira' },
       { value: 5, name: 'Sexta-feira' },
-      { value: 6, name: 'SÃ¡bado' },
+      { value: 6, name: 'Sábado' },
       { value: 0, name: 'Domingo' }
     ];
 
@@ -453,63 +449,63 @@
       return `${year}-${month}-${day}`;
     }
 
-    // BASE INTERDISCIPLINAR DO CATECISMO (indicaÃ§Ãµes por etapa do plano)
+    // BASE INTERDISCIPLINAR DO CATECISMO (indicações por etapa do plano)
     const cicInterdisciplinaryMap = [
       {
         startDay: 1, endDay: 7,
-        part: "PrÃ³logo e ProfissÃ£o de FÃ© (Â§Â§ 1â€“49)",
+        part: "Prólogo e Profissão de Fé (§§ 1–49)",
         interdisciplinary: [
-          { area: "Filosofia (metafÃ­sica e teodiceia)", topic: "As Cinco Vias de SÃ£o TomÃ¡s de Aquino partem do movimento, das causas, da contingÃªncia, dos graus de perfeiÃ§Ã£o e da ordem para argumentar que a realidade depende de Deus. O conceito aristotÃ©lico de motor imÃ³vel ajuda a compreender esse raciocÃ­nio." },
-          { area: "HistÃ³ria da Igreja", topic: "O Catecismo foi elaborado apÃ³s o ConcÃ­lio Vaticano II. O SÃ­nodo ExtraordinÃ¡rio de 1985 pediu uma exposiÃ§Ã£o orgÃ¢nica da fÃ© catÃ³lica, que levou Ã  preparaÃ§Ã£o do Catecismo." }
+          { area: "Filosofia (metafísica e teodiceia)", topic: "As Cinco Vias de São Tomás de Aquino partem do movimento, das causas, da contingência, dos graus de perfeição e da ordem para argumentar que a realidade depende de Deus. O conceito aristotélico de motor imóvel ajuda a compreender esse raciocínio." },
+          { area: "História da Igreja", topic: "O Catecismo foi elaborado após o Concílio Vaticano II. O Sínodo Extraordinário de 1985 pediu uma exposição orgânica da fé católica, que levou à preparação do Catecismo." }
         ]
       },
       {
         startDay: 8, endDay: 25,
-        part: "A RevelaÃ§Ã£o Divina e a Sagrada Escritura (Â§Â§ 50â€“141)",
+        part: "A Revelação Divina e a Sagrada Escritura (§§ 50–141)",
         interdisciplinary: [
-          { area: "HermenÃªutica bÃ­blica", topic: "A tradiÃ§Ã£o cristÃ£ lÃª a Escritura considerando os sentidos literal, alegÃ³rico, moral e anagÃ³gico. Esses sentidos ajudam a relacionar o texto, a fÃ© em Cristo, a vida cristÃ£ e a esperanÃ§a eterna." },
-          { area: "PatrÃ­stica", topic: "Santo Irineu de Lyon defende a transmissÃ£o da fÃ© recebida dos apÃ³stolos em sua obra Contra as Heresias (Adversus Haereses)." }
+          { area: "Hermenêutica bíblica", topic: "A tradição cristã lê a Escritura considerando os sentidos literal, alegórico, moral e anagógico. Esses sentidos ajudam a relacionar o texto, a fé em Cristo, a vida cristã e a esperança eterna." },
+          { area: "Patrística", topic: "Santo Irineu de Lyon defende a transmissão da fé recebida dos apóstolos em sua obra Contra as Heresias (Adversus Haereses)." }
         ]
       },
       {
         startDay: 26, endDay: 60,
-        part: "A CriaÃ§Ã£o, os Anjos e o Homem (Â§Â§ 279â€“421)",
+        part: "A Criação, os Anjos e o Homem (§§ 279–421)",
         interdisciplinary: [
-          { area: "Antropologia filosÃ³fica (hilemorfismo)", topic: "Para AristÃ³teles e SÃ£o TomÃ¡s de Aquino, o ser humano Ã© uma unidade de corpo e alma. A alma Ã© a forma do corpo, nÃ£o uma pessoa separada dele (CIC Â§ 365)." },
-          { area: "CiÃªncia e fÃ©", topic: "A criaÃ§Ã£o ex nihilo afirma que tudo depende de Deus. As causas segundas, como processos naturais e leis fÃ­sicas, descrevem como as criaturas agem; nÃ£o precisam ser tratadas como concorrentes da aÃ§Ã£o criadora de Deus." }
+          { area: "Antropologia filosófica (hilemorfismo)", topic: "Para Aristóteles e São Tomás de Aquino, o ser humano é uma unidade de corpo e alma. A alma é a forma do corpo, não uma pessoa separada dele (CIC § 365)." },
+          { area: "Ciência e fé", topic: "A criação ex nihilo afirma que tudo depende de Deus. As causas segundas, como processos naturais e leis físicas, descrevem como as criaturas agem; não precisam ser tratadas como concorrentes da ação criadora de Deus." }
         ]
       },
       {
         startDay: 61, endDay: 150,
-        part: "Cristologia e MistÃ©rio Pascal (Â§Â§ 422â€“682)",
+        part: "Cristologia e Mistério Pascal (§§ 422–682)",
         interdisciplinary: [
-          { area: "Filosofia grega (ontologia)", topic: "Ousia (substÃ¢ncia), physis (natureza) e hypostasis (pessoa) sÃ£o termos usados pela reflexÃ£o cristÃ£ antiga. Eles ajudam a expressar que Jesus Cristo Ã© uma sÃ³ pessoa, verdadeiramente divina e verdadeiramente humana." }
+          { area: "Filosofia grega (ontologia)", topic: "Ousia (substância), physis (natureza) e hypostasis (pessoa) são termos usados pela reflexão cristã antiga. Eles ajudam a expressar que Jesus Cristo é uma só pessoa, verdadeiramente divina e verdadeiramente humana." }
         ]
       },
       {
         startDay: 151, endDay: 240,
-        part: "Os Sacramentos da Igreja (Â§Â§ 1066â€“1690)",
+        part: "Os Sacramentos da Igreja (§§ 1066–1690)",
         interdisciplinary: [
-          { area: "Filosofia aristotÃ©lico-tomista", topic: "A distinÃ§Ã£o entre substÃ¢ncia e acidentes ajuda a compreender a transubstanciaÃ§Ã£o eucarÃ­stica: muda a realidade do pÃ£o e do vinho, enquanto permanecem suas caracterÃ­sticas perceptÃ­veis (CIC Â§ 1376). A distinÃ§Ã£o entre matÃ©ria e forma tambÃ©m Ã© usada para explicar os sinais sacramentais." }
+          { area: "Filosofia aristotélico-tomista", topic: "A distinção entre substância e acidentes ajuda a compreender a transubstanciação eucarística: muda a realidade do pão e do vinho, enquanto permanecem suas características perceptíveis (CIC § 1376). A distinção entre matéria e forma também é usada para explicar os sinais sacramentais." }
         ]
       },
       {
         startDay: 241, endDay: 320,
-        part: "A Vida em Cristo e a Moral CatÃ³lica (Â§Â§ 1691â€“2557)",
+        part: "A Vida em Cristo e a Moral Católica (§§ 1691–2557)",
         interdisciplinary: [
-          { area: "Ã‰tica das virtudes (AristÃ³teles e SÃ£o TomÃ¡s)", topic: "AristÃ³teles entende a virtude como uma disposiÃ§Ã£o estÃ¡vel formada pela prÃ¡tica do bem. SÃ£o TomÃ¡s integra essa reflexÃ£o Ã  lei natural e distingue virtudes humanas das virtudes teologais: fÃ©, esperanÃ§a e caridade." }
+          { area: "Ética das virtudes (Aristóteles e São Tomás)", topic: "Aristóteles entende a virtude como uma disposição estável formada pela prática do bem. São Tomás integra essa reflexão à lei natural e distingue virtudes humanas das virtudes teologais: fé, esperança e caridade." }
         ]
       },
       {
         startDay: 321, endDay: 365,
-        part: "A OraÃ§Ã£o CristÃ£ e o Pai-Nosso (Â§Â§ 2558â€“2865)",
+        part: "A Oração Cristã e o Pai-Nosso (§§ 2558–2865)",
         interdisciplinary: [
-          { area: "Espiritualidade cristÃ£", topic: "A tradiÃ§Ã£o espiritual descreve caminhos de purificaÃ§Ã£o, iluminaÃ§Ã£o e uniÃ£o com Deus. Santa Teresa dâ€™Ãvila e SÃ£o JoÃ£o da Cruz ajudam a compreender esse crescimento na oraÃ§Ã£o." }
+          { area: "Espiritualidade cristã", topic: "A tradição espiritual descreve caminhos de purificação, iluminação e união com Deus. Santa Teresa d’Ávila e São João da Cruz ajudam a compreender esse crescimento na oração." }
         ]
       }
     ];
 
-    // AUTENTICAÃ‡ÃƒO
+    // AUTENTICAÇÃO
     function showAuthMessage(message, type = 'error') {
       const element = document.getElementById('auth-msg');
       element.textContent = message;
@@ -522,7 +518,7 @@
       document.getElementById('auth-title').textContent = signingUp ? 'Criar conta' : 'Ordo Vitae';
       document.getElementById('auth-description').textContent = signingUp
         ? 'Cadastre seu e-mail e senha. Depois, entre para acessar sua rotina.'
-        : '"Ora et Labora" â€” Regra de Vida e Estudo';
+        : '"Ora et Labora" — Regra de Vida e Estudo';
       document.getElementById('login-actions').classList.toggle('hidden', signingUp);
       document.getElementById('sign-up-actions').classList.toggle('hidden', !signingUp);
       document.getElementById('password').autocomplete = signingUp ? 'new-password' : 'current-password';
@@ -554,7 +550,7 @@
 
     async function checkSession() {
       try {
-        if (!supabaseClient) throw new Error('O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado.');
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
         const { data, error } = await supabaseClient.auth.getSession();
         if (error) throw error;
         if (!data.session) return;
@@ -562,7 +558,7 @@
         await activateSession(data.session.user);
       } catch (error) {
         const detail = error instanceof Error ? ` ${error.message}` : '';
-        showAuthMessage(`NÃ£o foi possÃ­vel verificar a sessÃ£o.${detail}`);
+        showAuthMessage(`Não foi possível verificar a sessão.${detail}`);
       }
     }
 
@@ -575,7 +571,7 @@
       showAuthMessage('');
 
       try {
-        if (!supabaseClient) throw new Error('O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado.');
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) {
           const isUnconfirmedEmail = error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message || '');
@@ -585,7 +581,7 @@
         await checkSession();
       } catch (error) {
         const detail = error instanceof Error ? ` ${error.message}` : '';
-        showAuthMessage(`NÃ£o foi possÃ­vel entrar.${detail}`);
+        showAuthMessage(`Não foi possível entrar.${detail}`);
       }
     }
 
@@ -598,7 +594,7 @@
       showAuthMessage('');
 
       try {
-        if (!supabaseClient) throw new Error('O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado.');
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
         const { data, error } = await supabaseClient.auth.signUp({
           email,
           password,
@@ -613,7 +609,7 @@
         showAuthMessage('Conta criada. Entre com seu e-mail e senha para continuar.', 'success');
       } catch (error) {
         const detail = error instanceof Error ? ` ${error.message}` : '';
-        showAuthMessage(`NÃ£o foi possÃ­vel criar a conta.${detail}`);
+        showAuthMessage(`Não foi possível criar a conta.${detail}`);
       }
     }
 
@@ -623,11 +619,11 @@
         if (error) throw error;
         location.reload();
       } catch (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel sair. ${error instanceof Error ? error.message : ''}`);
+        showAppMessage(`Não foi possível sair. ${error instanceof Error ? error.message : ''}`);
       }
     }
 
-    // NAVEGAÃ‡ÃƒO ENTRE ABAS
+    // NAVEGAÇÃO ENTRE ABAS
     function switchTab(tab) {
       ['rotina', 'semanal', 'oracoes', 'catecismo', 'biblia', 'notas'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
@@ -654,7 +650,7 @@
       await loadCicProgress();
     }
 
-    // ORAÃ‡Ã•ES
+    // ORAÇÕES
     async function loadPrayerLibrary() {
       const select = document.getElementById('prayer-library-select');
       const status = document.getElementById('prayer-library-status');
@@ -665,24 +661,24 @@
 
         const catalog = await response.json();
         if (!catalog || !Array.isArray(catalog.prayers) || catalog.prayers.length === 0) {
-          throw new Error('O arquivo JSON nÃ£o contÃ©m uma lista de oraÃ§Ãµes vÃ¡lida.');
+          throw new Error('O arquivo JSON não contém uma lista de orações válida.');
         }
         if (catalog.prayers.some(prayer => !prayer || typeof prayer.id !== 'string'
           || typeof prayer.title !== 'string' || typeof prayer.content !== 'string')) {
-          throw new Error('O arquivo JSON contÃ©m uma oraÃ§Ã£o com dados invÃ¡lidos.');
+          throw new Error('O arquivo JSON contém uma oração com dados inválidos.');
         }
 
         prayerLibrary = catalog.prayers;
-        select.replaceChildren(new Option('Selecione uma oraÃ§Ã£o...', ''));
+        select.replaceChildren(new Option('Selecione uma oração...', ''));
         prayerLibrary.forEach(prayer => select.add(new Option(prayer.title, prayer.id)));
         select.disabled = false;
-        status.textContent = `${prayerLibrary.length} oraÃ§Ãµes disponÃ­veis.`;
+        status.textContent = `${prayerLibrary.length} orações disponíveis.`;
       } catch (error) {
         prayerLibrary = [];
-        select.replaceChildren(new Option('Biblioteca indisponÃ­vel', ''));
+        select.replaceChildren(new Option('Biblioteca indisponível', ''));
         select.disabled = true;
         const detail = error instanceof Error ? ` ${error.message}` : '';
-        status.textContent = `NÃ£o foi possÃ­vel carregar a biblioteca de oraÃ§Ãµes.${detail}`;
+        status.textContent = `Não foi possível carregar a biblioteca de orações.${detail}`;
         status.classList.add('text-red-600');
       }
     }
@@ -694,7 +690,7 @@
 
       document.getElementById('prayer-title').value = prayer.title;
       document.getElementById('prayer-content').value = prayer.content;
-      showAppMessage(`â€œ${prayer.title}â€ foi preenchida. Revise e salve para adicionÃ¡-la Ã  sua coleÃ§Ã£o.`, 'success');
+      showAppMessage(`“${prayer.title}” foi preenchida. Revise e salve para adicioná-la à sua coleção.`, 'success');
     }
 
     function clearPrayerFields() {
@@ -707,13 +703,13 @@
     async function loadPrayers() {
       const { data, error } = await supabaseClient.from('prayers').select('*').order('created_at', { ascending: false });
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel carregar as oraÃ§Ãµes. ${error.message}`);
+        showAppMessage(`Não foi possível carregar as orações. ${error.message}`);
         return;
       }
       userPrayers = data || [];
       const list = document.getElementById('prayers-list');
       const select = document.getElementById('sched-prayer-link');
-      select.replaceChildren(new Option(userPrayers.length ? 'Vincular oraÃ§Ã£o salva...' : 'Cadastre uma oraÃ§Ã£o primeiro', ''));
+      select.replaceChildren(new Option(userPrayers.length ? 'Vincular oração salva...' : 'Cadastre uma oração primeiro', ''));
       list.innerHTML = userPrayers.map(p => {
         const option = new Option(p.title, p.id);
         select.add(option);
@@ -734,31 +730,31 @@
       const title = document.getElementById('prayer-title').value.trim();
       const content = document.getElementById('prayer-content').value.trim();
       if (!title || !content) {
-        showAppMessage('Informe o tÃ­tulo e o texto da oraÃ§Ã£o.');
+        showAppMessage('Informe o título e o texto da oração.');
         return;
       }
       const { error } = await supabaseClient.from('prayers').insert([{ user_id: currentUser.id, title, content }]);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel salvar a oraÃ§Ã£o. ${error.message}`);
+        showAppMessage(`Não foi possível salvar a oração. ${error.message}`);
         return;
       }
       document.getElementById('prayer-title').value = '';
       document.getElementById('prayer-content').value = '';
       await loadPrayers();
-      showAppMessage('OraÃ§Ã£o salva.', 'success');
+      showAppMessage('Oração salva.', 'success');
     }
 
     async function deletePrayer(id) {
       const { error } = await supabaseClient.from('prayers').delete().eq('id', id);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel excluir a oraÃ§Ã£o. ${error.message}`);
+        showAppMessage(`Não foi possível excluir a oração. ${error.message}`);
         return;
       }
       await loadPrayers();
       await loadSchedule();
     }
 
-    // ROTINA DIÃRIA
+    // ROTINA DIÁRIA
     function togglePrayerSelect() {
       const type = document.getElementById('sched-type').value;
       const select = document.getElementById('sched-prayer-link');
@@ -768,7 +764,7 @@
       select.required = isPrayer;
       select.disabled = isPrayer && userPrayers.length === 0;
       if (isPrayer && userPrayers.length === 0) {
-        showAppMessage('Cadastre uma oraÃ§Ã£o em â€œMinhas OraÃ§Ãµesâ€ antes de adicionÃ¡-la Ã  rotina.');
+        showAppMessage('Cadastre uma oração em “Minhas Orações” antes de adicioná-la à rotina.');
       } else {
         showAppMessage('');
       }
@@ -780,7 +776,7 @@
         .filter(Boolean);
       document.getElementById('sched-days-summary').textContent = selected.length
         ? `${selected.length} dia${selected.length === 1 ? '' : 's'}: ${selected.join(', ')}`
-        : 'Selecione um ou mais dias â–¾';
+        : 'Selecione um ou mais dias ▾';
     }
 
     async function loadSchedule() {
@@ -789,7 +785,7 @@
         .select('*, prayers(title, content)')
         .order('time_slot', { ascending: true });
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel carregar a rotina. ${error.message}`);
+        showAppMessage(`Não foi possível carregar a rotina. ${error.message}`);
         return false;
       }
       scheduleItems = data || [];
@@ -810,7 +806,7 @@
         .eq('completed', true);
       if (completionError) {
         completedScheduleItems = new Set();
-        showAppMessage(`NÃ£o foi possÃ­vel carregar as atividades concluÃ­das de hoje. ${completionError.message}`);
+        showAppMessage(`Não foi possível carregar as atividades concluídas de hoje. ${completionError.message}`);
       } else {
         completedScheduleItems = new Set((completions || []).map(item => String(item.schedule_item_id)));
       }
@@ -850,7 +846,7 @@
         details.className = 'mt-2 text-xs text-yellow-900 cursor-pointer';
         const summary = document.createElement('summary');
         summary.className = 'font-semibold';
-        summary.textContent = `Ler texto da oraÃ§Ã£o: ${item.prayers.title}`;
+        summary.textContent = `Ler texto da oração: ${item.prayers.title}`;
         const prayerContent = document.createElement('p');
         prayerContent.className = 'mt-1 p-2 bg-white rounded border whitespace-pre-line';
         prayerContent.textContent = item.prayers.content;
@@ -868,9 +864,9 @@
         checkbox.dataset.scheduleItemId = String(item.id);
         checkbox.checked = completedScheduleItems.has(String(item.id));
         checkbox.disabled = !completionEnabled;
-        checkbox.setAttribute('aria-label', `Marcar ${item.title} como concluÃ­da`);
+        checkbox.setAttribute('aria-label', `Marcar ${item.title} como concluída`);
         const status = document.createElement('span');
-        status.textContent = checkbox.checked ? 'ConcluÃ­da' : 'Marcar como feita';
+        status.textContent = checkbox.checked ? 'Concluída' : 'Marcar como feita';
         label.append(checkbox, status);
         header.append(label);
       }
@@ -953,11 +949,11 @@
       const description = document.getElementById('sched-desc').value.trim();
       const prayer_id = item_type === 'prayer' ? (document.getElementById('sched-prayer-link').value || null) : null;
       if (!time_slot || !title || day_of_week.length === 0) {
-        showAppMessage('Informe o horÃ¡rio, selecione ao menos um dia da semana e informe o tÃ­tulo da atividade.');
+        showAppMessage('Informe o horário, selecione ao menos um dia da semana e informe o título da atividade.');
         return;
       }
       if (item_type === 'prayer' && !prayer_id) {
-        showAppMessage('Selecione uma oraÃ§Ã£o salva para vinculÃ¡-la Ã  rotina.');
+        showAppMessage('Selecione uma oração salva para vinculá-la à rotina.');
         return;
       }
       const { error } = await supabaseClient.from('schedule_items').insert([{
@@ -970,7 +966,7 @@
         day_of_week
       }]);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel adicionar Ã  rotina. ${error.message}`);
+        showAppMessage(`Não foi possível adicionar à rotina. ${error.message}`);
         return;
       }
       titleInput.value = '';
@@ -980,7 +976,7 @@
       document.querySelectorAll('input[name="sched-day"]').forEach(input => { input.checked = false; });
       updateSelectedDaysLabel();
       const refreshed = await loadSchedule();
-      if (refreshed) showAppMessage('Atividade adicionada Ã  rotina.', 'success');
+      if (refreshed) showAppMessage('Atividade adicionada à rotina.', 'success');
     }
 
     async function updateScheduleCompletion(event) {
@@ -1009,11 +1005,11 @@
         if (completed) completedScheduleItems.add(scheduleItemId);
         else completedScheduleItems.delete(scheduleItemId);
         renderTodaySchedule(new Date().getDay(), true);
-        showAppMessage(completed ? 'Atividade marcada como concluÃ­da.' : 'ConclusÃ£o desmarcada.', 'success');
+        showAppMessage(completed ? 'Atividade marcada como concluída.' : 'Conclusão desmarcada.', 'success');
       } catch (error) {
         checkbox.checked = !completed;
         checkbox.disabled = false;
-        showAppMessage(`NÃ£o foi possÃ­vel atualizar a atividade. ${error instanceof Error ? error.message : ''}`);
+        showAppMessage(`Não foi possível atualizar a atividade. ${error instanceof Error ? error.message : ''}`);
       }
     }
 
@@ -1038,14 +1034,14 @@
       const description = document.getElementById('edit-sched-desc').value.trim();
       const day_of_week = Array.from(document.querySelectorAll('input[name="edit-sched-day"]:checked'), input => Number(input.value));
       if (!title || !time_slot || day_of_week.length === 0) {
-        showAppMessage('Informe tÃ­tulo, horÃ¡rio e selecione ao menos um dia da semana.');
+        showAppMessage('Informe título, horário e selecione ao menos um dia da semana.');
         return;
       }
       const { error } = await supabaseClient.from('schedule_items').update({
         title, time_slot, day_of_week, description
       }).eq('id', scheduleItemBeingEdited.id).eq('user_id', currentUser.id);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel atualizar a atividade. ${error.message}`);
+        showAppMessage(`Não foi possível atualizar a atividade. ${error.message}`);
         return;
       }
       document.getElementById('schedule-edit-dialog').close();
@@ -1057,7 +1053,7 @@
     async function deleteSchedule(id) {
       const { error } = await supabaseClient.from('schedule_items').delete().eq('id', id);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel remover o item. ${error.message}`);
+        showAppMessage(`Não foi possível remover o item. ${error.message}`);
         return;
       }
       const { error: completionError } = await supabaseClient
@@ -1067,11 +1063,11 @@
         .eq('schedule_item_id', String(id));
       await loadSchedule();
       if (completionError) {
-        showAppMessage(`A atividade foi removida, mas nÃ£o foi possÃ­vel limpar as conclusÃµes antigas. ${completionError.message}`);
+        showAppMessage(`A atividade foi removida, mas não foi possível limpar as conclusões antigas. ${completionError.message}`);
       }
     }
 
-    // PLANO DE LEITURA DA BÃBLIA CATÃ“LICA EM 1 ANO
+    // PLANO DE LEITURA DA BÍBLIA CATÓLICA EM 1 ANO
     async function loadBiblePlan() {
       try {
         const response = await fetch('biblia-matos-soares-completa.json');
@@ -1137,7 +1133,7 @@
 
     async function loadBibleProgress() {
       const { data, error } = await supabaseClient.from('bible_progress').select('day_number').eq('user_id', currentUser.id).eq('completed', true);
-      if (error) { showAppMessage(`NÃ£o foi possÃ­vel carregar o progresso da BÃ­blia. ${error.message}`); return; }
+      if (error) { showAppMessage(`Não foi possível carregar o progresso da Bíblia. ${error.message}`); return; }
       bibleCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
       document.getElementById('bible-day-input').value = getNextIncompleteReadingDay(bibleCompletedDays);
       renderBibleDay();
@@ -1146,7 +1142,7 @@
     function renderBibleDashboard() {
       const completed = bibleCompletedDays.size;
       const percent = Math.round((completed / 365) * 100);
-      document.getElementById('bible-progress-count').textContent = `${completed} de 365 dias concluÃ­dos`;
+      document.getElementById('bible-progress-count').textContent = `${completed} de 365 dias concluídos`;
       document.getElementById('bible-progress-percent').textContent = `${percent}%`;
       document.getElementById('bible-progress-bar').style.width = `${percent}%`;
       document.querySelector('#view-biblia [role="progressbar"]').setAttribute('aria-valuenow', String(completed));
@@ -1154,7 +1150,7 @@
         const day = index + 1;
         const isCompleted = bibleCompletedDays.has(day);
         const isSelected = Number(document.getElementById('bible-day-input').value) === day;
-        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluÃ­do' : ''}" aria-pressed="${isSelected}" onclick="selectBibleDay(${day})">${day}</button>`;
+        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluído' : ''}" aria-pressed="${isSelected}" onclick="selectBibleDay(${day})">${day}</button>`;
       }).join('');
     }
 
@@ -1175,16 +1171,16 @@
           : await supabaseClient.from('bible_progress').insert([{ user_id: currentUser.id, day_number: day, completed: status }]);
         if (result.error) throw result.error;
         if (status) bibleCompletedDays.add(day); else bibleCompletedDays.delete(day);
-        showAppMessage(status ? 'Dia da BÃ­blia marcado como concluÃ­do.' : 'ConclusÃ£o da BÃ­blia removida.', 'success');
+        showAppMessage(status ? 'Dia da Bíblia marcado como concluído.' : 'Conclusão da Bíblia removida.', 'success');
         renderBibleDay();
       } catch (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel atualizar o plano bÃ­blico.${error instanceof Error ? ` ${error.message}` : ''}`);
+        showAppMessage(`Não foi possível atualizar o plano bíblico.${error instanceof Error ? ` ${error.message}` : ''}`);
       } finally {
         if (button?.isConnected) { button.disabled = false; button.textContent = buttonLabel; }
       }
     }
 
-    // Links oficiais do Vaticano: a pÃ¡gina escolhida contÃ©m o parÃ¡grafo indicado.
+    // Links oficiais do Vaticano: a página escolhida contém o parágrafo indicado.
     const vaticanCatechismPages = [
       [1, 25, 'prologo%201-25_po.html'],
       [26, 49, 'p1s1c1_26-49_po.html'],
@@ -1237,21 +1233,21 @@
         <div class="flex justify-between items-center border-b border-yellow-600/30 pb-3 mb-4">
           <div>
             <span class="text-xs uppercase tracking-wider text-yellow-800 font-bold">Dia ${day} de 365</span>
-            <h3 class="cic-reading-title font-bold text-gray-900">Leitura: ParÃ¡grafos Â§Â§ ${startP} a ${endP}</h3>
+            <h3 class="cic-reading-title font-bold text-gray-900">Leitura: Parágrafos §§ ${startP} a ${endP}</h3>
             <p class="cic-reading-part text-gray-500">${block.part}</p>
           </div>
           <button onclick="toggleCicDone(${day}, ${!isDone})" class="px-4 py-2 rounded text-sm font-semibold ${isDone ? 'bg-green-700 text-white' : 'border border-yellow-700 text-yellow-900'}">
-            ${isDone ? 'âœ“ ConcluÃ­do' : 'Marcar como Lido'}
+            ${isDone ? '✓ Concluído' : 'Marcar como Lido'}
           </button>
         </div>
         <div class="flex flex-wrap gap-2 mb-2">${vaticanPages.map(([first, last, file]) => {
           const pageStart = Math.max(startP, first);
           const pageEnd = Math.min(endP, last);
           const url = `https://www.vatican.va/archive/cathechism_po/index_new/${file}#${pageStart}`;
-          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded border border-yellow-700 px-4 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" aria-label="Abrir os parÃ¡grafos ${pageStart} a ${pageEnd} no site do Vaticano; vocÃª serÃ¡ redirecionado">Ler Â§Â§ ${pageStart}â€“${pageEnd} no Vaticano â†—</a>`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded border border-yellow-700 px-4 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" aria-label="Abrir os parágrafos ${pageStart} a ${pageEnd} no site do Vaticano; você será redirecionado">Ler §§ ${pageStart}–${pageEnd} no Vaticano ↗</a>`;
         }).join('')}</div>
-        <p class="mb-5 text-xs text-gray-500">VocÃª serÃ¡ direcionado Ã  pÃ¡gina oficial do Vaticano que contÃ©m cada trecho.</p>
-        <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">ðŸ“š ConteÃºdos interdisciplinares para compreender a leitura</h4>
+        <p class="mb-5 text-xs text-gray-500">Você será direcionado à página oficial do Vaticano que contém cada trecho.</p>
+        <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">📚 Conteúdos interdisciplinares para compreender a leitura</h4>
         <div class="space-y-3">
           ${block.interdisciplinary.map(item => '<article class="bg-white p-3 rounded border border-gray-200">' +
             '<span class="text-xs font-bold text-yellow-800 block">' + item.area + '</span>' +
@@ -1268,7 +1264,7 @@
         .eq('user_id', currentUser.id)
         .eq('completed', true);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel carregar o progresso do Catecismo. ${error.message}`);
+        showAppMessage(`Não foi possível carregar o progresso do Catecismo. ${error.message}`);
         return;
       }
       cicCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
@@ -1279,7 +1275,7 @@
     function renderCicDashboard() {
       const completed = cicCompletedDays.size;
       const percent = Math.round((completed / 365) * 100);
-      document.getElementById('cic-progress-count').textContent = `${completed} de 365 dias concluÃ­dos`;
+      document.getElementById('cic-progress-count').textContent = `${completed} de 365 dias concluídos`;
       document.getElementById('cic-progress-percent').textContent = `${percent}%`;
       document.getElementById('cic-progress-bar').style.width = `${percent}%`;
       document.querySelector('#view-catecismo [role="progressbar"]').setAttribute('aria-valuenow', String(completed));
@@ -1287,7 +1283,7 @@
         const day = index + 1;
         const isCompleted = cicCompletedDays.has(day);
         const isSelected = Number(document.getElementById('cic-day-input').value) === day;
-        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluÃ­do' : ''}" aria-pressed="${isSelected}" onclick="selectCicDay(${day})">${day}</button>`;
+        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluído' : ''}" aria-pressed="${isSelected}" onclick="selectCicDay(${day})">${day}</button>`;
       }).join('');
     }
 
@@ -1327,11 +1323,11 @@
 
         if (status) cicCompletedDays.add(day);
         else cicCompletedDays.delete(day);
-        showAppMessage(status ? 'Dia marcado como concluÃ­do.' : 'ConclusÃ£o removida.', 'success');
+        showAppMessage(status ? 'Dia marcado como concluído.' : 'Conclusão removida.', 'success');
         renderCicDay();
       } catch (error) {
         const detail = error instanceof Error ? ` ${error.message}` : '';
-        showAppMessage(`NÃ£o foi possÃ­vel atualizar o Catecismo.${detail}`);
+        showAppMessage(`Não foi possível atualizar o Catecismo.${detail}`);
       } finally {
         if (button?.isConnected) {
           button.disabled = false;
@@ -1340,11 +1336,11 @@
       }
     }
 
-    // ANOTAÃ‡Ã•ES
+    // ANOTAÇÕES
     async function loadNotes() {
       const { data, error } = await supabaseClient.from('notes').select('*').order('updated_at', { ascending: false });
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel carregar as anotaÃ§Ãµes. ${error.message}`);
+        showAppMessage(`Não foi possível carregar as anotações. ${error.message}`);
         return;
       }
       const notes = data || [];
@@ -1368,7 +1364,7 @@
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-pressed', String(String(note.id) === String(selectedNoteId)));
-        card.setAttribute('aria-label', `Selecionar anotaÃ§Ã£o: ${note.title}`);
+        card.setAttribute('aria-label', `Selecionar anotação: ${note.title}`);
         card.classList.add('cursor-pointer', 'transition-colors', 'hover:border-yellow-500/70');
         card.addEventListener('click', () => selectNote(String(note.id) === String(selectedNoteId) ? null : note));
         card.addEventListener('keydown', event => {
@@ -1395,7 +1391,7 @@
         .eq('user_id', currentUser.id)
         .order('created_at', { ascending: false });
       if (error) {
-        message.textContent = `NÃ£o foi possÃ­vel carregar os grifos. ${error.message}`;
+        message.textContent = `Não foi possível carregar os grifos. ${error.message}`;
         message.classList.remove('hidden');
         return;
       }
@@ -1409,7 +1405,7 @@
         const sourceUrl = new URL(highlight.page_path, window.location.origin);
         source.href = sourceUrl.origin === window.location.origin ? sourceUrl.href : '#';
         source.className = 'text-sm font-semibold text-yellow-400 underline';
-        const pageName = decodeURIComponent(sourceUrl.pathname.split('/').pop() || 'PÃ¡gina de estudo')
+        const pageName = decodeURIComponent(sourceUrl.pathname.split('/').pop() || 'Página de estudo')
           .replace(/\.html?$/i, '').replace(/[-_]/g, ' ');
         source.textContent = `Abrir: ${pageName}`;
 
@@ -1418,20 +1414,20 @@
         quoteTitle.textContent = 'Trecho grifado';
         const quote = document.createElement('blockquote');
         quote.className = 'border-l-2 border-yellow-500 pl-3 text-sm italic leading-relaxed text-gray-200 whitespace-pre-line';
-        quote.textContent = `â€œ${highlight.quote}â€`;
+        quote.textContent = `“${highlight.quote}”`;
 
         const reflectionTitle = document.createElement('h3');
         reflectionTitle.className = 'text-xs font-bold uppercase tracking-wide text-gray-400';
-        reflectionTitle.textContent = 'ReflexÃ£o';
+        reflectionTitle.textContent = 'Reflexão';
         const reflection = document.createElement('p');
         reflection.className = 'whitespace-pre-line text-sm leading-relaxed text-gray-300';
-        reflection.textContent = highlight.reflection?.trim() || 'Nenhuma reflexÃ£o adicionada.';
+        reflection.textContent = highlight.reflection?.trim() || 'Nenhuma reflexão adicionada.';
         const actions = document.createElement('div');
         actions.className = 'flex flex-wrap gap-2';
         const editButton = document.createElement('button');
         editButton.type = 'button';
         editButton.className = 'rounded border border-yellow-600 px-3 py-2 text-sm font-semibold text-yellow-400 hover:bg-yellow-500/10';
-        editButton.textContent = 'Editar reflexÃ£o';
+        editButton.textContent = 'Editar reflexão';
         const deleteButton = document.createElement('button');
         deleteButton.type = 'button';
         deleteButton.className = 'rounded border border-red-800 px-3 py-2 text-sm text-red-300 hover:bg-red-900/30';
@@ -1442,14 +1438,14 @@
         reflectionInput.maxLength = 2000;
         reflectionInput.rows = 4;
         reflectionInput.className = 'w-full rounded border border-gray-600 bg-black p-3 text-sm text-white';
-        reflectionInput.placeholder = 'Escreva uma reflexÃ£o sobre este trecho...';
+        reflectionInput.placeholder = 'Escreva uma reflexão sobre este trecho...';
         reflectionInput.value = highlight.reflection || '';
         const formActions = document.createElement('div');
         formActions.className = 'flex gap-2';
         const saveButton = document.createElement('button');
         saveButton.type = 'submit';
         saveButton.className = 'rounded bg-yellow-500 px-3 py-2 text-sm font-semibold text-black';
-        saveButton.textContent = 'Salvar reflexÃ£o';
+        saveButton.textContent = 'Salvar reflexão';
         const cancelButton = document.createElement('button');
         cancelButton.type = 'button';
         cancelButton.className = 'rounded border border-gray-600 px-3 py-2 text-sm';
@@ -1480,14 +1476,14 @@
             .eq('user_id', currentUser.id);
           saveButton.disabled = false;
           if (updateError) {
-            showAppMessage(`NÃ£o foi possÃ­vel atualizar a reflexÃ£o. ${updateError.message}`);
+            showAppMessage(`Não foi possível atualizar a reflexão. ${updateError.message}`);
             return;
           }
           highlight.reflection = updatedReflection;
-          reflection.textContent = updatedReflection || 'Nenhuma reflexÃ£o adicionada.';
+          reflection.textContent = updatedReflection || 'Nenhuma reflexão adicionada.';
           editForm.classList.add('hidden');
           editButton.classList.remove('hidden');
-          showAppMessage('ReflexÃ£o atualizada.', 'success');
+          showAppMessage('Reflexão atualizada.', 'success');
         });
         deleteButton.addEventListener('click', async () => {
           deleteButton.disabled = true;
@@ -1498,12 +1494,12 @@
             .eq('user_id', currentUser.id);
           deleteButton.disabled = false;
           if (deleteError) {
-            showAppMessage(`NÃ£o foi possÃ­vel excluir o grifo. ${deleteError.message}`);
+            showAppMessage(`Não foi possível excluir o grifo. ${deleteError.message}`);
             return;
           }
           card.remove();
           empty.classList.toggle('hidden', list.children.length > 0);
-          showAppMessage('Grifo excluÃ­do.', 'success');
+          showAppMessage('Grifo excluído.', 'success');
         });
         list.append(card);
       });
@@ -1514,7 +1510,7 @@
       if (note) {
         document.getElementById('note-title').value = note.title;
         document.getElementById('note-content').value = note.content;
-        document.getElementById('note-save-button').textContent = 'Atualizar anotaÃ§Ã£o selecionada';
+        document.getElementById('note-save-button').textContent = 'Atualizar anotação selecionada';
         document.getElementById('note-cancel-edit').classList.remove('hidden');
       } else {
         cancelNoteEdit();
@@ -1527,7 +1523,7 @@
       selectedNoteId = null;
       document.getElementById('note-title').value = '';
       document.getElementById('note-content').value = '';
-      document.getElementById('note-save-button').textContent = 'Salvar anotaÃ§Ã£o';
+      document.getElementById('note-save-button').textContent = 'Salvar anotação';
       document.getElementById('note-cancel-edit').classList.add('hidden');
       document.getElementById('note-delete-selected').disabled = true;
       loadNotes();
@@ -1538,18 +1534,18 @@
       const content = document.getElementById('note-content').value.trim();
       const wasEditing = Boolean(selectedNoteId);
       if (!title || !content) {
-        showAppMessage('Informe o tÃ­tulo e o conteÃºdo da anotaÃ§Ã£o.');
+        showAppMessage('Informe o título e o conteúdo da anotação.');
         return;
       }
       const result = selectedNoteId
         ? await supabaseClient.from('notes').update({ title, content }).eq('id', selectedNoteId).eq('user_id', currentUser.id)
         : await supabaseClient.from('notes').insert([{ user_id: currentUser.id, title, content }]);
       if (result.error) {
-        showAppMessage(`NÃ£o foi possÃ­vel salvar a anotaÃ§Ã£o. ${result.error.message}`);
+        showAppMessage(`Não foi possível salvar a anotação. ${result.error.message}`);
         return;
       }
       cancelNoteEdit();
-      showAppMessage(wasEditing ? 'AnotaÃ§Ã£o atualizada.' : 'AnotaÃ§Ã£o salva.', 'success');
+      showAppMessage(wasEditing ? 'Anotação atualizada.' : 'Anotação salva.', 'success');
       await loadNotes();
     }
 
@@ -1558,11 +1554,11 @@
       const id = selectedNoteId;
       const { error } = await supabaseClient.from('notes').delete().eq('id', id).eq('user_id', currentUser.id);
       if (error) {
-        showAppMessage(`NÃ£o foi possÃ­vel excluir a anotaÃ§Ã£o. ${error.message}`);
+        showAppMessage(`Não foi possível excluir a anotação. ${error.message}`);
         return;
       }
       cancelNoteEdit();
-      showAppMessage('AnotaÃ§Ã£o excluÃ­da.', 'success');
+      showAppMessage('Anotação excluída.', 'success');
       await loadNotes();
     }
 

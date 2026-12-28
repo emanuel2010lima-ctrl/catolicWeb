@@ -1,11 +1,11 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="pt-BR" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
     <script src="../assets/js/theme-init.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000000">
-  <title>Meu perfil | O que Ã© ser CatÃ³lico?</title>
+  <title>Meu perfil | O que é ser Católico?</title>
   <link rel="icon" type="image/png" href="../imagens/logo2.png">
   <link rel="stylesheet" href="../styles.css">
   <style>
@@ -191,14 +191,14 @@
     <a class="brand" href="index.html" aria-label="Voltar ao OQCAT">
       <img src="../imagens/logo1.png" alt="">
       <span class="brand-copy">
-        <span class="brand-title">O que Ã© ser CatÃ³lico?</span>
+        <span class="brand-title">O que é ser Católico?</span>
         <span class="brand-subtitle">Perfil compartilhado com Ordo Vitae</span>
       </span>
     </a>
     
-    <nav class="header-links" aria-label="NavegaÃ§Ã£o do perfil">
+    <nav class="header-links" aria-label="Navegação do perfil">
       <a href="index.html" style="font-weight: bold;">OQCAT</a>
-      <a href="perfil.html" style="font-weight: bold;" aria-current="page">Perfil</a>
+      <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil" aria-current="page" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;font-weight:bold;"><i class="fa-solid fa-user"></i></a>
       <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" style="font-weight: bold;">Catecismo</a>
       <a href="rotina.html" style="font-weight: bold;">Ordo Vitae</a>
       <button id="sign-out" class="secondary hidden" type="button">Sair</button>
@@ -219,7 +219,6 @@
         <div id="login-actions" class="actions">
           <button type="submit">Entrar</button>
           <button id="show-sign-up" class="secondary" type="button">Cadastrar</button>
-        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
         </div>
         <div id="sign-up-actions" class="actions hidden">
           <button id="sign-up" type="button">Criar conta</button>
@@ -239,15 +238,15 @@
               <img id="avatar-preview" class="avatar" src="../imagens/logo1.png" alt="Foto do perfil">
               <div>
                 <strong id="profile-display-name">Perfil OQCAT</strong>
-                <p>Esta identidade Ã© compartilhada com o Ordo Vitae.</p>
+                <p>Esta identidade é compartilhada com o Ordo Vitae.</p>
               </div>
             </div>
             <form id="profile-form" class="form-grid">
-              <label for="display-name">Nome de exibiÃ§Ã£o
+              <label for="display-name">Nome de exibição
                 <input id="display-name" maxlength="60" autocomplete="name" required>
               </label>
               <label for="profile-bio">Sobre mim
-                <textarea id="profile-bio" maxlength="240" placeholder="Uma breve descriÃ§Ã£o (opcional)"></textarea>
+                <textarea id="profile-bio" maxlength="240" placeholder="Uma breve descrição (opcional)"></textarea>
               </label>
               <label for="avatar-file">Foto de perfil
                 <input id="avatar-file" type="file" accept="image/*">
@@ -265,15 +264,15 @@
             <div class="summary">
               <div class="summary-card">
                 <div id="read-count" class="summary-value">0/16</div>
-                <small>PÃ¡ginas OQCAT lidas</small>
+                <small>Páginas OQCAT lidas</small>
               </div>
               <div class="summary-card">
                 <div id="cic-count" class="summary-value">0/365</div>
-                <small>Dias do Catecismo concluÃ­dos</small>
+                <small>Dias do Catecismo concluídos</small>
               </div>
               <div class="summary-card">
                 <div id="bible-count" class="summary-value">0/365</div>
-                <small>Dias da BÃ­blia CatÃ³lica concluÃ­dos</small>
+                <small>Dias da Bíblia Católica concluídos</small>
               </div>
             </div>
             <div class="progress-track" role="progressbar" aria-label="Progresso de leitura no OQCAT" aria-valuemin="0" aria-valuemax="100">
@@ -285,8 +284,8 @@
       </div>
 
       <section class="panel">
-        <h2>PÃ¡ginas do OQCAT que jÃ¡ li</h2>
-        <p>Marque as pÃ¡ginas concluÃ­das. Seu progresso fica salvo na mesma conta usada no Ordo Vitae.</p>
+        <h2>Páginas do OQCAT que já li</h2>
+        <p>Marque as páginas concluídas. Seu progresso fica salvo na mesma conta usada no Ordo Vitae.</p>
         <div id="reading-list" class="reading-list"></div>
         <p id="reading-message" class="message" role="status" aria-live="polite"></p>
       </section>
@@ -298,22 +297,22 @@
   <script>
     const authClient = window.catolicWebSupabase;
     const oqcatPages = [
-      { slug: 'index.html', title: 'InÃ­cio' },
+      { slug: 'index.html', title: 'Início' },
       { slug: 'igreja.html', title: 'Igreja' },
       { slug: 'batismo.html', title: 'Batismo' },
-      { slug: 'confissao.html', title: 'ConfissÃ£o' },
+      { slug: 'confissao.html', title: 'Confissão' },
       { slug: 'comunhao.html', title: 'Eucaristia' },
       { slug: 'crisma.html', title: 'Crisma' },
       { slug: 'sacraordem.html', title: 'Ordem' },
-      { slug: 'matrimonio.html', title: 'MatrimÃ´nio' },
-      { slug: 'extremauncao.html', title: 'UnÃ§Ã£o dos Enfermos' },
+      { slug: 'matrimonio.html', title: 'Matrimônio' },
+      { slug: 'extremauncao.html', title: 'Unção dos Enfermos' },
       { slug: 'santidade.html', title: 'Santidade' },
-      { slug: 'biblia.html', title: 'BÃ­blia' },
-      { slug: 'breviario.html', title: 'BreviÃ¡rio' },
-      { slug: 'calendariolit.html', title: 'CalendÃ¡rio LitÃºrgico' },
-      { slug: 'vocacoes.html', title: 'VocaÃ§Ãµes' },
-      { slug: 'patristica.html', title: 'PatrÃ­stica' },
-      { slug: 'sacramatri.html', title: 'Sacramento do MatrimÃ´nio' }
+      { slug: 'biblia.html', title: 'Bíblia' },
+      { slug: 'breviario.html', title: 'Breviário' },
+      { slug: 'calendariolit.html', title: 'Calendário Litúrgico' },
+      { slug: 'vocacoes.html', title: 'Vocações' },
+      { slug: 'patristica.html', title: 'Patrística' },
+      { slug: 'sacramatri.html', title: 'Sacramento do Matrimônio' }
     ];
 
     let currentUser = null;
@@ -409,8 +408,8 @@
         .eq('user_id', userId)
         .eq('completed', true);
       if (error) {
-        document.getElementById('cic-count').textContent = 'â€”/365';
-        showMessage('cic-message', 'NÃ£o foi possÃ­vel carregar o progresso do Catecismo.', 'error');
+        document.getElementById('cic-count').textContent = '—/365';
+        showMessage('cic-message', 'Não foi possível carregar o progresso do Catecismo.', 'error');
         return;
       }
       document.getElementById('cic-count').textContent = `${count || 0}/365`;
@@ -433,7 +432,7 @@
 
     async function compressAvatar(file) {
       if (!file.type.startsWith('image/')) throw new Error('Selecione um arquivo de imagem.');
-      if (file.size > 5 * 1024 * 1024) throw new Error('A imagem deve ter no mÃ¡ximo 5 MB.');
+      if (file.size > 5 * 1024 * 1024) throw new Error('A imagem deve ter no máximo 5 MB.');
 
       const image = await createImageBitmap(file);
       const scale = Math.min(1, 256 / Math.max(image.width, image.height));
@@ -448,7 +447,7 @@
     async function signIn(event) {
       event.preventDefault();
       if (!authClient) {
-        showMessage('auth-message', 'O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado.', 'error');
+        showMessage('auth-message', 'O serviço de autenticação não foi carregado.', 'error');
         return;
       }
 
@@ -460,13 +459,13 @@
         displayProfile(data.user);
         showMessage('auth-message', '');
       } catch (error) {
-        showMessage('auth-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel entrar.', 'error');
+        showMessage('auth-message', error instanceof Error ? error.message : 'Não foi possível entrar.', 'error');
       }
     }
 
     async function signUp() {
       if (!authClient) {
-        showMessage('auth-message', 'O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado.', 'error');
+        showMessage('auth-message', 'O serviço de autenticação não foi carregado.', 'error');
         return;
       }
 
@@ -482,7 +481,7 @@
         setAuthMode('sign-in');
         showMessage('auth-message', 'Conta criada. Entre com seu e-mail e senha para continuar.', 'success');
       } catch (error) {
-        showMessage('auth-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel criar a conta.', 'error');
+        showMessage('auth-message', error instanceof Error ? error.message : 'Não foi possível criar a conta.', 'error');
       }
     }
 
@@ -507,7 +506,7 @@
         displayProfile(user);
         showMessage('profile-message', 'Perfil salvo.', 'success');
       } catch (error) {
-        showMessage('profile-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel salvar o perfil.', 'error');
+        showMessage('profile-message', error instanceof Error ? error.message : 'Não foi possível salvar o perfil.', 'error');
       } finally {
         button.disabled = false;
       }
@@ -519,7 +518,7 @@
         displayProfile(user);
         showMessage('profile-message', 'Foto removida.', 'success');
       } catch (error) {
-        showMessage('profile-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel remover a foto.', 'error');
+        showMessage('profile-message', error instanceof Error ? error.message : 'Não foi possível remover a foto.', 'error');
       }
     }
 
@@ -540,7 +539,7 @@
         showMessage('reading-message', 'Progresso de leitura salvo.', 'success');
       } catch (error) {
         checkbox.checked = !checkbox.checked;
-        showMessage('reading-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel salvar a leitura.', 'error');
+        showMessage('reading-message', error instanceof Error ? error.message : 'Não foi possível salvar a leitura.', 'error');
       } finally {
         document.querySelectorAll('#reading-list input').forEach(input => { input.disabled = false; });
       }
@@ -553,7 +552,7 @@
         currentUser = null;
         setAuthenticatedView(false);
       } catch (error) {
-        showMessage('profile-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel sair.', 'error');
+        showMessage('profile-message', error instanceof Error ? error.message : 'Não foi possível sair.', 'error');
       }
     }
 
@@ -568,7 +567,7 @@
 
     async function initializeProfile() {
       if (!authClient) {
-        showMessage('auth-message', 'O serviÃ§o de autenticaÃ§Ã£o nÃ£o foi carregado. Recarregue a pÃ¡gina.', 'error');
+        showMessage('auth-message', 'O serviço de autenticação não foi carregado. Recarregue a página.', 'error');
         return;
       }
       try {
@@ -576,7 +575,7 @@
         if (error) throw error;
         if (data.session) displayProfile(data.session.user);
       } catch (error) {
-        showMessage('auth-message', error instanceof Error ? error.message : 'NÃ£o foi possÃ­vel verificar a sessÃ£o.', 'error');
+        showMessage('auth-message', error instanceof Error ? error.message : 'Não foi possível verificar a sessão.', 'error');
       }
     }
 

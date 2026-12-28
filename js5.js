@@ -60,16 +60,26 @@ if (searchInput && itemsList) {
     });
 }
 
-// Mantem a navegacao por ID sem bloquear a rolagem da pagina.
-window.addEventListener('load', () => {
+// Mantem a navegacao por ID consistente, inclusive em navegacoes restauradas.
+function scrollToCurrentHash() {
     const hash = window.location.hash;
     if (!hash) return;
 
-    const target = document.querySelector(hash);
-    if (target) {
-        const headerOffset = 110;
-        const elementPosition = target.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-        window.scrollTo({ top: offsetPosition, behavior: "smooth" });
+    let target;
+    try {
+        target = document.getElementById(decodeURIComponent(hash.slice(1)));
+    } catch {
+        return;
     }
-});
+    if (!target) return;
+
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        const headerOffset = 110;
+        const offsetPosition = target.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: "auto" });
+    }));
+}
+
+window.addEventListener('load', scrollToCurrentHash);
+window.addEventListener('pageshow', scrollToCurrentHash);
+window.addEventListener('hashchange', scrollToCurrentHash);

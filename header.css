@@ -32,14 +32,31 @@ header{
       width: 150px;      /* ajusta o tamanho */
   height: auto;      /* mantém a proporção */
 }
-.nav-item a {
+.nav-item a,
+.nav-item .dropdown-label {
     text-decoration: none;
     color: var(--fg);
     font-weight: 600;
 }
 
-.nav-item a:hover {
+.nav-item a:hover,
+.nav-item .dropdown-label:hover {
     color: var(--accent);
+    border-bottom: 3px solid var(--accent);
+}
+
+.nav-link > .dropdown-label {
+    border: 0;
+    padding: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.nav-link > .dropdown-label:hover {
     border-bottom: 3px solid var(--accent);
 }
 
@@ -287,14 +304,14 @@ ul, li {
         transform: rotate(-90deg);
     }
 
-    /* HOVER ABRE */
-    .nav-item:hover > .dropdown-menu {
+    /* Menus open when their toggle is activated. */
+    .nav-item.is-open > .dropdown-menu {
         display: block;
     }
 
-    /* SETINHA DESKTOP */
+    /* Dropdown toggles work by click on desktop and mobile. */
     .dropdown-btn {
-        pointer-events: none; /* desativa clique */
+        pointer-events: auto;
     }
 
     .dropdown-btn i {

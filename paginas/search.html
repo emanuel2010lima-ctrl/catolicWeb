@@ -58,9 +58,9 @@
         .search-form {
             display: flex;
             align-items: center;
-            background-color: rgba(255, 255, 255, 0.1);
+            background-color: var(--input-bg);
             padding: 8px 10px 8px 20px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid var(--input-border);
             border-radius: 50px; /* Arredondamento moderno */
             gap: 15px;
             transition: all 0.3s ease;
@@ -68,7 +68,7 @@
 
         .search-form:focus-within {
             border-color: var(--accent);
-            background-color: rgba(255, 255, 255, 0.15);
+            background-color: var(--bg);
             box-shadow: 0 0 20px rgba(239, 194, 0, 0.2);
         }
 
@@ -195,7 +195,7 @@
 
         <ul id="nav_list">
             <li class="nav-item"><a href="index.html">Início</a></li>
-            <li class="nav-item"><a href="perfil.html">Perfil</a></li>
+
             <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
             <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
             <li class="nav-item"><a href="breviario.html">Breviário</a></li>
@@ -309,12 +309,13 @@
           <i class="fa-solid fa-sun" aria-hidden="true"></i>
           <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
+        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
     </nav>
 
     <div id="mobile_menu">
         <ul id="mobile_nav_list">
             <li class="nav-item"><a href="index.html">Início</a></li>
-            <li class="nav-item"><a href="perfil.html">Perfil</a></li>
+
             <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
             <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
             <li class="nav-item"><a href="breviario.html">Breviário</a></li>

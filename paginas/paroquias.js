@@ -5,9 +5,11 @@
   var Dados = window.ParoquiasDados;
   var Comunidade = window.ParoquiasComunidade || null;
   var Registro = window.ParoquiasRegistro || null;
+  var Pedido = window.ParoquiasPedido || null;
+  var auth = window.catolicWebSupabase || null;
 
   if (Comunidade && typeof Comunidade.configurar === 'function') {
-    Comunidade.configurar({ client: window.catolicWebSupabase || null });
+    Comunidade.configurar({ client: auth });
   }
 
   var INICIO = { lat: -20.8119, lng: -49.3767, zoom: 12, rotulo: 'São José do Rio Preto' };
@@ -58,6 +60,7 @@
     igrejas: [],
     clusters: [],
     usuario: null,
+    usuarioId: null,
     selecionadaId: null,
     expandidaId: null,
     fallback: null,
@@ -78,9 +81,19 @@
   var cacheAgendaChave = '';
   var cacheAgenda = Object.create(null);
   var consultaMovimento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var instanciaRegistro = null;
+  var instanciaPedido = null;
 
   function movimentoReduzido() {
     return !!(consultaMovimento && consultaMovimento.matches);
+  }
+
+  function carregarUsuarioId() {
+    if (!auth || !auth.auth || typeof auth.auth.getSession !== 'function') return Promise.resolve(null);
+    return auth.auth.getSession().then(function (resultado) {
+      var sessao = resultado && resultado.data ? resultado.data.session : null;
+      return sessao && sessao.user ? sessao.user.id : null;
+    }, function () { return null; });
   }
 
   /* ---------- utilidades ---------- */
@@ -780,6 +793,29 @@
       link.setAttribute('aria-label', 'Site da paróquia (abre em nova aba)');
       acoes.appendChild(link);
     }
+
+    if (igreja.community && Comunidade && typeof Comunidade.podeEditar === 'function' &&
+      Comunidade.podeEditar(igreja, estado.usuarioId)) {
+      var btnEditar = botaoAcao('fa-pen', 'Editar');
+      btnEditar.setAttribute('data-acao', 'editar');
+      btnEditar.addEventListener('click', function () {
+        if (instanciaRegistro && typeof instanciaRegistro.abrirEdicao === 'function') {
+          instanciaRegistro.abrirEdicao(igreja);
+        }
+      });
+      acoes.appendChild(btnEditar);
+    }
+
+    if (!igreja.community && Pedido) {
+      var btnSolicitar = botaoAcao('fa-comment-dots', 'Solicitar atualização');
+      btnSolicitar.setAttribute('data-acao', 'solicitar');
+      btnSolicitar.addEventListener('click', function () {
+        if (instanciaPedido && typeof instanciaPedido.abrir === 'function') {
+          instanciaPedido.abrir(igreja);
+        }
+      });
+      acoes.appendChild(btnSolicitar);
+    }
     card.appendChild(acoes);
 
     var detalhe = criar('div', 'paroquias-detalhe');
@@ -1116,7 +1152,7 @@
     agendarCargaArea();
   });
 
-  function aoRegistrar(igreja) {
+  function recarregarAposSalvar(igreja, editado) {
     el.buscaParoquia.value = '';
     el.filtroHorario.value = 'todos';
     el.filtroPeriodo.value = 'todos';
@@ -1141,26 +1177,51 @@
     promessa.then(function () {
       if (!igreja || !igrejaPorId(igreja.id)) return;
       var rotulo = igreja.communityKind === 'chapel' ? 'Capela' : 'Paróquia';
-      definirStatus(rotulo + ' registrada. Ela já aparece para todos os usuários.');
+      definirStatus(editado
+        ? rotulo + ' atualizada. As alterações já aparecem para todos os usuários.'
+        : rotulo + ' registrada. Ela já aparece para todos os usuários.');
     });
+  }
+
+  function aoRegistrar(igreja) {
+    recarregarAposSalvar(igreja, false);
+  }
+
+  function aoEditar(igreja) {
+    recarregarAposSalvar(igreja, true);
+  }
+
+  function aoEnviarPedido() {
+    definirStatus('Pedido de atualização enviado ao desenvolvedor.');
   }
 
   /* ---------- início ---------- */
 
   if (Registro && el.mapa) {
-    Registro.iniciar({
+    instanciaRegistro = Registro.iniciar({
       comunidade: Comunidade,
       dados: Dados,
       mapa: mapa,
-      auth: window.catolicWebSupabase || null,
-      aoSalvar: aoRegistrar
+      auth: auth,
+      aoSalvar: aoRegistrar,
+      aoEditar: aoEditar,
+      aoAbrir: function () { if (instanciaPedido) instanciaPedido.fechar(); }
+    });
+  }
+  if (Pedido && Comunidade) {
+    instanciaPedido = Pedido.iniciar({
+      comunidade: Comunidade,
+      auth: auth,
+      aoEnviar: aoEnviarPedido,
+      aoAbrir: function () { if (instanciaRegistro) instanciaRegistro.fechar(); }
     });
   }
 
   var cargaComunidade = Comunidade
     ? Comunidade.carregar().catch(function () { return []; })
     : Promise.resolve([]);
-  cargaComunidade.then(function () {
+  Promise.all([cargaComunidade, carregarUsuarioId()]).then(function (resultado) {
+    estado.usuarioId = resultado[1] || null;
     atualizarChips();
     carregarArea();
   });

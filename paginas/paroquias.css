@@ -1035,6 +1035,10 @@
     min-height: 42px;
 }
 
+#form-pedido-paroquia {
+    grid-template-columns: 1fr;
+}
+
 .paroquias-mapa-escolhendo {
     cursor: crosshair;
 }

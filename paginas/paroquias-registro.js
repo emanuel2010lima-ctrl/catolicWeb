@@ -15,6 +15,23 @@
     ['SA', 'Sábado']
   ];
   var TEXTO_LOCALIZACAO_PADRAO = 'Preencha o endereço e clique em "Localizar pelo endereço" ou marque o ponto no mapa.';
+  var ROTULOS_DIAS_BRUTO = {
+    SU: 'Domingo',
+    MO: 'Segunda',
+    TU: 'Terça',
+    WE: 'Quarta',
+    TH: 'Quinta',
+    FR: 'Sexta',
+    SA: 'Sábado'
+  };
+
+  function rotuloDiasBruto(byday) {
+    if (typeof byday !== 'string') return '';
+    var rotulos = byday.split(',').map(function (dia) {
+      return ROTULOS_DIAS_BRUTO[dia];
+    }).filter(Boolean);
+    return rotulos.length ? rotulos.join(', ') : byday;
+  }
 
   function preencherSelect(select, opcoes, valorPadrao) {
     opcoes.forEach(function (par) {
@@ -47,9 +64,13 @@
     var mapa = opcoes.mapa || null;
     var auth = opcoes.auth || null;
     var aoSalvar = typeof opcoes.aoSalvar === 'function' ? opcoes.aoSalvar : function () {};
+    var aoEditar = typeof opcoes.aoEditar === 'function' ? opcoes.aoEditar : function () {};
+    var aoAbrir = typeof opcoes.aoAbrir === 'function' ? opcoes.aoAbrir : function () {};
 
     var btnFechar = document.getElementById('btn-fechar-registro');
+    var titulo = document.getElementById('titulo-registro-paroquia');
     var loginAviso = document.getElementById('registro-login-aviso');
+    var permissaoAviso = document.getElementById('registro-permissao-aviso');
     var indisponivel = document.getElementById('registro-indisponivel');
     var campoTipo = document.getElementById('registro-tipo');
     var campoNome = document.getElementById('registro-nome');
@@ -77,6 +98,9 @@
     var salvando = false;
     var marcadorEscolha = null;
     var camadaEscolha = null;
+    var editandoId = null;
+    var tituloPadrao = 'Registrar paróquia ou capela';
+    var rotuloSalvarPadrao = 'Registrar';
     if (mapa && root.L) camadaEscolha = root.L.layerGroup().addTo(mapa);
 
     function definirErro(texto) {
@@ -110,6 +134,23 @@
       marcadorEscolha = null;
     }
 
+    function definirMarcadorEscolha() {
+      limparMarcadorEscolha();
+      if (!root.L || !camadaEscolha || lat === null || lng === null) return;
+      var cor = '';
+      try {
+        cor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+      } catch (e) {
+        cor = '';
+      }
+      marcadorEscolha = root.L.circleMarker([lat, lng], {
+        radius: 8,
+        color: cor || '#efc200',
+        weight: 2,
+        fillOpacity: 0.9
+      }).addTo(camadaEscolha);
+    }
+
     function sairDoModoMapa() {
       escolhendoMapa = false;
       if (mapa) {
@@ -123,21 +164,7 @@
     function aoClicarMapa(evento) {
       if (!evento || !evento.latlng) return;
       definirCoordenadas(evento.latlng.lat, evento.latlng.lng);
-      limparMarcadorEscolha();
-      if (root.L && camadaEscolha) {
-        var cor = '';
-        try {
-          cor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
-        } catch (e) {
-          cor = '';
-        }
-        marcadorEscolha = root.L.circleMarker([lat, lng], {
-          radius: 8,
-          color: cor || '#efc200',
-          weight: 2,
-          fillOpacity: 0.9
-        }).addTo(camadaEscolha);
-      }
+      definirMarcadorEscolha();
       definirStatusLocalizacao('Localização marcada no mapa.');
       sairDoModoMapa();
     }
@@ -155,24 +182,34 @@
       mapa.on('click', aoClicarMapa);
     }
 
-    function criarLinhaHorario() {
+    function criarLinhaHorario(valores) {
+      valores = valores || {};
       var linha = document.createElement('div');
       linha.className = 'paroquias-horario-linha';
 
       var selKind = document.createElement('select');
       selKind.setAttribute('data-campo', 'kind');
       selKind.setAttribute('aria-label', 'Tipo de celebração');
-      preencherSelect(selKind, OPCOES_TIPO_SERVICO, 'mass');
+      preencherSelect(selKind, OPCOES_TIPO_SERVICO, valores.kind || 'mass');
 
       var selDias = document.createElement('select');
       selDias.setAttribute('data-campo', 'dias');
       selDias.setAttribute('aria-label', 'Dias da semana');
-      preencherSelect(selDias, OPCOES_DIAS, 'todos');
+      var opcoesDias = OPCOES_DIAS.slice();
+      var diasPersonalizados = valores.dias && !opcoesDias.some(function (par) {
+        return par[0] === valores.dias;
+      });
+      if (diasPersonalizados) opcoesDias.push([valores.dias, rotuloDiasBruto(valores.dias)]);
+      preencherSelect(selDias, opcoesDias, valores.dias || 'todos');
 
       var inputHora = document.createElement('input');
       inputHora.type = 'time';
       inputHora.setAttribute('data-campo', 'hora');
       inputHora.setAttribute('aria-label', 'Horário');
+      inputHora.value = valores.hora || '';
+
+      if (valores.note) linha.dataset.note = valores.note;
+      if (valores.locationNote) linha.dataset.locationNote = valores.locationNote;
 
       var btnRemover = document.createElement('button');
       btnRemover.type = 'button';
@@ -209,7 +246,9 @@
         return {
           kind: kind ? kind.value : '',
           dias: dias ? dias.value : '',
-          hora: hora ? hora.value : ''
+          hora: hora ? hora.value : '',
+          note: linha.dataset.note || '',
+          locationNote: linha.dataset.locationNote || ''
         };
       });
     }
@@ -227,6 +266,7 @@
 
     function mostrarApenas(secao) {
       if (loginAviso) loginAviso.hidden = secao !== 'login';
+      if (permissaoAviso) permissaoAviso.hidden = secao !== 'permissao';
       if (indisponivel) indisponivel.hidden = secao !== 'indisponivel';
       form.hidden = secao !== 'form';
     }
@@ -240,11 +280,64 @@
       }
     }
 
+    function preencherEdicao(igreja) {
+      form.reset();
+      if (horarios) horarios.textContent = '';
+      limparMarcadorEscolha();
+      if (campoTipo) campoTipo.value = igreja.communityKind === 'chapel' ? 'chapel' : 'parish';
+      if (campoNome) campoNome.value = igreja.name || '';
+      if (campoEndereco) campoEndereco.value = igreja.address || '';
+      if (campoTelefone) campoTelefone.value = igreja.phoneE164 || '';
+      if (campoCidade) campoCidade.value = igreja.city || '';
+      if (campoUf) campoUf.value = igreja.region || '';
+      if (campoSite) campoSite.value = igreja.url || '';
+      if (campoObservacoes) {
+        campoObservacoes.value = igreja.notes ||
+          (igreja.texts && igreja.texts[0] ? igreja.texts[0].rawText || '' : '');
+      }
+      definirCoordenadas(igreja.lat, igreja.lng);
+      if (lat !== null && lng !== null) {
+        definirMarcadorEscolha();
+        definirStatusLocalizacao('Localização atual do registro. Ajuste pelo endereço ou mapa se precisar.');
+      } else {
+        definirStatusLocalizacao(TEXTO_LOCALIZACAO_PADRAO);
+      }
+      var linhas = comunidade && typeof comunidade.servicosParaHorarios === 'function'
+        ? comunidade.servicosParaHorarios(igreja.services)
+        : [];
+      if (horarios) {
+        linhas.forEach(function (linha) {
+          horarios.appendChild(criarLinhaHorario(linha));
+        });
+      }
+      atualizarBotaoAdicionarHorario();
+    }
+
+    function entrarEmModoEdicao(igreja) {
+      editandoId = igreja.id;
+      preencherEdicao(igreja);
+      definirErro('');
+      definirStatus('');
+      if (titulo) titulo.textContent = 'Editar paróquia ou capela';
+      if (btnSalvar) btnSalvar.textContent = 'Salvar alterações';
+      mostrarApenas('form');
+      focarPrimeiroCampo();
+    }
+
+    function sairDoModoEdicao() {
+      editandoId = null;
+      limparFormulario();
+      if (titulo) titulo.textContent = tituloPadrao;
+      if (btnSalvar) btnSalvar.textContent = rotuloSalvarPadrao;
+    }
+
     function abrir() {
       painel.hidden = false;
       botao.setAttribute('aria-expanded', 'true');
       definirErro('');
       definirStatus('');
+      if (editandoId !== null) sairDoModoEdicao();
+      aoAbrir();
       if (!comunidade || !dados || !mapa || !auth || !auth.auth || typeof auth.auth.getSession !== 'function') {
         mostrarApenas('indisponivel');
         return;
@@ -264,8 +357,40 @@
       });
     }
 
+    function abrirEdicao(igreja) {
+      if (!igreja) return;
+      sairDoModoMapa();
+      painel.hidden = false;
+      botao.setAttribute('aria-expanded', 'true');
+      definirErro('');
+      definirStatus('');
+      aoAbrir();
+      if (!comunidade || !dados || !mapa || !auth || !auth.auth || typeof auth.auth.getSession !== 'function') {
+        mostrarApenas('indisponivel');
+        return;
+      }
+      auth.auth.getSession().then(function (resultado) {
+        if (painel.hidden) return;
+        var sessao = resultado && resultado.data ? resultado.data.session : null;
+        if (!sessao) {
+          mostrarApenas('login');
+          return;
+        }
+        if (typeof comunidade.podeEditar !== 'function' ||
+          !comunidade.podeEditar(igreja, sessao.user && sessao.user.id)) {
+          mostrarApenas('permissao');
+          return;
+        }
+        entrarEmModoEdicao(igreja);
+      }, function () {
+        if (painel.hidden) return;
+        mostrarApenas('indisponivel');
+      });
+    }
+
     function fechar() {
       sairDoModoMapa();
+      if (editandoId !== null) sairDoModoEdicao();
       painel.hidden = true;
       botao.setAttribute('aria-expanded', 'false');
       definirErro('');
@@ -324,6 +449,7 @@
             return;
           }
           definirCoordenadas(resultado.lat, resultado.lng);
+          definirMarcadorEscolha();
           definirStatusLocalizacao('Localização definida pelo endereço. Ajuste no mapa se precisar.');
         }, function () {
           btnLocalizar.disabled = false;
@@ -354,7 +480,9 @@
       evento.preventDefault();
       if (salvando) return;
       definirErro('');
-      if (!comunidade || typeof comunidade.salvar !== 'function') {
+      var idEdicao = editandoId;
+      if (!comunidade || (idEdicao && typeof comunidade.atualizar !== 'function') ||
+        (!idEdicao && typeof comunidade.salvar !== 'function')) {
         definirErro('Cadastro indisponível neste momento. Tente novamente mais tarde.');
         return;
       }
@@ -372,21 +500,29 @@
         horarios: coletarHorarios()
       };
       salvando = true;
-      var textoOriginal = btnSalvar ? btnSalvar.textContent : 'Registrar';
+      var textoOriginal = btnSalvar ? btnSalvar.textContent : rotuloSalvarPadrao;
       if (btnSalvar) {
         btnSalvar.disabled = true;
-        btnSalvar.textContent = 'Registrando…';
+        btnSalvar.textContent = idEdicao ? 'Salvando…' : 'Registrando…';
       }
-      comunidade.salvar(dadosFormulario).then(function (igreja) {
+      var promessa = idEdicao
+        ? comunidade.atualizar(idEdicao, dadosFormulario)
+        : comunidade.salvar(dadosFormulario);
+      promessa.then(function (igreja) {
         salvando = false;
         if (btnSalvar) {
           btnSalvar.disabled = false;
           btnSalvar.textContent = textoOriginal;
         }
         sairDoModoMapa();
-        limparFormulario();
-        fechar();
-        aoSalvar(igreja);
+        if (idEdicao) {
+          fechar();
+          aoEditar(igreja);
+        } else {
+          limparFormulario();
+          fechar();
+          aoSalvar(igreja);
+        }
       }, function (erro) {
         salvando = false;
         if (btnSalvar) {
@@ -401,7 +537,7 @@
     });
 
     atualizarBotaoAdicionarHorario();
-    return { abrir: abrir, fechar: fechar };
+    return { abrir: abrir, fechar: fechar, abrirEdicao: abrirEdicao };
   }
 
   root.ParoquiasRegistro = { iniciar: iniciar };

@@ -334,7 +334,10 @@
                 </button>
             </div>
             <p id="registro-login-aviso" class="paroquias-registro-aviso" hidden>
-                Entre na sua conta para registrar uma paróquia ou capela. <a href="perfil.html">Entrar</a>
+                Entre na sua conta para registrar ou editar uma paróquia ou capela. <a href="perfil.html">Entrar</a>
+            </p>
+            <p id="registro-permissao-aviso" class="paroquias-registro-aviso" hidden>
+                Você não tem permissão para editar este registro.
             </p>
             <p id="registro-indisponivel" class="paroquias-registro-aviso" hidden>
                 Cadastro indisponível neste momento. Tente novamente mais tarde.
@@ -436,6 +439,34 @@
             </form>
         </section>
 
+        <section id="painel-pedido-paroquia" class="paroquias-registro" aria-labelledby="titulo-pedido-paroquia" hidden>
+            <div class="paroquias-registro-topo">
+                <h2 id="titulo-pedido-paroquia" class="h4">Solicitar atualização ao desenvolvedor</h2>
+                <button type="button" id="btn-fechar-pedido" class="paroquias-registro-fechar" aria-label="Fechar pedido">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p id="pedido-login-aviso" class="paroquias-registro-aviso" hidden>
+                Entre na sua conta para enviar um pedido de atualização. <a href="perfil.html">Entrar</a>
+            </p>
+            <p id="pedido-indisponivel" class="paroquias-registro-aviso" hidden>
+                Envio de pedido indisponível neste momento. Tente novamente mais tarde.
+            </p>
+            <form id="form-pedido-paroquia" class="paroquias-registro-form" novalidate hidden>
+                <p id="pedido-contexto" class="paroquias-registro-dica paroquias-registro-observacoes"></p>
+                <label class="paroquias-registro-campo paroquias-registro-observacoes" for="pedido-mensagem">
+                    <span>O que precisa ser atualizado? *</span>
+                    <textarea id="pedido-mensagem" maxlength="1000" rows="4" required placeholder="Ex.: Os horários das missas mudaram..."></textarea>
+                </label>
+                <p id="pedido-erro" class="paroquias-registro-erro" role="alert" hidden></p>
+                <p id="pedido-status" class="paroquias-registro-status" role="status" aria-live="polite"></p>
+                <div class="paroquias-registro-acoes">
+                    <button type="submit" class="paroquias-btn-primario" id="btn-enviar-pedido">Enviar pedido</button>
+                    <button type="button" class="paroquias-btn-secundario" id="btn-cancelar-pedido">Cancelar</button>
+                </div>
+            </form>
+        </section>
+
         <div class="paroquias-layout">
             <section class="paroquias-mapa-coluna" aria-label="Mapa de paróquias">
                 <div id="mapa-paroquias" class="paroquias-mapa" role="region" aria-label="Mapa interativo de paróquias no Brasil"></div>
@@ -486,6 +517,7 @@
     <script src="paroquias-dados.js"></script>
     <script src="paroquias-comunidade.js"></script>
     <script src="paroquias-registro.js"></script>
+    <script src="paroquias-pedido.js"></script>
     <script src="paroquias.js"></script>
 </body>
 </html>

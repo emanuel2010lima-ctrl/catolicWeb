@@ -106,8 +106,41 @@
     #eucaristia-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--site-gold); background: #171717; color: var(--site-gold); box-shadow: 0 8px 28px #0009; font-size: 1.35rem; }
     #eucaristia-window { position: fixed; right: 22px; bottom: 92px; z-index: 80; width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 120px)); background: var(--site-surface); border: 1px solid var(--site-gold); border-radius: 14px; box-shadow: 0 12px 40px #000b; overflow: hidden; }
     #eucaristia-window iframe { width: 100%; height: calc(100% - 48px); border: 0; background: white; }
+    .auth-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      width: min(390px, calc(100vw - 32px));
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: start;
+      gap: 12px;
+      padding: 16px;
+      color: var(--fg);
+      background: var(--site-surface);
+      border: 1px solid var(--site-gold);
+      border-radius: 14px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .38);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .auth-toast.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .auth-toast-icon { display: grid; width: 44px; height: 44px; place-items: center; color: var(--site-gold); background: color-mix(in srgb, var(--site-gold) 12%, transparent); border: 1px solid color-mix(in srgb, var(--site-gold) 38%, transparent); border-radius: 50%; }
+    .auth-toast-copy { min-width: 0; text-align: left; }
+    .auth-toast-copy strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .auth-toast-copy p { margin: 0; color: var(--fg-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .auth-toast-actions { display: flex; grid-column: 2 / 4; gap: 8px; margin-top: 2px; }
+    .auth-toast-action, .auth-toast-close { min-height: 36px; padding: 7px 10px; font-size: 12px; font-weight: 800; border-radius: 8px; cursor: pointer; }
+    .auth-toast-action { color: var(--site-black); background: var(--site-gold); border: 1px solid var(--site-gold); }
+    .auth-toast-close { display: grid; width: 36px; height: 36px; place-items: center; padding: 0; color: var(--fg-muted); background: transparent; border: 1px solid var(--border); }
+    .auth-toast-action:disabled { cursor: wait; opacity: .65; }
+    .auth-toast-action:focus-visible, .auth-toast-close:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 2px; }
     @media (max-width: 640px) { #eucaristia-launcher { right: 14px; bottom: 14px; } #eucaristia-window { right: 10px; bottom: 82px; } }
     @media (max-width: 640px) {
+      .auth-toast { right: 16px; bottom: 16px; }
       .cic-dashboard-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
       #app-screen > header { padding: 12px; gap: 10px; flex-wrap: wrap; }
       #app-screen > header > div:first-child { min-width: 0; flex: 1 1 auto; gap: 8px; }
@@ -216,6 +249,18 @@
       </form>
     </div>
   </div>
+
+  <aside id="auth-toast" class="auth-toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
+    <div class="auth-toast-icon" aria-hidden="true"><i class="fa-solid fa-envelope-circle-check"></i></div>
+    <div class="auth-toast-copy">
+      <strong id="auth-toast-title">Confirme seu e-mail</strong>
+      <p id="auth-toast-description">Enviamos um link de confirmação.</p>
+    </div>
+    <button id="auth-toast-close" type="button" class="auth-toast-close" aria-label="Fechar notificação"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="auth-toast-actions">
+      <button id="auth-toast-resend" type="button" class="auth-toast-action">Reenviar e-mail</button>
+    </div>
+  </aside>
 
   <!-- PAINEL PRINCIPAL -->
   <div id="app-screen" class="hidden flex-1 flex flex-col">
@@ -535,6 +580,10 @@
     ];
 
     // AUTENTICAÇÃO
+    let pendingConfirmationEmail = '';
+    let resendCooldownTimer = null;
+    let authToastTimer = null;
+
     function showAuthMessage(message, type = 'error') {
       const element = document.getElementById('auth-msg');
       element.textContent = message;
@@ -542,7 +591,97 @@
       element.classList.toggle('text-gold', type === 'success');
     }
 
+    function hideAuthToast() {
+      const toast = document.getElementById('auth-toast');
+      toast.classList.remove('visible');
+      toast.setAttribute('aria-hidden', 'true');
+      if (authToastTimer) {
+        clearTimeout(authToastTimer);
+        authToastTimer = null;
+      }
+    }
+
+    function showAuthToast(email, options = {}) {
+      const toast = document.getElementById('auth-toast');
+      document.getElementById('auth-toast-title').textContent = options.title || 'Confirme seu e-mail';
+      document.getElementById('auth-toast-description').textContent = options.description || `Enviamos um link de confirmação para ${email}. Confira também sua caixa de spam.`;
+      document.getElementById('auth-toast-resend').classList.toggle('hidden', options.hideResend === true);
+      toast.classList.add('visible');
+      toast.setAttribute('aria-hidden', 'false');
+      if (authToastTimer) clearTimeout(authToastTimer);
+      if (options.autohide !== false) {
+        authToastTimer = setTimeout(hideAuthToast, options.duration || 10000);
+      }
+    }
+
+    function startResendCooldown() {
+      const resendButton = document.getElementById('auth-toast-resend');
+      let seconds = 60;
+      resendButton.disabled = true;
+      resendButton.textContent = `Reenviar em ${seconds}s`;
+      if (resendCooldownTimer) clearInterval(resendCooldownTimer);
+      resendCooldownTimer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(resendCooldownTimer);
+          resendCooldownTimer = null;
+          resendButton.disabled = false;
+          resendButton.textContent = 'Reenviar e-mail';
+          return;
+        }
+        resendButton.textContent = `Reenviar em ${seconds}s`;
+      }, 1000);
+    }
+
+    async function handleResendConfirmation() {
+      if (!pendingConfirmationEmail) return;
+      if (!supabaseClient) {
+        showAuthToast(pendingConfirmationEmail, { title: 'Serviço indisponível', description: 'Não foi possível carregar a autenticação. Recarregue a página.', hideResend: true });
+        return;
+      }
+      const resendButton = document.getElementById('auth-toast-resend');
+      resendButton.disabled = true;
+      resendButton.textContent = 'Enviando…';
+      const { error } = await supabaseClient.auth.resend({
+        type: 'signup',
+        email: pendingConfirmationEmail,
+        options: { emailRedirectTo: 'https://catolicweb.vercel.app/paginas/rotina.html' }
+      });
+      if (error) {
+        const isRateLimited = error.code === 'email_rate_limit_exceeded' || /email rate limit exceeded/i.test(error.message || '');
+        if (isRateLimited) {
+          resendButton.disabled = true;
+          resendButton.textContent = 'Aguarde para reenviar';
+          showAuthToast(pendingConfirmationEmail, {
+            title: 'E-mails enviados em excesso',
+            description: 'Já enviamos muitas confirmações para este e-mail. Aguarde alguns minutos, confira o e-mail anterior e a pasta de spam.',
+            hideResend: false,
+            autohide: false
+          });
+          setTimeout(() => {
+            resendButton.disabled = false;
+            resendButton.textContent = 'Reenviar e-mail';
+          }, 300000);
+        } else {
+          resendButton.disabled = false;
+          resendButton.textContent = 'Reenviar e-mail';
+          showAuthToast(pendingConfirmationEmail, { title: 'Não foi possível reenviar', description: 'Tente novamente em alguns minutos.', hideResend: false, autohide: false });
+        }
+        return;
+      }
+      showAuthToast(pendingConfirmationEmail, {
+        title: 'Novo e-mail enviado',
+        description: `O link de confirmação foi enviado novamente para ${pendingConfirmationEmail}.`,
+        autohide: false
+      });
+      startResendCooldown();
+    }
+
+    document.getElementById('auth-toast-close').addEventListener('click', hideAuthToast);
+    document.getElementById('auth-toast-resend').addEventListener('click', handleResendConfirmation);
+
     function setAuthMode(mode) {
+      hideAuthToast();
       const signingUp = mode === 'sign-up';
       document.getElementById('auth-title').textContent = signingUp ? 'Criar conta' : 'Ordo Vitae';
       document.getElementById('auth-description').textContent = signingUp
@@ -597,7 +736,13 @@
         const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
         if (error) {
           const isUnconfirmedEmail = error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message || '');
-          showAuthMessage(isUnconfirmedEmail ? 'Confirme seu e-mail antes de entrar.' : error.message);
+          if (isUnconfirmedEmail) {
+            pendingConfirmationEmail = email;
+            showAuthMessage('Confirme seu e-mail antes de entrar.');
+            showAuthToast(email, { autohide: false });
+          } else {
+            showAuthMessage(error.message);
+          }
           return;
         }
         await checkSession();
@@ -623,12 +768,19 @@
           options: { emailRedirectTo: 'https://catolicweb.vercel.app/paginas/rotina.html' }
         });
         if (error) {
-          showAuthMessage(error.message);
+          const isRateLimited = error.code === 'email_rate_limit_exceeded' || /email rate limit exceeded/i.test(error.message || '');
+          if (isRateLimited) {
+            showAuthMessage('Muitos e-mails foram enviados recentemente. Aguarde alguns minutos e tente novamente.', 'error');
+          } else {
+            showAuthMessage(error.message);
+          }
           return;
         }
         if (data.session) await supabaseClient.auth.signOut();
+        pendingConfirmationEmail = email;
         setAuthMode('sign-in');
-        showAuthMessage('Conta criada. Entre com seu e-mail e senha para continuar.', 'success');
+        showAuthMessage('Conta criada. Confirme seu e-mail antes de entrar.', 'success');
+        showAuthToast(email, { title: 'Conta criada — confirme seu e-mail', autohide: false });
       } catch (error) {
         const detail = error instanceof Error ? ` ${error.message}` : '';
         showAuthMessage(`Não foi possível criar a conta.${detail}`);

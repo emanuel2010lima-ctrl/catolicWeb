@@ -28,6 +28,43 @@ header{
     align-items: center;
     gap: 15px;
 }
+
+/* Ícone de perfil no lado direito do header */
+.nav-perfil {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+/* Força a cor do ícone dentro do link (evita herdar azul do <a>) */
+.nav-perfil i {
+    color: inherit;
+    font-size: 1rem;
+}
+.nav-perfil img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+.nav-perfil:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
+}
+.nav-perfil:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
 .nav-logo {
       width: 150px;      /* ajusta o tamanho */
   height: auto;      /* mantém a proporção */

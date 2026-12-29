@@ -45,6 +45,15 @@
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   border-radius: 50%;
 }
+.hero-mark-img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: none;
+}
+[data-theme="light"] .hero-mark-claro { display: block; }
+[data-theme="dark"] .hero-mark-escuro { display: block; }
 
 .eyebrow,
 .section-kicker {

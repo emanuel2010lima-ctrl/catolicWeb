@@ -198,7 +198,6 @@
     
     <nav class="header-links" aria-label="Navegação do perfil">
       <a href="index.html" style="font-weight: bold;">OQCAT</a>
-      <a href="perfil.html" style="font-weight: bold;" aria-current="page">Perfil</a>
       <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" style="font-weight: bold;">Catecismo</a>
       <a href="rotina.html" style="font-weight: bold;">Ordo Vitae</a>
       <button id="sign-out" class="secondary hidden" type="button">Sair</button>
@@ -279,6 +278,7 @@
               <div id="read-progress" class="progress-fill"></div>
             </div>
             <p id="cic-message" class="message"></p>
+            <p id="bible-message" class="message"></p>
           </aside>
         </div>
       </div>
@@ -424,10 +424,11 @@
         .eq('completed', true);
       if (error) {
         document.getElementById('bible-count').textContent = '?/365';
-        showMessage('cic-message', 'Nao foi possivel carregar o progresso da Biblia Catolica.', 'error');
+        showMessage('bible-message', 'Não foi possível carregar o progresso da Bíblia Católica.', 'error');
         return;
       }
       document.getElementById('bible-count').textContent = `${count || 0}/365`;
+      showMessage('bible-message', '');
     }
 
     async function compressAvatar(file) {

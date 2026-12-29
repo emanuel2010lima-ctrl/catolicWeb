@@ -115,7 +115,7 @@
         </button>
     <nav aria-label="Navegação do site" style="display:flex;justify-content:flex-end;gap:20px;width:min(100%,1200px);padding:14px 5%;">
       <a href="index.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Início</a>
-      <a href="perfil.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Perfil</a>
+      <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;"><i class="fa-solid fa-user"></i></a>
       <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Catecismo</a>
       <a href="patristica.html" style="color: var(--fg);font-weight:600;text-decoration:none;">Biblioteca Patrística</a>
       <a href="rotina.html" style="color: var(--fg);font-weight:600;text-decoration:none;">ORDO VITAE</a>
@@ -204,5 +204,8 @@
 </script>
       <script src="../assets/js/theme.js"></script>
 <script src="image-credits.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-client.js"></script>
+  <script src="profile-nav.js"></script>
 </body>
 </html>

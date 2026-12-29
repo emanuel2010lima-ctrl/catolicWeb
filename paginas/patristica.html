@@ -2510,6 +2510,7 @@
         light: false,
         reader: {
           chapter: 0,
+          scrollTop: 0,
           reading: false,
           font: 19,
           parchment: true,
@@ -2517,7 +2518,232 @@
         },
         pointerType: ""
       };
+      const READING_PROGRESS_KEY = "catolicWebPatristicaReadingProgress:v1";
+      const ACCOUNT_PROGRESS_KEY_PREFIX = `${READING_PROGRESS_KEY}:user:`;
+      const LEGACY_PROGRESS_MIGRATION_KEY = `${READING_PROGRESS_KEY}:account-migrated`;
+      const ACCOUNT_PROGRESS_TABLE = "patristica_reading_progress";
+      let activeProgressStorageKey = READING_PROGRESS_KEY;
+      let currentProgressUserId = null;
+      let accountProgressReady = false;
+      let accountProgressSyncId = 0;
+      let progressSaveTimer = null;
+      let cloudProgressSaveTimer = null;
+      let pendingCloudProgress = null;
+      let pendingProgress = null;
       state.light = document.documentElement.getAttribute("data-theme") === "light";
+
+      function readProgressMap(storageKey = activeProgressStorageKey) {
+        try {
+          const saved = JSON.parse(window.localStorage.getItem(storageKey) || "{}");
+          return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function writeProgressMap(progress, storageKey = activeProgressStorageKey) {
+        try {
+          window.localStorage.setItem(storageKey, JSON.stringify(progress));
+        } catch (_) {}
+      }
+
+      function getReadingProgress(bookId) {
+        const saved = readProgressMap()[bookId];
+        if (!saved || !Number.isInteger(saved.chapter) || saved.chapter < 0) return null;
+        return {
+          chapter: saved.chapter,
+          scrollTop: Number.isFinite(saved.scrollTop) ? Math.max(0, saved.scrollTop) : 0,
+          updatedAt: Number.isFinite(saved.updatedAt) ? saved.updatedAt : 0
+        };
+      }
+
+      async function uploadAccountProgress(bookId, saved, userId = currentProgressUserId) {
+        const client = window.catolicWebSupabase;
+        if (!client || !userId || userId !== currentProgressUserId) return;
+        const row = {
+          user_id: userId,
+          book_id: bookId,
+          chapter_index: saved.chapter,
+          scroll_top: Math.round(saved.scrollTop),
+          updated_at: new Date(saved.updatedAt || Date.now()).toISOString()
+        };
+        try {
+          const { error } = await client.from(ACCOUNT_PROGRESS_TABLE).upsert(row, { onConflict: "user_id,book_id" });
+          if (error) console.warn("Nao foi possivel sincronizar o progresso da patristica.", error);
+        } catch (error) {
+          console.warn("Nao foi possivel sincronizar o progresso da patristica.", error);
+        }
+      }
+
+      function scheduleAccountProgressUpload(bookId, saved, userId = currentProgressUserId) {
+        if (!accountProgressReady || !userId || userId !== currentProgressUserId) return;
+        pendingCloudProgress = { bookId, saved, userId };
+        if (cloudProgressSaveTimer !== null) window.clearTimeout(cloudProgressSaveTimer);
+        cloudProgressSaveTimer = window.setTimeout(() => {
+          cloudProgressSaveTimer = null;
+          const pending = pendingCloudProgress;
+          pendingCloudProgress = null;
+          if (pending) uploadAccountProgress(pending.bookId, pending.saved, pending.userId);
+        }, 1500);
+      }
+
+      async function loadAccountProgress(userId, syncId) {
+        const client = window.catolicWebSupabase;
+        if (!client || !userId) return;
+        try {
+          const { data, error } = await client
+            .from(ACCOUNT_PROGRESS_TABLE)
+            .select("book_id, chapter_index, scroll_top, updated_at");
+          if (error) throw error;
+          if (syncId !== accountProgressSyncId || userId !== currentProgressUserId) return;
+
+          const localProgress = readProgressMap();
+          const remoteByBook = new Map();
+          (data || []).forEach((row) => {
+            const updatedAt = Date.parse(row.updated_at) || 0;
+            remoteByBook.set(row.book_id, {
+              chapter: Number(row.chapter_index) || 0,
+              scrollTop: Math.max(0, Number(row.scroll_top) || 0),
+              updatedAt
+            });
+          });
+
+          const localProgressToUpload = [];
+          remoteByBook.forEach((remote, bookId) => {
+            const local = localProgress[bookId];
+            if (!local || remote.updatedAt > (Number(local.updatedAt) || 0)) {
+              localProgress[bookId] = remote;
+            } else if ((Number(local.updatedAt) || 0) > remote.updatedAt) {
+              localProgressToUpload.push([bookId, local]);
+            }
+          });
+          Object.entries(localProgress).forEach(([bookId, local]) => {
+            if (!remoteByBook.has(bookId) && localProgressToUpload.every(([queuedBookId]) => queuedBookId !== bookId)) {
+              localProgressToUpload.push([bookId, local]);
+            }
+          });
+
+          writeProgressMap(localProgress);
+          accountProgressReady = true;
+          if (state.bookId && state.reader.reading) {
+            const currentBook = books.find((book) => book.id === state.bookId);
+            const saved = currentBook ? getReadingProgress(currentBook.id) : null;
+            if (saved) {
+              state.reader.chapter = Math.min(saved.chapter, Math.max(0, (currentBook.chapters?.length || 1) - 1));
+              state.reader.scrollTop = saved.scrollTop;
+            }
+          }
+          render();
+          localProgressToUpload.forEach(([bookId, saved]) => uploadAccountProgress(bookId, saved, userId));
+        } catch (error) {
+          if (syncId !== accountProgressSyncId || userId !== currentProgressUserId) return;
+          accountProgressReady = true;
+          console.warn("Nao foi possivel carregar o progresso da patristica da conta.", error);
+        }
+      }
+
+      function setProgressAccount(userId) {
+        const nextUserId = userId || null;
+        if (nextUserId === currentProgressUserId && (nextUserId === null || activeProgressStorageKey === `${ACCOUNT_PROGRESS_KEY_PREFIX}${nextUserId}`)) return;
+        flushReadingProgress();
+        if (cloudProgressSaveTimer !== null && pendingCloudProgress?.userId === currentProgressUserId) {
+          window.clearTimeout(cloudProgressSaveTimer);
+          cloudProgressSaveTimer = null;
+          const pending = pendingCloudProgress;
+          pendingCloudProgress = null;
+          uploadAccountProgress(pending.bookId, pending.saved, pending.userId);
+        }
+        accountProgressSyncId += 1;
+        accountProgressReady = false;
+        currentProgressUserId = nextUserId;
+        if (cloudProgressSaveTimer !== null) {
+          window.clearTimeout(cloudProgressSaveTimer);
+          cloudProgressSaveTimer = null;
+          pendingCloudProgress = null;
+        }
+
+        if (nextUserId) {
+          activeProgressStorageKey = `${ACCOUNT_PROGRESS_KEY_PREFIX}${nextUserId}`;
+          try {
+            if (!window.localStorage.getItem(LEGACY_PROGRESS_MIGRATION_KEY)) {
+              const legacyProgress = readProgressMap(READING_PROGRESS_KEY);
+              const accountProgress = readProgressMap(activeProgressStorageKey);
+              Object.entries(legacyProgress).forEach(([bookId, saved]) => {
+                if (!accountProgress[bookId] || (Number(saved.updatedAt) || 0) > (Number(accountProgress[bookId].updatedAt) || 0)) {
+                  accountProgress[bookId] = saved;
+                }
+              });
+              writeProgressMap(accountProgress);
+              window.localStorage.setItem(LEGACY_PROGRESS_MIGRATION_KEY, "true");
+              window.localStorage.removeItem(READING_PROGRESS_KEY);
+            }
+          } catch (_) {}
+        } else {
+          activeProgressStorageKey = READING_PROGRESS_KEY;
+        }
+
+        if (state.bookId && state.reader.reading) {
+          const currentBook = books.find((book) => book.id === state.bookId);
+          const saved = currentBook ? getReadingProgress(currentBook.id) : null;
+          state.reader.chapter = saved && currentBook
+            ? Math.min(saved.chapter, Math.max(0, (currentBook.chapters?.length || 1) - 1))
+            : 0;
+          state.reader.scrollTop = saved?.scrollTop || 0;
+        }
+
+        const syncId = accountProgressSyncId;
+        render();
+        if (nextUserId) loadAccountProgress(nextUserId, syncId);
+      }
+
+      function flushReadingProgress() {
+        if (progressSaveTimer !== null) {
+          window.clearTimeout(progressSaveTimer);
+          progressSaveTimer = null;
+        }
+        if (!pendingProgress) return;
+        const saved = {
+          chapter: pendingProgress.chapter,
+          scrollTop: pendingProgress.scrollTop,
+          updatedAt: Date.now()
+        };
+        const progress = readProgressMap(pendingProgress.storageKey);
+        progress[pendingProgress.bookId] = saved;
+        writeProgressMap(progress, pendingProgress.storageKey);
+        scheduleAccountProgressUpload(pendingProgress.bookId, saved, pendingProgress.userId);
+        pendingProgress = null;
+      }
+
+      function saveReadingProgress(bookId, chapter, scrollTop, immediate = false) {
+        if (!bookId || !Number.isInteger(chapter) || chapter < 0) return;
+        pendingProgress = {
+          bookId,
+          chapter,
+          scrollTop: Math.max(0, Number(scrollTop) || 0),
+          storageKey: activeProgressStorageKey,
+          userId: currentProgressUserId
+        };
+        if (immediate) {
+          flushReadingProgress();
+          return;
+        }
+        if (progressSaveTimer !== null) window.clearTimeout(progressSaveTimer);
+        progressSaveTimer = window.setTimeout(flushReadingProgress, 250);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const client = window.catolicWebSupabase;
+        if (!client?.auth) return;
+        client.auth.onAuthStateChange((_event, session) => {
+          setProgressAccount(session?.user?.id || null);
+        });
+        client.auth.getSession().then(({ data, error }) => {
+          if (error) throw error;
+          setProgressAccount(data?.session?.user?.id || null);
+        }).catch((error) => console.warn("Nao foi possivel verificar a conta para sincronizar a patristica.", error));
+      }, { once: true });
+
+      window.addEventListener("pagehide", flushReadingProgress);
 
       function syncFromUrl() {
         try {
@@ -2757,6 +2983,10 @@
 
         const chapters = Array.isArray(selectedBook.chapters) ? selectedBook.chapters : [];
         const hasChapters = chapters.length > 0;
+        const savedProgress = getReadingProgress(selectedBook.id);
+        const savedChapterIdx = savedProgress
+          ? Math.min(savedProgress.chapter, Math.max(0, chapters.length - 1))
+          : 0;
         const safeChapterIdx = Math.max(0, Math.min(state.reader.chapter, Math.max(0, chapters.length - 1)));
         const currentChapter = chapters[safeChapterIdx];
         const links = Array.isArray(selectedBook.links) ? selectedBook.links : [];
@@ -2818,8 +3048,9 @@
                       hasChapters
                         ? `
                       <p class="chapter-count">${chapters.length} ${chapters.length === 1 ? "seção disponível" : "seções disponíveis"} nesta tradução de trabalho.</p>
+                      ${savedProgress ? `<p class="chapter-count">Leitura salva: ${escapeHtml(chapters[savedChapterIdx]?.title || `Section ${savedChapterIdx + 1}`)}</p>` : ""}
                       <button type="button" class="primary-button" id="open-reading-btn">
-                        ${iconSvg("book-open", 17)} Abrir leitura ${iconSvg("arrow-right", 17)}
+                        ${iconSvg("book-open", 17)} ${savedProgress ? "Continuar leitura" : "Abrir leitura"} ${iconSvg("arrow-right", 17)}
                       </button>
                     `
                         : `
@@ -3101,9 +3332,11 @@
       function openBookById(bookId) {
         const book = books.find((b) => b.id === bookId);
         if (!book) return;
+        const progress = getReadingProgress(book.id);
         state.previewBookId = null;
         state.bookId = book.id;
-        state.reader.chapter = 0;
+        state.reader.chapter = progress ? Math.min(progress.chapter, Math.max(0, (book.chapters?.length || 1) - 1)) : 0;
+        state.reader.scrollTop = progress?.scrollTop || 0;
         state.reader.reading = false;
         state.reader.parchment = state.light;
         state.reader.rotation = -24;
@@ -3112,9 +3345,13 @@
       }
 
       function closeBookReader() {
+        if (state.reader.reading) {
+          saveReadingProgress(state.bookId, state.reader.chapter, state.reader.scrollTop, true);
+        }
         state.bookId = null;
         state.reader.reading = false;
         state.reader.chapter = 0;
+        state.reader.scrollTop = 0;
         state.reader.rotation = -24;
         syncToUrl(false);
         render();
@@ -3248,12 +3485,25 @@
 
         if (selectedBook) {
           const readerBackdrop = document.getElementById("reader-backdrop");
+          const readerPanel = readerBackdrop?.querySelector(".reader-dialog");
+          if (state.reader.reading && readerPanel) {
+            readerPanel.scrollTop = state.reader.scrollTop;
+            window.requestAnimationFrame(() => {
+              if (readerPanel.isConnected) readerPanel.scrollTop = state.reader.scrollTop;
+            });
+            readerPanel.addEventListener("scroll", () => {
+              if (!state.reader.reading) return;
+              state.reader.scrollTop = readerPanel.scrollTop;
+              saveReadingProgress(selectedBook.id, state.reader.chapter, state.reader.scrollTop);
+            }, { passive: true });
+          }
           readerBackdrop?.addEventListener("click", (e) => {
             if (e.target === readerBackdrop) closeBookReader();
           });
           document.getElementById("close-reader-btn")?.addEventListener("click", closeBookReader);
           document.getElementById("reader-back-btn")?.addEventListener("click", () => {
             if (state.reader.reading) {
+              saveReadingProgress(selectedBook.id, state.reader.chapter, state.reader.scrollTop, true);
               state.reader.reading = false;
               render();
             } else {
@@ -3269,8 +3519,13 @@
             }
           });
           document.getElementById("open-reading-btn")?.addEventListener("click", () => {
+            const progress = getReadingProgress(selectedBook.id);
             state.reader.reading = true;
-            state.reader.chapter = 0;
+            state.reader.chapter = progress
+              ? Math.min(progress.chapter, Math.max(0, (selectedBook.chapters?.length || 1) - 1))
+              : 0;
+            state.reader.scrollTop = progress?.scrollTop || 0;
+            saveReadingProgress(selectedBook.id, state.reader.chapter, state.reader.scrollTop, true);
             render();
           });
           document.getElementById("font-dec-btn")?.addEventListener("click", () => {
@@ -3287,15 +3542,21 @@
           });
           document.getElementById("chapter-select-input")?.addEventListener("change", (e) => {
             state.reader.chapter = Number(e.target.value) || 0;
+            state.reader.scrollTop = 0;
+            saveReadingProgress(selectedBook.id, state.reader.chapter, 0, true);
             render();
           });
           document.getElementById("prev-chapter-btn")?.addEventListener("click", () => {
             state.reader.chapter = Math.max(0, state.reader.chapter - 1);
+            state.reader.scrollTop = 0;
+            saveReadingProgress(selectedBook.id, state.reader.chapter, 0, true);
             render();
           });
           document.getElementById("next-chapter-btn")?.addEventListener("click", () => {
             const maxIdx = (selectedBook.chapters?.length || 1) - 1;
             state.reader.chapter = Math.min(maxIdx, state.reader.chapter + 1);
+            state.reader.scrollTop = 0;
+            saveReadingProgress(selectedBook.id, state.reader.chapter, 0, true);
             render();
           });
         }

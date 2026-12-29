@@ -3,6 +3,12 @@
 
   var Core = window.ParoquiasCore;
   var Dados = window.ParoquiasDados;
+  var Comunidade = window.ParoquiasComunidade || null;
+  var Registro = window.ParoquiasRegistro || null;
+
+  if (Comunidade && typeof Comunidade.configurar === 'function') {
+    Comunidade.configurar({ client: window.catolicWebSupabase || null });
+  }
 
   var INICIO = { lat: -20.8119, lng: -49.3767, zoom: 12, rotulo: 'São José do Rio Preto' };
   var BRASIL_LIMITES = { oeste: -74, sul: -34, leste: -34, norte: 6 };
@@ -147,6 +153,10 @@
     } catch (e) {
       return n >= 1000 ? String(Math.round(n / 100) / 10).replace('.', ',') + ' mil' : String(n);
     }
+  }
+
+  function textoComunidade(igreja) {
+    return (igreja.communityKind === 'chapel' ? 'Capela' : 'Paróquia') + ' cadastrada pela comunidade';
   }
 
   /* ---------- estado do mapa ---------- */
@@ -384,14 +394,15 @@
       definirCarregando(false, '');
       renderizarMapa();
       renderizarLista();
-      return;
+      return Promise.resolve();
     }
     var seq = ++estado.seq;
     definirCarregando(true, 'Carregando paróquias…');
-    Dados.buscarPorArea(limites, { tipo: tipoApi(), limite: LIMITE_AREA }).then(function (resultado) {
+    return Dados.buscarPorArea(limites, { tipo: tipoApi(), limite: LIMITE_AREA }).then(function (resultado) {
       if (seq !== estado.seq) return;
       definirCarregando(false, '');
-      aplicarResultados(resultado.igrejas, resultado.clusters);
+      var igrejas = Comunidade ? Comunidade.comporIgrejas(resultado.igrejas, Comunidade.listar(), { limites: limites }) : resultado.igrejas;
+      aplicarResultados(igrejas, resultado.clusters);
     }, function () {
       if (seq !== estado.seq) return;
       tratarFalha(seq, '');
@@ -408,10 +419,11 @@
     mostrarAviso('');
     var seq = ++estado.seq;
     definirCarregando(true, 'Buscando paróquias próximas de você…');
-    Dados.buscarPerto(usuario.lat, usuario.lng, { tipo: tipoApi(), raioKm: RAIO_PERTO_KM, limite: LIMITE_PERTO }).then(function (lista) {
+    return Dados.buscarPerto(usuario.lat, usuario.lng, { tipo: tipoApi(), raioKm: RAIO_PERTO_KM, limite: LIMITE_PERTO }).then(function (lista) {
       if (seq !== estado.seq) return;
       definirCarregando(false, '');
-      aplicarResultados(lista, []);
+      var igrejas = Comunidade ? Comunidade.comporIgrejas(lista, Comunidade.listar(), { usuario: usuario, raioKm: RAIO_PERTO_KM }) : lista;
+      aplicarResultados(igrejas, []);
       if (!estado.igrejas.length) {
         definirStatus('Nenhuma paróquia encontrada num raio de ' + RAIO_PERTO_KM + ' km. Navegue pelo mapa ou busque outra cidade.');
       }
@@ -437,7 +449,11 @@
       estado.modo = 'area';
       estado.rotuloArea = 'região de São José do Rio Preto (dados salvos)';
       mostrarAviso('Sem conexão com o serviço de horários. Mostrando paróquias salvas da região de São José do Rio Preto.');
-      aplicarResultados(fb.igrejas || [], []);
+      var lim = limitesVisiveis();
+      var igrejas = lim && Comunidade
+        ? Comunidade.comporIgrejas(fb.igrejas || [], Comunidade.listar(), { limites: lim })
+        : (fb.igrejas || []);
+      aplicarResultados(igrejas, []);
     }
     if (estado.fallback) {
       finalizar(estado.fallback);
@@ -473,6 +489,9 @@
     var caixa = criar('div', 'paroquias-popup');
     caixa.appendChild(criar('strong', 'paroquias-popup-nome', igreja.name || 'Paróquia'));
     caixa.appendChild(criar('span', 'paroquias-popup-endereco', enderecoTexto(igreja)));
+    if (igreja.community) {
+      caixa.appendChild(criar('span', 'paroquias-popup-comunidade', textoComunidade(igreja)));
+    }
     var proxima = obterProximaCelebracao(igreja);
     var texto;
     if (proxima) {
@@ -710,6 +729,12 @@
       itemTexto.appendChild(criar('span', '', 'Horários em texto'));
       meta.appendChild(itemTexto);
     }
+    if (igreja.community) {
+      var selo = criar('span', 'paroquias-card-selo-comunidade');
+      selo.appendChild(criarIcone('fa-users'));
+      selo.appendChild(criar('span', '', textoComunidade(igreja)));
+      meta.appendChild(selo);
+    }
     if (meta.childNodes.length) card.appendChild(meta);
 
     var proxima = obterProximaCelebracao(igreja);
@@ -838,17 +863,26 @@
       if (!texto || !texto.rawText) return;
       var bloco = criar('div', 'paroquias-detalhe-texto');
       var titulo = 'Horários informados pela paróquia';
-      if (texto.kind && Core.rotuloTipo(texto.kind) !== 'Outros') titulo = Core.rotuloTipo(texto.kind) + ' — horários informados pela paróquia';
+      if (igreja.community && texto.kind === 'outros') titulo = 'Observações';
+      else if (texto.kind && Core.rotuloTipo(texto.kind) !== 'Outros') titulo = Core.rotuloTipo(texto.kind) + ' — horários informados pela paróquia';
       bloco.appendChild(criar('span', 'paroquias-detalhe-texto-titulo', titulo));
       bloco.appendChild(document.createTextNode(texto.rawText));
       detalhe.appendChild(bloco);
     });
 
     if (!temHorario && !textos.some(function (texto) { return texto && texto.rawText; })) {
-      detalhe.appendChild(criar('p', 'paroquias-detalhe-aviso', 'Esta paróquia ainda não tem horários cadastrados na base do Ember.'));
+      detalhe.appendChild(criar('p', 'paroquias-detalhe-aviso', igreja.community
+        ? 'Esta paróquia ainda não tem horários cadastrados.'
+        : 'Esta paróquia ainda não tem horários cadastrados na base do Ember.'));
     }
 
     var verificacao = criar('p', 'paroquias-detalhe-verificacao');
+    if (igreja.community) {
+      var criadoEm = formatarDataIso(igreja.createdAt);
+      verificacao.textContent = 'Registro feito por um usuário da comunidade' + (criadoEm ? ' em ' + criadoEm : '') + '. Confirme os horários com a paróquia.';
+      detalhe.appendChild(verificacao);
+      return;
+    }
     verificacao.appendChild(document.createTextNode('Horários reunidos por '));
     var linkEmber = criar('a', '', 'Ember — Horários de Missa');
     linkEmber.href = 'https://ember.dpgu.me';
@@ -1082,8 +1116,52 @@
     agendarCargaArea();
   });
 
+  function aoRegistrar(igreja) {
+    el.buscaParoquia.value = '';
+    el.filtroHorario.value = 'todos';
+    el.filtroPeriodo.value = 'todos';
+    estado.buscaParoquia = '';
+    estado.faixaHorario = 'todos';
+    estado.periodo = 'todos';
+    estado.tipo = 'todos';
+    atualizarChips();
+    cacheVisiveisFonte = null;
+    cacheAgendaChave = '';
+    estado.selecionadaId = null;
+    estado.expandidaId = null;
+    estado.modo = 'area';
+    estado.rotuloArea = null;
+    if (igreja && typeof igreja.lat === 'number' && typeof igreja.lng === 'number' && isFinite(igreja.lat) && isFinite(igreja.lng)) {
+      moverMapa(function () {
+        mapa.setView([igreja.lat, igreja.lng], 15, { animate: false });
+      });
+    }
+    var promessa = carregarArea();
+    if (!promessa || typeof promessa.then !== 'function') return;
+    promessa.then(function () {
+      if (!igreja || !igrejaPorId(igreja.id)) return;
+      var rotulo = igreja.communityKind === 'chapel' ? 'Capela' : 'Paróquia';
+      definirStatus(rotulo + ' registrada. Ela já aparece para todos os usuários.');
+    });
+  }
+
   /* ---------- início ---------- */
 
-  atualizarChips();
-  carregarArea();
+  if (Registro && el.mapa) {
+    Registro.iniciar({
+      comunidade: Comunidade,
+      dados: Dados,
+      mapa: mapa,
+      auth: window.catolicWebSupabase || null,
+      aoSalvar: aoRegistrar
+    });
+  }
+
+  var cargaComunidade = Comunidade
+    ? Comunidade.carregar().catch(function () { return []; })
+    : Promise.resolve([]);
+  cargaComunidade.then(function () {
+    atualizarChips();
+    carregarArea();
+  });
 })();

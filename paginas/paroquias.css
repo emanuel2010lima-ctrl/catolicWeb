@@ -833,3 +833,235 @@
         transition: none;
     }
 }
+
+/* Registro de paróquia/capela pela comunidade */
+.paroquias-registro {
+    margin: 0 0 1.25rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.paroquias-registro[hidden] {
+    display: none;
+}
+
+.paroquias-registro-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .5rem;
+}
+
+.paroquias-registro-topo h2 {
+    margin: 0;
+    color: var(--accent);
+}
+
+.paroquias-registro-fechar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg-muted);
+    cursor: pointer;
+}
+
+.paroquias-registro-fechar:hover {
+    color: var(--fg);
+    border-color: var(--border);
+}
+
+.paroquias-registro-fechar:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.paroquias-registro-aviso {
+    margin: .5rem 0 0;
+    color: var(--fg-muted);
+}
+
+.paroquias-registro-aviso[hidden] {
+    display: none;
+}
+
+.paroquias-registro-aviso a {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.paroquias-registro-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .85rem;
+    margin-top: .75rem;
+}
+
+.paroquias-registro-form[hidden] {
+    display: none;
+}
+
+.paroquias-registro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    margin: 0;
+    font-size: .9rem;
+}
+
+.paroquias-registro-campo > span {
+    color: var(--fg-muted);
+    font-weight: 700;
+}
+
+.paroquias-registro-campo input,
+.paroquias-registro-campo select,
+.paroquias-registro-campo textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: .55rem .75rem;
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--fg);
+    font: inherit;
+}
+
+.paroquias-registro-campo textarea {
+    resize: vertical;
+}
+
+.paroquias-registro-campo input::placeholder,
+.paroquias-registro-campo textarea::placeholder {
+    color: var(--fg-muted);
+}
+
+.paroquias-registro-campo input:focus-visible,
+.paroquias-registro-campo select:focus-visible,
+.paroquias-registro-campo textarea:focus-visible,
+.paroquias-registro .paroquias-acao:focus-visible,
+.paroquias-registro-acoes button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.paroquias-registro-horarios-campo,
+.paroquias-registro-observacoes,
+.paroquias-registro-acoes,
+.paroquias-registro-erro,
+.paroquias-registro-status {
+    grid-column: 1 / -1;
+}
+
+.paroquias-registro-localizacao-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.paroquias-registro-localizacao-acoes .paroquias-acao {
+    margin: 0;
+}
+
+.paroquias-registro-dica {
+    margin: .1rem 0 0;
+    color: var(--fg-muted);
+    font-size: .85rem;
+}
+
+.paroquias-horarios {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.paroquias-horario-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .8fr) auto;
+    align-items: end;
+    gap: .5rem;
+}
+
+.paroquias-horario-linha label {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    margin: 0;
+    font-size: .82rem;
+}
+
+.paroquias-horario-linha label > span {
+    color: var(--fg-muted);
+}
+
+.paroquias-horario-linha .paroquias-acao {
+    min-height: 42px;
+    margin: 0;
+}
+
+.paroquias-registro-erro {
+    margin: 0;
+    color: color-mix(in srgb, #dc3545 80%, var(--fg));
+    font-weight: 600;
+}
+
+.paroquias-registro-erro[hidden] {
+    display: none;
+}
+
+.paroquias-registro-status {
+    margin: 0;
+    min-height: 1.2em;
+    color: var(--fg-muted);
+    font-size: .88rem;
+}
+
+.paroquias-registro-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+}
+
+.paroquias-registro-acoes button {
+    min-height: 42px;
+}
+
+.paroquias-mapa-escolhendo {
+    cursor: crosshair;
+}
+
+.paroquias-card-selo-comunidade {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.paroquias-popup-comunidade {
+    display: block;
+    margin: .15rem 0 .35rem;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+    .paroquias-registro-form {
+        grid-template-columns: 1fr;
+    }
+
+    .paroquias-horario-linha {
+        grid-template-columns: 1fr;
+    }
+}

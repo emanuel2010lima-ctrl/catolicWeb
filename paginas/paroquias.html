@@ -283,6 +283,9 @@
                 <button type="button" class="paroquias-btn-secundario" id="btn-perto-de-mim">
                     <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i> Perto de mim
                 </button>
+                <button type="button" class="paroquias-btn-secundario" id="btn-registrar-paroquia" aria-expanded="false" aria-controls="painel-registro-paroquia">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i> Registrar paróquia/capela
+                </button>
             </form>
             <ul id="sugestoes-cidade" class="paroquias-sugestoes" aria-label="Sugestões de cidades" hidden></ul>
 
@@ -321,6 +324,116 @@
             </div>
             <p id="status-paroquias" class="paroquias-status" role="status" aria-live="polite"></p>
             <p id="aviso-paroquias" class="paroquias-aviso" role="alert" hidden></p>
+        </section>
+
+        <section id="painel-registro-paroquia" class="paroquias-registro" aria-labelledby="titulo-registro-paroquia" hidden>
+            <div class="paroquias-registro-topo">
+                <h2 id="titulo-registro-paroquia" class="h4">Registrar paróquia ou capela</h2>
+                <button type="button" id="btn-fechar-registro" class="paroquias-registro-fechar" aria-label="Fechar formulário">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <p id="registro-login-aviso" class="paroquias-registro-aviso" hidden>
+                Entre na sua conta para registrar uma paróquia ou capela. <a href="perfil.html">Entrar</a>
+            </p>
+            <p id="registro-indisponivel" class="paroquias-registro-aviso" hidden>
+                Cadastro indisponível neste momento. Tente novamente mais tarde.
+            </p>
+            <form id="form-registro-paroquia" class="paroquias-registro-form" novalidate hidden>
+                <label class="paroquias-registro-campo" for="registro-tipo">
+                    <span>Tipo *</span>
+                    <select id="registro-tipo" required>
+                        <option value="parish">Paróquia</option>
+                        <option value="chapel">Capela</option>
+                    </select>
+                </label>
+                <label class="paroquias-registro-campo" for="registro-nome">
+                    <span>Nome *</span>
+                    <input id="registro-nome" type="text" maxlength="160" required autocomplete="off" placeholder="Ex.: Paróquia São Paulo Apóstolo" />
+                </label>
+                <label class="paroquias-registro-campo" for="registro-endereco">
+                    <span>Endereço</span>
+                    <input id="registro-endereco" type="text" maxlength="200" autocomplete="off" placeholder="Rua, número e bairro" />
+                </label>
+                <label class="paroquias-registro-campo" for="registro-telefone">
+                    <span>Telefone</span>
+                    <input id="registro-telefone" type="tel" maxlength="30" autocomplete="off" placeholder="(00) 0000-0000" />
+                </label>
+                <label class="paroquias-registro-campo" for="registro-cidade">
+                    <span>Cidade *</span>
+                    <input id="registro-cidade" type="text" maxlength="100" required autocomplete="off" />
+                </label>
+                <label class="paroquias-registro-campo" for="registro-uf">
+                    <span>UF *</span>
+                    <select id="registro-uf" required>
+                        <option value="">Selecione</option>
+                        <option value="AC">AC</option>
+                        <option value="AL">AL</option>
+                        <option value="AP">AP</option>
+                        <option value="AM">AM</option>
+                        <option value="BA">BA</option>
+                        <option value="CE">CE</option>
+                        <option value="DF">DF</option>
+                        <option value="ES">ES</option>
+                        <option value="GO">GO</option>
+                        <option value="MA">MA</option>
+                        <option value="MT">MT</option>
+                        <option value="MS">MS</option>
+                        <option value="MG">MG</option>
+                        <option value="PA">PA</option>
+                        <option value="PB">PB</option>
+                        <option value="PR">PR</option>
+                        <option value="PE">PE</option>
+                        <option value="PI">PI</option>
+                        <option value="RJ">RJ</option>
+                        <option value="RN">RN</option>
+                        <option value="RS">RS</option>
+                        <option value="RO">RO</option>
+                        <option value="RR">RR</option>
+                        <option value="SC">SC</option>
+                        <option value="SP">SP</option>
+                        <option value="SE">SE</option>
+                        <option value="TO">TO</option>
+                    </select>
+                </label>
+                <label class="paroquias-registro-campo" for="registro-site">
+                    <span>Site</span>
+                    <input id="registro-site" type="url" maxlength="200" autocomplete="off" placeholder="https://" />
+                </label>
+                <div class="paroquias-registro-campo paroquias-registro-localizacao">
+                    <span>Localização *</span>
+                    <input id="registro-lat" type="hidden" />
+                    <input id="registro-lng" type="hidden" />
+                    <div class="paroquias-registro-localizacao-acoes">
+                        <button type="button" class="paroquias-acao" id="btn-localizar-endereco">
+                            <i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Localizar pelo endereço</span>
+                        </button>
+                        <button type="button" class="paroquias-acao" id="btn-escolher-mapa" aria-pressed="false">
+                            <i class="fa-solid fa-map-pin" aria-hidden="true"></i><span>Escolher no mapa</span>
+                        </button>
+                    </div>
+                    <p id="registro-localizacao-status" class="paroquias-registro-dica" role="status" aria-live="polite">
+                        Preencha o endereço e clique em "Localizar pelo endereço" ou marque o ponto no mapa.
+                    </p>
+                </div>
+                <div class="paroquias-registro-campo paroquias-registro-horarios-campo">
+                    <span>Horários (opcional)</span>
+                    <div id="registro-horarios" class="paroquias-horarios"></div>
+                    <button type="button" class="paroquias-acao" id="btn-adicionar-horario">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i><span>Adicionar horário</span>
+                    </button>
+                </div>
+                <label class="paroquias-registro-campo paroquias-registro-observacoes" for="registro-observacoes">
+                    <span>Observações</span>
+                    <textarea id="registro-observacoes" maxlength="1000" rows="3" placeholder="Informações extras, ex.: horários em feriados"></textarea>
+                </label>
+                <p id="registro-erro" class="paroquias-registro-erro" role="alert" hidden></p>
+                <p id="registro-status" class="paroquias-registro-status" role="status" aria-live="polite"></p>
+                <div class="paroquias-registro-acoes">
+                    <button type="submit" class="paroquias-btn-primario" id="btn-salvar-registro">Registrar</button>
+                    <button type="button" class="paroquias-btn-secundario" id="btn-cancelar-registro">Cancelar</button>
+                </div>
+            </form>
         </section>
 
         <div class="paroquias-layout">
@@ -371,6 +484,8 @@
     <script src="../assets/vendor/rrule.min.js"></script>
     <script src="paroquias-core.js"></script>
     <script src="paroquias-dados.js"></script>
+    <script src="paroquias-comunidade.js"></script>
+    <script src="paroquias-registro.js"></script>
     <script src="paroquias.js"></script>
 </body>
 </html>

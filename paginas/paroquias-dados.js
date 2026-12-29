@@ -190,6 +190,28 @@
     });
   }
 
+  function geocodificarEndereco(texto) {
+    var limpo = String(texto || '').trim();
+    if (!limpo) return Promise.resolve(null);
+    var query = montarQuery({
+      format: 'jsonv2',
+      countrycodes: 'br',
+      limit: 1,
+      q: limpo
+    });
+    var url = NOMINATIM_BASE + '/search?' + query;
+    return requisitarComCache(url, 'endereco:' + limpo.toLowerCase(), {
+      headers: { Accept: 'application/json' }
+    }).then(function (lista) {
+      var item = Array.isArray(lista) ? lista[0] : null;
+      if (!item) return null;
+      var lat = parseFloat(item.lat);
+      var lng = parseFloat(item.lon);
+      if (!isFinite(lat) || !isFinite(lng)) return null;
+      return { lat: lat, lng: lng, nome: item.display_name || limpo };
+    });
+  }
+
   function carregarFallback() {
     return requisitar(FALLBACK_URL).then(function (dados) {
       return {
@@ -207,6 +229,7 @@
     buscarPerto: buscarPerto,
     buscarIgreja: buscarIgreja,
     buscarCidade: buscarCidade,
+    geocodificarEndereco: geocodificarEndereco,
     carregarFallback: carregarFallback
   };
 });

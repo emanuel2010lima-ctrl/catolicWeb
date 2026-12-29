@@ -176,3 +176,41 @@ test('carregarFallback lê _meta e igrejas', async () => {
   assert.equal(res.meta.fonte, 'Ember');
   assert.equal(res.igrejas.length, 1);
 });
+
+test('geocodificarEndereco consulta Nominatim e mapeia primeiro resultado', async () => {
+  let urlChamada = null;
+  Dados.configurar({
+    storage: criarStorage(),
+    agora: () => 1000,
+    fetch: (url) => {
+      urlChamada = url;
+      return respostaFake([{ display_name: 'Praça da Sé, São Paulo - SP', lat: '-23.55', lon: '-46.63' }]);
+    }
+  });
+  const res = await Dados.geocodificarEndereco('Praça da Sé, São Paulo, SP');
+  assert.equal(
+    urlChamada,
+    'https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=br&limit=1&q=Pra%C3%A7a%20da%20S%C3%A9%2C%20S%C3%A3o%20Paulo%2C%20SP'
+  );
+  assert.deepEqual(res, { lat: -23.55, lng: -46.63, nome: 'Praça da Sé, São Paulo - SP' });
+});
+
+test('geocodificarEndereco usa cache na segunda chamada e resolve null quando não encontra', async () => {
+  let chamadas = 0;
+  Dados.configurar({
+    storage: criarStorage(),
+    agora: () => 1000,
+    fetch: () => {
+      chamadas++;
+      return chamadas === 1
+        ? respostaFake([{ display_name: 'Igreja X', lat: '-20.8', lon: '-49.3' }])
+        : respostaFake([]);
+    }
+  });
+  await Dados.geocodificarEndereco('Rua A, Campinas, SP');
+  const segunda = await Dados.geocodificarEndereco('Rua A, Campinas, SP');
+  assert.equal(chamadas, 1);
+  assert.equal(segunda.lat, -20.8);
+  assert.equal(await Dados.geocodificarEndereco('Lugar inexistente, SP'), null);
+  assert.equal(await Dados.geocodificarEndereco('   '), null);
+});

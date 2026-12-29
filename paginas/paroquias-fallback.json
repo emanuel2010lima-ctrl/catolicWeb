@@ -1,0 +1,2752 @@
+{
+  "_meta": {
+    "fonte": "Ember ? Mass times API (https://ember-mass-times.dpgu.workers.dev)",
+    "atribuicao": "Hor?rios de Missa do Ember (https://ember.dpgu.me/pt/desenvolvedores/)",
+    "geradoEm": "2026-12-29T12:47:25.222Z",
+    "centro": {
+      "lat": -20.8119,
+      "lng": -49.3767,
+      "rotulo": "S?o Jos? do Rio Preto (SP)"
+    },
+    "raioKm": 25,
+    "observacao": "C?pia local curada para exibi??o quando a API do Ember estiver indispon?vel. Confirme os hor?rios com a par?quia."
+  },
+  "igrejas": [
+    {
+      "id": "catedral-sao-jose-sao-jose-do-rio-preto-sp",
+      "name": "Catedral São José",
+      "address": "R. Siqueira Campos, 3033",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.810405,
+      "lng": -49.379219,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732344879",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-14",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/catedral-sao-jose-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "12:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "16:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "17:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "09:00",
+          "endTime": "09:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,FR",
+          "startTime": "14:30",
+          "endTime": "15:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 8:00 - 12:30 - 16:00 - 19:00.\nSábados: 8:00 - 17:00.\nDomingos: 8:00 - 10:00 - 18:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Terça, Quarta e Sexta: 14:30.\nSábados e Domingos: 9:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Secretaria Paroquial:\nSegunda a Sexta: das 8:00 às 18:00.\nSábados: das 8:00 às 13:00."
+        }
+      ]
+    },
+    {
+      "id": "imaculado-coracao-de-maria-sao-jose-do-rio-preto-sp-15014-170",
+      "name": "Imaculado Coração de Maria",
+      "longName": "Paróquia Imaculado Coração de Maria- Santa Cruz",
+      "address": "R. Antônino do Amaral Viêira, 245 - Vila Santa Cruz, São José",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15014-170",
+      "lat": -20.817751,
+      "lng": -49.37463,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551735123728",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-09-20",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/imaculado-coracao-de-maria-sao-jose-do-rio-preto-sp-15014-170/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça 19:30.\nQuarta 7:00.\nSábados: 18:00.\nDomingos: 8:00 - 10:00 - 19:30."
+        }
+      ]
+    },
+    {
+      "id": "sao-benedito-sao-jose-do-rio-preto",
+      "name": "São Benedito",
+      "longName": "Paróquia São Benedito",
+      "address": "Pr. Conego Lauro de S. Gurgel, S/N - Vila Ercilia",
+      "city": "São José do Rio Preto",
+      "lat": -20.815031,
+      "lng": -49.370778,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517997349542",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-12",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-benedito-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "17:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 17:30.\nDomingos: 8:30 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-do-santissimo-sacramento-sao-jose-do-rio-preto",
+      "name": "NS do Santissimo Sacramento",
+      "longName": "Nossa Senhora do Santissimo Sacramento",
+      "address": "R. José Nogueira de Carvalho, 295 - Vila Maceno",
+      "city": "São Jose do Rio Preto",
+      "lat": -20.803373,
+      "lng": -49.37167,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732245584",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-05-26",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-do-santissimo-sacramento-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "14:00",
+          "endTime": "14:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "01:00",
+          "endTime": "01:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "15:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda: 19:00.\nTerça: 6:30.\nQuarta: 15:00.\nSábados: 18:00.\nDomingos: 7:00 - 9:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Sábados: 1:00 antes da missa\nDomingos: 1:00 antes da missa\nQuarta: 14:00 as 15:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Grupo de oração (adolescentes e adultos): Segunda apos a missa das 19:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-da-conceicao-aparecida-sao-jose-do-rio-preto-sp",
+      "name": "NS da Conceição Aparecida",
+      "longName": "Basílica Menor de Nossa Senhora da Conceição Aparecida",
+      "address": "Praça Dom Lafayete Libânio, S/n",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.806935,
+      "lng": -49.387415,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732312050",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-04",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-da-conceicao-aparecida-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SA",
+          "startTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "16:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "17:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,TH",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "14:00",
+          "endTime": "16:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda: 7:00.\nTerça a Sexta: 7:00 - 12:00 - 19:30.\nSábados: 7:00 - 12:00 - 16:00.\nDomingos: 7:00 - 10:00 - 17:30 - 19:30."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quarta: das 9:00 às 11:00.\nQuinta: das 9:00 às 11:00, e das 14:00 às 16:00.\n\nPor ordem de chegada."
+        },
+        {
+          "kind": "info",
+          "rawText": "Atendimento:\nSegunda à Sexta: das 7:30 às 21:00.\nSábados: das 7:30 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-do-sagrado-coracao-vila-redentora",
+      "name": "NS do Sagrado Coração",
+      "longName": "Paróquia Nossa Senhora do Sagrado Coração",
+      "address": "Rua Redentora, 3120 - Vila Redentora",
+      "city": "Vila Redentora",
+      "lat": -20.81994,
+      "lng": -49.38799,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732328177",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-23",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-do-sagrado-coracao-vila-redentora/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,FR",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "17:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=MONTHLY;BYDAY=1SA",
+          "startTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=MONTHLY;BYDAY=1FR,2MO",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "16:00",
+          "endTime": "17:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda à Sexta: 19:00.\nSábados: 17:00.\nDomingos: 8:30 - 10:00 - 18:00 - 19:30.\n\n1ra Sexta de cada mês 19:00 (Sagrado Coração de Jesus).\n1ro Sábado de cada mês 8:30 (Imaculado Coração de Maria).\n2da Segunda de cada mês 19:00 (Missa da Saúde)."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Segunda a Sexta: das 16:00 às 17:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Terço da Família:\n1ra Terça de cada mês 19:30.\n\nTerço dos Homens:\nSegunda e demais Terça de cada mês 19:30.\n\nEscola da Fé:\nÚltima Quinta de cada mês 19:30.\n\nSalão Paroquial:\nVigília Eucarística 8:30 Último Sábado de cada mês."
+        }
+      ]
+    },
+    {
+      "id": "santa-luzia-sao-jose-do-rio-preto-sp",
+      "name": "Santa Luzia",
+      "longName": "Paróquia Santa Luzia",
+      "address": "Rua Sírio Libanesa, 1004 – Vila Sinibaldi",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.826552,
+      "lng": -49.37627,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732272677",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-20",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-luzia-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=FR",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "startTime": "15:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça: 15:00 (Missa Das Almas),\nQuarta: 19:00.\nSexta: 6:30.\nSábados: 19:00.\nDomingos: 8:00 - 10:00 - 19:00.\n\n1ra Sexta do měs 19:30 (Sagrado Coração de Jesus).\n\nTodo dia 13 do Mês 19:00 Missa Votiva de Santa Luzia (NO Sábados e Domingo) e 19:30 (de Segunda a Sexta)."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Sexta Missa e exposição do Santissimo Sacramento até às 18:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Novena do Perpétuo Socorro:\nQuarta: 18:45.\n\nSecretaria:\nSegunda a Sexta: das 9:00 às 12:00, e das 13:30 às 17:30."
+        }
+      ]
+    },
+    {
+      "id": "comunidade-catolica-mar-a-dentro-sao-jose-do-rio-preto-sp",
+      "name": "Comunidade Católica Mar a Dentro",
+      "address": "Rua São Bento, 574",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.816192,
+      "lng": -49.394389,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517981338187",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-31",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/comunidade-catolica-mar-a-dentro-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "20:00",
+          "endTime": "23:50",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "14:00",
+          "endTime": "17:50",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "18:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 18:30.\nSábados: 19:00.\nDomingos: 9:00 - 19:00.\n\nFeriados em dias de semana as 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quinta: das 20:00 às 23:50.\nOu ligando antes para agendar."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Segunda a Sexta: das 14:00 às 17:50."
+        }
+      ]
+    },
+    {
+      "id": "sao-judas-tadeu-sao-jose-do-rio-preto",
+      "name": "São Judas Tadeu",
+      "longName": "Santuário São Judas Tadeu",
+      "address": "R. José Bonifácio, 1598 - Jardim Analice",
+      "city": "São José do Rio Preto",
+      "lat": -20.818186,
+      "lng": -49.358322,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732159200",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-06-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-judas-tadeu-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Domingos: 7:00 - 9:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-do-carmo-sao-jose-do-rio-preto-sp-15055-000",
+      "name": "NS do Carmo",
+      "longName": "Igreja Nossa Senhora do Carmo",
+      "address": "R. Cristóvão Colombo, 935 - Vila Maceno",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15055-000",
+      "lat": -20.79502,
+      "lng": -49.36741,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732240170",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-03",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-do-carmo-sao-jose-do-rio-preto-sp-15055-000/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 18:00.\nDomingos: 9:30 - 19:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Expediente Paroquial:\nSegunda: das 13:30 às 17:00.\nTerça à Sexta: das 8:00 às 17:00.\nSábados: das 8:00 às 11:00."
+        }
+      ]
+    },
+    {
+      "id": "santuario-santa-rita-de-cassia-sao-jose-do-rio-preto-sp-15080-250",
+      "name": "Santuário Santa Rita de Cássia",
+      "address": "R. Rafael Vernucci, 68 - Jardim Santa Maria",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15080-250",
+      "lat": -20.829544,
+      "lng": -49.365587,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732270534",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-12-05",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santuario-santa-rita-de-cassia-sao-jose-do-rio-preto-sp-15080-250/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=MONTHLY;BYDAY=1FR",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "09:30",
+          "endTime": "11:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "15:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,FR",
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quinta: 19:30.\n1ra Sexta de cada mês: 19:30 (Sagrado Coração de Jesus).\nSábados: 19:00.\nDomingos: 9:30 - 19:30.\n\nDía 22 de cada mês: 15:00 - 19:30 (Santa Rita de Cássia).\nSe for Sábados: 15:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Terça, Quarta e Sexta: das 14:30 às 16:30.\nQuinta: 9:30 às 11:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Secretaria:\nSegunda à Sexta: das 8:00 às 12:00 e das 14:00 às 18:00.\nSábados: das 8:00 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-perpetuo-do-socorro-sao-jose-do-rio-preto-sp",
+      "name": "NS Perpétuo do Socorro",
+      "longName": "Paróquia Santuário NS do Perpétuo Socorro",
+      "address": "R. Fritz Jacobs, 3073 - Santos Dumont",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.81579,
+      "lng": -49.39935,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732321376",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-22",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-perpetuo-do-socorro-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "18:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 18:30.\nSábados: 19:00.\nDomingos: 9:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "maria-mae-de-deus-sao-jose-do-rio-preto",
+      "name": "Maria Mãe de Deus",
+      "longName": "Paróquia Maria Mãe de Deus",
+      "address": "R. Profa. Maria Faria de Vasconcelos, 650 - Jardim Yolanda",
+      "city": "São José do Rio Preto",
+      "lat": -20.80776,
+      "lng": -49.3516,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732246011",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-25",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/maria-mae-de-deus-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,TH,FR,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "06:18",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "14:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "07:00",
+          "endTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "11:45",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 6:18.\nSegunda, Terça, Quinta e Sexta: 19:00.\nSábados: 14:30 (Agerip) - 18:00 (Paróquia).\nDomingos: 6:30 - 8:00 (Capela Cristo Sacerdote) - 10:00 - 11:45 - 19:00."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta: das 7:00 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "santuario-das-almas-sao-jose-do-rio-preto-sp-15030-110",
+      "name": "Santuário das Almas",
+      "address": "R. Catanduva, 750 - Jardim Canaa",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15030-110",
+      "postalCode": "15030-110",
+      "lat": -20.806198,
+      "lng": -49.401868,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551733648983",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-12-10T02:21:23.438Z",
+      "verifiedSource": "moderator",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santuario-das-almas-sao-jose-do-rio-preto-sp-15030-110/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "18:00",
+          "endTime": "19:15",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "10:00",
+          "endTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "08:30"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 19:30.\nSábados: 19:30.\nDomingos: 8:00 - 18:00 - 19:30."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quinta: das 18:00 às 19:15.\nSábados: das 10:00 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-de-guadalupe-e-sao-daniel-comboni-sao-jose-do-rio-preto-sp",
+      "name": "NS de Guadalupe e São Daniel Comboni",
+      "longName": "Capela de NS de Guadalupe e São Daniel Comboni",
+      "address": "Rua Monteiro Lobato, 1100",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.829378,
+      "lng": -49.358307,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517997547995",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-01-05",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-de-guadalupe-e-sao-daniel-comboni-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sábados: 6:30.\nSábados: 19:00.\nDia 12 todo mês: 20:00 (Missa Votiva)."
+        }
+      ]
+    },
+    {
+      "id": "sao-pedro-e-sao-paulo-sao-jose-do-rio-preto-sp-15075-230",
+      "name": "São Pedro e São Paulo",
+      "longName": "Paróquia São Pedro e São Paulo",
+      "address": "Av. Maj. Leo Lerro, 1955 - Jardim Vitoria Régia",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15075-230",
+      "lat": -20.821868,
+      "lng": -49.351787,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551733532520",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-05-12",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-pedro-e-sao-paulo-sao-jose-do-rio-preto-sp-15075-230/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "18:00",
+          "endTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:30",
+          "endTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "08:00",
+          "endTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:30",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "19:00",
+          "endTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "17:30",
+          "endTime": "18:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 19:30.\nSábados: 8:30 - 19:00.\nDomingos: 9:00 - 18:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "30 minutos antes das missas."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Adoração:\nQuinta das 18:00 às 19:30."
+        }
+      ]
+    },
+    {
+      "id": "imaculada-conceicao-de-nossa-senhora-sao-jose-do-rio-preto-sp-15085-260",
+      "name": "Imaculada Conceição de Nossa Senhora",
+      "longName": "Paroquia Imaculada Conceição de Nossa Senhora",
+      "address": "R. Januário Cunha Barbosa, 230 - Parque Estoril",
+      "city": "Sao Jose do Rio Preto-SP 15085-260",
+      "lat": -20.83863,
+      "lng": -49.37935,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732262818",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-06-28",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/imaculada-conceicao-de-nossa-senhora-sao-jose-do-rio-preto-sp-15085-260/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 6:30.\nSábados: 18:00.\nDomingos: 8:00 - 19:30."
+        }
+      ]
+    },
+    {
+      "id": "capela-santa-clara-sao-jose-do-rio-preto-sp",
+      "name": "Capela Santa Clara",
+      "address": "R. Roldão Zampieri, 605 - Higienópolis",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.837355,
+      "lng": -49.388849,
+      "timezone": "America/Sao_Paulo",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-24",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-santa-clara-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "15:30",
+          "endTime": "16:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:30.\nDomingos: 10:00 - 18:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quarta: 15:30."
+        }
+      ]
+    },
+    {
+      "id": "menino-jesus-de-praga-sao-jose-do-rio-preto-sp",
+      "name": "Menino Jesus de Praga",
+      "longName": "Paróquia Menino Jesus de Praga",
+      "address": "R. Teodoro Delmonte, 465 - Vila Sao Manoel",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.831483,
+      "lng": -49.400526,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551733046020",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-04",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/menino-jesus-de-praga-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA,SU",
+          "startTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "17:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "08:00",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH",
+          "startTime": "09:30",
+          "endTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH",
+          "startTime": "14:30",
+          "endTime": "17:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda: 12:00 - 19:00 (celebracao da palavra).\nTerça a Sexta: 12:00 - 19:00.\nSábados: 12:00 - 19:00.\nDomingos: 8:00 - 10:00 - 12:00 - 17:30 - 19:30."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Terça a Quinta: das 9:30 às 12:00 ,14:30 às 17:00.\nSexta a e Sábados: das 9:30 às 12:00.\n\nOrdem de chegada. Sujeto a alteraçao."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta: das 8:00 às 19:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-de-fatima-sao-jose-do-rio-preto-sao-paulo",
+      "name": "NS de Fátima",
+      "longName": "Paróquia Nossa Senhora de Fátima",
+      "address": "Rua Professor Francisco Felipe Caputo, 550",
+      "city": "São José do Rio Preto",
+      "region": "São Paulo",
+      "lat": -20.78344,
+      "lng": -49.36245,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517996486707",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-09",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-de-fatima-sao-jose-do-rio-preto-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "17:00",
+          "endTime": "17:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "startTime": "18:00",
+          "endTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "15:00",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "07:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 6:30.\nTerça, Quarta e Quinta: 19:30.\nSábados: 7:00 - 18:00.\nDomingos: 8:00 - 10:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Terça: das 18:00 às 19:30.\nQuinta: das 17:00 ás 19:00."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta: das 15:00 às 19:00. Com a benção ás 19:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horarios de Funcionamento:\nSegunda à Sexta: das 7:30 às 12:00, e das 14:00 às 17:30.\nSábados: das 8:00 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "sao-francisco-de-assis-sao-jose-do-rio-preto-sao-paulo",
+      "name": "São Francisco de Assis",
+      "longName": "Paróquia São Francisco de Assis",
+      "address": "Rua Ruither Moreira Rodrigues, 1087 - São Francisco",
+      "city": "São José do Rio Preto",
+      "region": "São Paulo",
+      "lat": -20.84359,
+      "lng": -49.379119,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732161117",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-04",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-francisco-de-assis-sao-jose-do-rio-preto-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH,SA,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=FR",
+          "startTime": "05:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "15:00",
+          "endTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quinta: 19:30.\nSexta: 5:30.\nSábados: 19:30.\nDomingos: 8:00 - 18:00 - 19:30."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Hora Santa:\nQuinta: das 15:00 às 19:00."
+        }
+      ]
+    },
+    {
+      "id": "jesus-bom-pastor-sao-jose-do-rio-preto",
+      "name": "Jesus Bom Pastor",
+      "longName": "Paróquia Jesus Bom Pastor e São Sebastião",
+      "address": "Av. Tanabi, 3330 - Eldorado",
+      "city": "São José do Rio Preto",
+      "lat": -20.78947,
+      "lng": -49.40389,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732364506",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-01",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/jesus-bom-pastor-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "06:00",
+          "endTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "19:30",
+          "endTime": "20:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "endTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "endTime": "10:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "endTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=MONTHLY;BYDAY=1FR,1SA",
+          "startTime": "07:00",
+          "endTime": "07:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "confession",
+          "rawText": "Quinta: 6:00 e 19:30.\nSábados: 19:00.\nDomingos: 8:00 - 10:00 - 19:00.\n1ra Sexta e 1ro Sábado de cada mês: 7:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horário de Atendimento\nSegunda à Sexta: das 8:00 às 17:00.\nSábados: das 8:00 às 11:00."
+        }
+      ]
+    },
+    {
+      "id": "cristo-rei-sao-jose-do-rio-preto-sp",
+      "name": "Cristo Rei",
+      "longName": "Paróquia Cristo Rei",
+      "address": "R. Antonio Homsi, 475 - CRISTO REI",
+      "city": "São José do Rio Preto SP",
+      "lat": -20.83571,
+      "lng": -49.34898,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517997547995",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-31",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/cristo-rei-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quinta: 19:30.\nDomingos: 9:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "santa-monica-sao-jose-do-rio-preto-sp-15081-100",
+      "name": "Santa Monica",
+      "longName": "Paróquia Santa Monica",
+      "address": "R. Abner Gomyde - Res. Cidade Jardim",
+      "city": "São José do Rio Preto",
+      "region": "SP, 15081-100",
+      "lat": -20.845996,
+      "lng": -49.36621,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551733648219",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-09-20",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-monica-sao-jose-do-rio-preto-sp-15081-100/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,FR",
+          "startTime": "20:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta 20:00.\n1ra Sexta 20:00 (Sagrado Coração de Jesus).\nSábados: 19:00.\nDomingos: 8:00 - 18:00.\n\nTodo dia 27 de cada mes: 20:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Secretaria:\nSegunda - Sexta 8:00 - 12.00, 14:00 às 18:00.\nSábados:8:00 às 12:00.\n\nAtendimento dos Freis:\nTerça - Sexta 9:00 - 11.00, 15:00 às 17:00.\nSábados: 9:00 às 11:00.\nObs. para atendimento dos freis, é importante confirmar presença deles antes pelo telefone da secretaria."
+        }
+      ]
+    },
+    {
+      "id": "ns-do-brasil-sao-jose-do-rio-preto-sp-15057-030",
+      "name": "NS do Brasil",
+      "longName": "Paróquia Nossa Senhora do Brasil",
+      "address": "R. Virgílio Dias de Castro, 388 - Conj. Hab. Sao Deocleciano",
+      "city": "São José do Rio Preto",
+      "region": "SP 15057-030",
+      "lat": -20.791315,
+      "lng": -49.344654,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732245616",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-14",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-do-brasil-sao-jose-do-rio-preto-sp-15057-030/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,FR,SU",
+          "startTime": "12:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,FR,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,FR,SA",
+          "startTime": "06:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "15:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "16:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "05:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "21:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "07:00",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,TH",
+          "startTime": "11:30",
+          "endTime": "12:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda à Sexta: 6:00 - 12:00 - 19:30.\nSábados: 6:00 - 9:00 - 15:00 - 18:30.\nDomingos: 5:30 - 7:00 - 8:30 - 10:00 - 12:00 - 16:00 - 18:00 - 19:30 - 21:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quarta e Quinta: das 9 às 11:30 e das 16 às 18:30."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta: das 7:00 às 19:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Secretaria:\nSegunda à Sexta: das 7:00 às 21:00.\nSábados: das 7:00 às 21:00.\nDomingos: das 6:00 às 13:00, e das 16:00 às 21:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-das-gracas-sao-jose-do-rio-preto-sp",
+      "name": "NS das Graças",
+      "longName": "Santuário Nossa Senhora das Graças",
+      "address": "R. Dr. Waldemiro Naffah, 150",
+      "city": "São José do Rio Preto SP",
+      "lat": -20.79446,
+      "lng": -49.41743,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732367711",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-30",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-das-gracas-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,FR,SA,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça, Quarta, Sexta: 19:30.\nSábados: 19:30.\nDomingos: 8:00 - 10:00 - 19:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horários da secretaria:\nSegunda a Sexta: das 8:00 às 11:30, e das 13:00 às 17:00.\nSábados: das 8:00 às 11:00."
+        }
+      ]
+    },
+    {
+      "id": "sao-joao-apostolo-e-ns-das-dores-sao-jose-do-rio-preto",
+      "name": "São João Apóstolo e NS das Dores",
+      "longName": "Paróquia São João Apóstolo E Nossa Senhora das Dores",
+      "address": "R. Evaristo Ferreira Cabral",
+      "city": "São José do Rio Preto",
+      "lat": -20.762818,
+      "lng": -49.387936,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732363991",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-07",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-joao-apostolo-e-ns-das-dores-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,TH,FR,SA,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda, Terça, Quinta e Sexta: 19:30.\nSábados: 19:30.\nDomingos: 7:30 - 19:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horário de Funcionamento da Secretaria:\nSegunda a Sexta: das 7:30 às 11:00, e das 13:00 às 17:30."
+        }
+      ]
+    },
+    {
+      "id": "ns-de-guadalupe-sao-jose-do-rio-preto",
+      "name": "NS de Guadalupe",
+      "longName": "Capela Nossa Senhora de Guadalupe",
+      "address": "R. Sonia Maria Sales Bpo., 361",
+      "city": "São José do Rio Preto",
+      "lat": -20.7617,
+      "lng": -49.37989,
+      "timezone": "America/Sao_Paulo",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-10-10",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-de-guadalupe-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "18:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Domingos: 18:00."
+        }
+      ]
+    },
+    {
+      "id": "santo-antonio-de-padua-sao-jose-do-rio-preto",
+      "name": "Santo Antônio de Pádua",
+      "longName": "Paróquia Santo Antônio de Pádua",
+      "address": "R. Natalina Cais da Silva, 141 - Jardim Santo Antônio",
+      "city": "São José do Rio Preto",
+      "lat": -20.764064,
+      "lng": -49.396313,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732368593",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-29",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santo-antonio-de-padua-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "14:30",
+          "endTime": "18:30",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "15:00",
+          "endTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:30.\nDomingos: 8:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Quinta: das 15:00 às 18:00."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta: das 14:30 às 18:30."
+        }
+      ]
+    },
+    {
+      "id": "santa-edwiges-sao-jose-do-rio-preto-sp",
+      "name": "Santa Edwiges",
+      "longName": "Paróquia Santa Edwiges",
+      "address": "Rua Maria Ceron Volpe, 1580",
+      "city": "São José do Rio Preto SP",
+      "lat": -20.8512,
+      "lng": -49.34027,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732381352",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-14",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-edwiges-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 8:00.\nSábados: 19:00 (Capela São Lucas).\nDomingos: 8:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "ns-dos-remedios-sao-jose-do-rio-preto",
+      "name": "NS dos Remédios",
+      "longName": "Capela Nossa Senhora dos Remédios",
+      "address": "Av. Augusto Buffulin",
+      "city": "São José do Rio Preto",
+      "lat": -20.74944,
+      "lng": -49.38658,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732363991",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-12-15",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-dos-remedios-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:30.\nDomingos: 9:00."
+        }
+      ]
+    },
+    {
+      "id": "capela-sagrada-familia-sao-jose-do-rio-preto",
+      "name": "Capela Sagrada Família",
+      "address": "R. Padre Mariano de Lã Mata, 684 - Parque da Cidadania",
+      "city": "São José do Rio Preto",
+      "lat": -20.752847,
+      "lng": -49.405537,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732368593",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-01-05",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sagrada-familia-sao-jose-do-rio-preto/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 19:00."
+        }
+      ]
+    },
+    {
+      "id": "sao-joao-paulo-ii-sao-jose-do-rio-preto-sp",
+      "name": "São João Paulo II",
+      "longName": "Paróquia São João Paulo II",
+      "address": "Rua Walter Pavão, 1390, Resid. Luz da Esperança",
+      "city": "São José do Rio Preto",
+      "region": "SP",
+      "lat": -20.77261,
+      "lng": -49.31802,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517991656520",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-05",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-joao-paulo-ii-sao-jose-do-rio-preto-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,TH",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "18:30",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:30",
+          "endTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,TH",
+          "startTime": "19:00",
+          "endTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça e Quinta: 19:30.\nSábados: 19:00.\nDomingos: 9:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Antes das missas."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horários da secretaria paroquial:\nTerça e Quinta: das 14:30 às 19:00.\nQuarta: das 14:30 às 17:30.\nSábados: das 8:00 às 11:00."
+        }
+      ]
+    },
+    {
+      "id": "santa-apolonia-sao-jose-do-rio-preto-sao-paulo",
+      "name": "Santa Apolônia",
+      "longName": "Paróquia Santa Apolônia",
+      "address": "Praça Santa Apolônia, Centro",
+      "city": "São José do Rio Preto",
+      "region": "São Paulo",
+      "lat": -20.86788,
+      "lng": -49.31028,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551738081300",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-01-03",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-apolonia-sao-jose-do-rio-preto-sao-paulo/",
+      "services": [
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "18:30",
+          "endTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,WE,TH,FR,SA,SU",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça a Sexta: 19:30.\nSábados: 19:30.\nDomingos: 8:00 - 19:30.\n1ro Sábado de cada mês: 9:00 (Missa das crianças)."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Quinta ás 18:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Terco dos Homens:\nSegunda: 19:30."
+        }
+      ]
+    },
+    {
+      "id": "ns-de-fatima-mirassol-sao-paulo",
+      "name": "NS de Fátima",
+      "longName": "Capela Nossa Senhora de Fátima",
+      "address": "Av. Natalino Avilson Fregonez",
+      "city": "Mirassol",
+      "region": "São Paulo",
+      "lat": -20.82192,
+      "lng": -49.49122,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732428736",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-de-fatima-mirassol-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "17:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Domingos: 9:30 - 17:00."
+        }
+      ]
+    },
+    {
+      "id": "santo-expedito-mirassol-sao-paulo",
+      "name": "Santo Expedito",
+      "longName": "Capela Santo Expedito E São Benedito",
+      "address": "Av. São Jose do Rio Preto, 4210 - Aeroporto",
+      "city": "Mirassol",
+      "region": "São Paulo",
+      "lat": -20.81248,
+      "lng": -49.4928,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732428736",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santo-expedito-mirassol-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "16:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 16:00."
+        }
+      ]
+    },
+    {
+      "id": "santa-luzia-mirassol-sp",
+      "name": "Santa Luzia",
+      "longName": "Paróquia Santa Luzia",
+      "address": "Rua Abílio Bergantini 100",
+      "city": "Mirassol -SP",
+      "lat": -20.805633,
+      "lng": -49.495606,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732426658",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-09",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-luzia-mirassol-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR,SA",
+          "startTime": "06:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU,TH,FR",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "18:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda, Quarta: 6:00.\nTerça, Quinta e Sexta: 6:00 - 19:00.\nSábados: 6:00 - 18:30.\nDomingos: 9:30 - 18:30.\n\nDia 13 de cada mês: 6:00 - 19:30 (votiva à Santa Luzia)."
+        }
+      ]
+    },
+    {
+      "id": "santa-rita-de-cassia-mirassol-sao-paulo",
+      "name": "Santa Rita de Cássia",
+      "longName": "Paróquia Santa Rita de Cássia",
+      "address": "Rua Dos Fleury, 3370 - Jd. Santa Rita",
+      "city": "Mirassol",
+      "region": "São Paulo",
+      "lat": -20.8256,
+      "lng": -49.4985,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732424145",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-09-09",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santa-rita-de-cassia-mirassol-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:30.\nSábados: 18:00.\nDomingos: 7:00 - 9:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "santo-antonio-de-padua-mirassol-sao-paulo",
+      "name": "Santo Antônio de Pádua",
+      "longName": "Paróquia Santo Antônio de Pádua",
+      "address": "R. Frei Justino, 2451 - São Francisco",
+      "city": "Mirassol",
+      "region": "São Paulo",
+      "lat": -20.81502,
+      "lng": -49.49939,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732428736",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santo-antonio-de-padua-mirassol-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:30",
+          "language": "pt"
+        },
+        {
+          "kind": "adoration",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "07:00",
+          "endTime": "13:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+          "startTime": "06:20",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Segunda a Sexta: 6:20.\nSábados: 18:00.\nDomingos: 7:30 - 19:00."
+        },
+        {
+          "kind": "adoration",
+          "rawText": "Hora Santa:\nQuinta: das 7:00 às 13:00."
+        }
+      ]
+    },
+    {
+      "id": "sao-pedro-apostolo-mirassol-state-of-sao-paulo-15130-000",
+      "name": "São Pedro Apóstolo",
+      "longName": "Igreja Matriz São Pedro Apóstolo",
+      "address": "2146 R. São Pedro",
+      "city": "Mirassol",
+      "region": "State of São Paulo, 15130-000",
+      "lat": -20.816933,
+      "lng": -49.512121,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732422019",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-18",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-pedro-apostolo-mirassol-state-of-sao-paulo-15130-000/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:30",
+          "endTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=MONTHLY;BYDAY=1FR",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "confession",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:30",
+          "endTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:00.\n1ra Sexta de cada mês: 19:00.\nSábados: 19:00.\nDomingos: 8:00 - 10:00 - 19:00."
+        },
+        {
+          "kind": "confession",
+          "rawText": "Sábados: 18:30.\nDomingos às 7:30, e às 18:30."
+        }
+      ]
+    },
+    {
+      "id": "sao-sebastiao-sao-jose-do-rio-preto-sao-paulo",
+      "name": "São Sebastião",
+      "longName": "Paróquia São Sebastião",
+      "address": "R. Liberdade, 137 - Distrito de Talhado,",
+      "city": "São José do Rio Preto",
+      "region": "São Paulo",
+      "lat": -20.70846,
+      "lng": -49.294133,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551738296515",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-09-19",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-sebastiao-sao-jose-do-rio-preto-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "10:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 19:00.\nDomingos. 8:00 - 10:00 - 19:00."
+        }
+      ]
+    },
+    {
+      "id": "capela-sao-bernardo-mirassol-sp",
+      "name": "Capela São Bernardo",
+      "address": "Av. João Batista Curti - Lot. Sao Bernardo",
+      "city": "Mirassol",
+      "region": "SP",
+      "lat": -20.80842,
+      "lng": -49.5196,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732421234",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-06-27",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sao-bernardo-mirassol-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "07:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Domingos: 7:30."
+        }
+      ]
+    },
+    {
+      "id": "ns-do-carmo-mirassol-sp",
+      "name": "NS do Carmo",
+      "longName": "Paróquia Nossa Senhora do Carmo",
+      "address": "Praça Dr José Sicard s/n",
+      "city": "Mirassol-SP",
+      "lat": -20.819383,
+      "lng": -49.521368,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732421234",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2025-10-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/ns-do-carmo-mirassol-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "18:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta: 19:30.\nSábados: 18:00.\nDomingos: 9:00 - 18:00."
+        }
+      ]
+    },
+    {
+      "id": "capela-sao-judas-tadeu-mirassol-sp",
+      "name": "Capela São Judas Tadeu",
+      "address": "R. Leonardo de Brito - Conj. Hab. Reynaldo Trovo",
+      "city": "Mirassol",
+      "region": "SP",
+      "lat": -20.80999,
+      "lng": -49.52244,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732421234",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-06-27",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sao-judas-tadeu-mirassol-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "16:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 16:00."
+        }
+      ]
+    },
+    {
+      "id": "sao-luiz-gonzaga-cedral-sp-15895-000",
+      "name": "São Luiz Gonzaga",
+      "longName": "Paróquia São Luiz Gonzaga",
+      "address": "Praça São Luiz",
+      "city": "Cedral",
+      "region": "SP, 15895-000",
+      "lat": -20.90545,
+      "lng": -49.26926,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732661279",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-07-11",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-luiz-gonzaga-cedral-sp-15895-000/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "17:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 17:00.\nDomingos: 8:00 - 19:30."
+        }
+      ]
+    },
+    {
+      "id": "capela-sao-marcos-guapiacu-sao-paulo",
+      "name": "Capela São Marcos",
+      "address": "Rua Antonio Domingos Rodrigues Aguilera, 258",
+      "city": "Guapiaçu",
+      "region": "São Paulo",
+      "lat": -20.807422,
+      "lng": -49.228978,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517982138080",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-30",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sao-marcos-guapiacu-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "18:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 18:00."
+        }
+      ]
+    },
+    {
+      "id": "capela-sao-jose-guapiacu-sao-paulo",
+      "name": "Capela São José",
+      "address": "R. das Orquídeas, S/N - São José",
+      "city": "Guapiaçu",
+      "region": "São Paulo",
+      "lat": -20.790782,
+      "lng": -49.226843,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517982138080",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-30",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sao-jose-guapiacu-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Sábados: 19:30."
+        }
+      ]
+    },
+    {
+      "id": "sao-sebastiao-guapiacu-sao-paulo",
+      "name": "São Sebastião",
+      "longName": "Paróquia São Sebastião",
+      "address": "Rua da Glória, 244",
+      "city": "Guapiaçu",
+      "region": "São Paulo",
+      "lat": -20.795398,
+      "lng": -49.220124,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+5517982138080",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-30",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/sao-sebastiao-guapiacu-sao-paulo/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "08:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "17:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "19:00",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Domingos: 8:00 - 17:30 - 19:00."
+        },
+        {
+          "kind": "info",
+          "rawText": "Horário de funcionamento:\nSegunda a Sexta: das 8:00 às 12:00, e das 13:00 às 17:00.\nSábados: das 8:00 às 12:00."
+        }
+      ]
+    },
+    {
+      "id": "capela-sao-geraldo-balsamo-sp",
+      "name": "Capela São Geraldo",
+      "address": "R. Júlio Soares",
+      "city": "Bálsamo",
+      "region": "Sp",
+      "lat": -20.733019,
+      "lng": -49.577775,
+      "timezone": "America/Sao_Paulo",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-12",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/capela-sao-geraldo-balsamo-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TU",
+          "startTime": "19:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Terça: 19:30."
+        },
+        {
+          "kind": "info",
+          "rawText": "Pertence à paróquia Nossa Senhora da Paz de Bálsamo-Sp."
+        }
+      ]
+    },
+    {
+      "id": "santuario-ns-da-paz-balsamo-sp",
+      "name": "Santuário NS da Paz",
+      "longName": "Santuário Nossa Senhora da Paz",
+      "address": "Praça da Matriz s/n",
+      "city": "Bálsamo",
+      "region": "SP",
+      "lat": -20.73486,
+      "lng": -49.583408,
+      "timezone": "America/Sao_Paulo",
+      "phoneE164": "+551732641144",
+      "hasStructuredSchedule": true,
+      "lastVerifiedAt": "2026-08-08",
+      "verifiedSource": "import",
+      "url": "https://ember.dpgu.me/pt/horarios-de-missa/igreja/santuario-ns-da-paz-balsamo-sp/",
+      "services": [
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=WE,FR",
+          "startTime": "06:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=TH",
+          "startTime": "19:30",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SA,SU",
+          "startTime": "19:00",
+          "language": "pt"
+        },
+        {
+          "kind": "mass",
+          "rrule": "FREQ=WEEKLY;BYDAY=SU",
+          "startTime": "09:30",
+          "language": "pt"
+        }
+      ],
+      "texts": [
+        {
+          "kind": "mass_times",
+          "rawText": "Quarta e Sexta: 6:30.\nQuinta: 19:30.\nSábados: 19:00.\nDomingos: 9:30 - 19:00."
+        }
+      ]
+    }
+  ]
+}

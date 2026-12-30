@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+    <script src="../assets/js/theme-init.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ordo Vitae — Rotina, Oração & Estudo do Catecismo</title>
+  <link rel="icon" type="image/png" href="../imagens/logo2.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-client.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --site-black: #000;
+      --site-surface: #111;
+      --site-gold: #efc200;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background-color: var(--site-black);
+      color: var(--fg);
+    }
+
+    h1, h2, h3, .font-sacred { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-sans { font-family: 'Manrope', sans-serif; }
+    .gold-border { border-color: var(--site-gold); }
+    .bg-marian, .bg-gold { background-color: var(--site-gold); color: var(--site-black); }
+    .text-gold { color: var(--site-gold); }
+
+    #auth-screen > div {
+      background-color: var(--site-surface);
+      border-color: var(--site-gold);
+      color: var(--fg);
+    }
+
+    #auth-screen h1 { color: var(--fg); }
+    #auth-screen .text-gray-500 { color: #bbb; }
+    #auth-screen input {
+      background-color: var(--surface);
+      border-color: #444;
+      color: var(--fg);
+    }
+
+    #auth-screen input::placeholder { color: #999; }
+    #auth-screen input:focus { border-color: var(--site-gold); }
+
+    #app-screen > header {
+      background-color: var(--site-surface);
+      border-color: var(--site-gold);
+    }
+
+    #app-screen > header .text-yellow-300 { color: var(--site-gold); }
+    #app-screen > header .profile-link { color: var(--fg); text-decoration: none; }
+    #app-screen > header .profile-link:hover { color: var(--site-gold); }
+    #app-screen > header .profile-link img {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--site-gold);
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    #app-screen > header .nav-perfil {
+      display: inline-flex;
+      flex: 0 0 36px;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      overflow: hidden;
+      border: 1px solid var(--site-gold);
+      border-radius: 50%;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    #app-screen > header .nav-perfil img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    #app-screen > header .nav-perfil i { font-size: 1rem; }
+
+    .ordo-logo { display: block; width: 72px; height: 72px; margin: 0 auto 8px; object-fit: contain; }
+    #app-message { min-height: 0; }
+    #app-message:not(:empty) { min-height: 36px; padding: 8px 24px; }
+    #app-message.error { color: #ff7777; }
+    #app-message.success { color: var(--site-gold); }
+    .cic-dashboard-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 5px; }
+    .cic-dashboard-grid button { aspect-ratio: 1; min-width: 0; padding: 0; font-size: .7rem; }
+    .cic-dashboard-grid button.completed { background: #166534; color: var(--fg); }
+    .cic-dashboard-grid button.selected { outline: 2px solid var(--site-gold); outline-offset: 1px; }
+    .cic-reading-title { font-size: 1.5rem !important; line-height: 1.2; }
+    .cic-reading-part { font-size: .875rem !important; line-height: 1.35; }
+    .password-field { position: relative; }
+    .password-toggle { position: absolute; top: 50%; right: 10px; display: grid; width: 36px; height: 36px; place-items: center; padding: 0; color: #555; background: transparent; border: 0; border-radius: 50%; cursor: pointer; transform: translateY(-50%); }
+    .password-toggle:hover { color: #8a6b00; }
+    .password-toggle:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 2px; }
+    .weekly-plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+    .schedule-form-control { background: #090909; border: 1px solid #454545; color: var(--fg); border-radius: .5rem; }
+    .schedule-form-control:focus { outline: 2px solid var(--site-gold); outline-offset: 1px; }
+    .day-picker summary { cursor: pointer; list-style: none; }
+    .day-picker summary::-webkit-details-marker { display: none; }
+    #eucaristia-launcher { position: fixed; right: 22px; bottom: 22px; z-index: 80; width: 58px; height: 58px; border-radius: 50%; border: 2px solid var(--site-gold); background: #171717; color: var(--site-gold); box-shadow: 0 8px 28px #0009; font-size: 1.35rem; }
+    #eucaristia-window { position: fixed; right: 22px; bottom: 92px; z-index: 80; width: min(420px, calc(100vw - 28px)); height: min(620px, calc(100vh - 120px)); background: var(--site-surface); border: 1px solid var(--site-gold); border-radius: 14px; box-shadow: 0 12px 40px #000b; overflow: hidden; }
+    #eucaristia-window iframe { width: 100%; height: calc(100% - 48px); border: 0; background: white; }
+    .auth-toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 120;
+      width: min(390px, calc(100vw - 32px));
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: start;
+      gap: 12px;
+      padding: 16px;
+      color: var(--fg);
+      background: var(--site-surface);
+      border: 1px solid var(--site-gold);
+      border-radius: 14px;
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .38);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity .22s ease, transform .22s ease;
+    }
+    .auth-toast.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .auth-toast-icon { display: grid; width: 44px; height: 44px; place-items: center; color: var(--site-gold); background: color-mix(in srgb, var(--site-gold) 12%, transparent); border: 1px solid color-mix(in srgb, var(--site-gold) 38%, transparent); border-radius: 50%; }
+    .auth-toast-copy { min-width: 0; text-align: left; }
+    .auth-toast-copy strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .auth-toast-copy p { margin: 0; color: var(--fg-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+    .auth-toast-actions { display: flex; grid-column: 2 / 4; gap: 8px; margin-top: 2px; }
+    .auth-toast-action, .auth-toast-close { min-height: 36px; padding: 7px 10px; font-size: 12px; font-weight: 800; border-radius: 8px; cursor: pointer; }
+    .auth-toast-action { color: var(--site-black); background: var(--site-gold); border: 1px solid var(--site-gold); }
+    .auth-toast-close { display: grid; width: 36px; height: 36px; place-items: center; padding: 0; color: var(--fg-muted); background: transparent; border: 1px solid var(--border); }
+    .auth-toast-action:disabled { cursor: wait; opacity: .65; }
+    .auth-toast-action:focus-visible, .auth-toast-close:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 2px; }
+    @media (max-width: 640px) { #eucaristia-launcher { right: 14px; bottom: 14px; } #eucaristia-window { right: 10px; bottom: 82px; } }
+    @media (max-width: 640px) {
+      .auth-toast { right: 16px; bottom: 16px; }
+      .cic-dashboard-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+      #app-screen > header { padding: 12px; gap: 10px; flex-wrap: wrap; }
+      #app-screen > header > div:first-child { min-width: 0; flex: 1 1 auto; gap: 8px; }
+      #app-screen > header > div:first-child > img { width: 40px; height: 40px; flex: 0 0 40px; }
+      #app-screen > header > div:first-child h1 { font-size: 1rem; line-height: 1.2; }
+      #app-screen > header > div:first-child p { display: none; }
+      #app-screen > header > div:last-child { flex: 1 1 100%; justify-content: flex-end; gap: 8px; }
+      #app-screen > header .profile-link img { width: 32px; height: 32px; }
+      #app-screen > header .nav-perfil { flex-basis: 32px; width: 32px; height: 32px; }
+      #app-screen > header button { flex: 0 0 auto; padding: 6px 9px; font-size: .7rem; }
+      #app-screen > header .theme-toggle { width: 36px; height: 36px; padding: 0; }
+    }
+
+    #app-screen > header a:not(.nav-perfil),
+    #app-screen > nav button { font-size: 1rem !important; }
+    #app-screen > header button:not(.theme-toggle) { font-size: .75rem !important; }
+
+    @media (max-width: 640px) {
+      #app-screen > header button:not(.theme-toggle) { font-size: .7rem !important; }
+    }
+
+    #app-screen > nav {
+      background-color: var(--site-surface);
+      border-color: #333;
+    }
+
+    #app-screen > nav button { color: #bbb; }
+    #app-screen .bg-white { background-color: var(--site-surface); color: var(--fg); }
+    #app-screen .bg-gray-50,
+    #app-screen [class~="bg-amber-50/70"] { background-color: #181818; }
+    #app-screen .border-gray-200 { border-color: #333; }
+    #app-screen .text-gray-900,
+    #app-screen .text-gray-800,
+    #app-screen .text-gray-700 { color: var(--fg); }
+    #app-screen .text-gray-600,
+    #app-screen .text-gray-500 { color: #bbb; }
+    #app-screen .text-yellow-900,
+    #app-screen .text-yellow-800,
+    #app-screen .text-yellow-700,
+    #app-screen .text-blue-700 { color: var(--site-gold); }
+    #app-screen .border-yellow-600,
+    #app-screen .border-yellow-700,
+    #app-screen .border-yellow-600\/30,
+    #app-screen .border-yellow-600\/40 { border-color: var(--site-gold); }
+
+    /* Tema claro: os tokens locais acompanham o tema global */
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --site-black: #f7f5ef;
+      --site-surface: #ffffff;
+      --site-gold: #8a6d00;
+    }
+    [data-theme="light"] #eucaristia-launcher {
+      background: var(--surface);
+      color: var(--accent-strong);
+      border-color: var(--accent);
+      box-shadow: 0 8px 28px var(--shadow);
+    }
+    [data-theme="light"] #auth-screen input::placeholder { color: var(--fg-muted); opacity: 1; }
+    [data-theme="light"] #auth-screen .text-gray-500,
+    [data-theme="light"] #app-screen nav button,
+    [data-theme="light"] #app-screen .text-gray-600,
+    [data-theme="light"] #app-screen .text-gray-500 { color: var(--fg-muted); }
+    [data-theme="light"] #app-screen .bg-gray-50,
+    [data-theme="light"] #app-screen [class~="bg-amber-50/70"] { background-color: var(--surface-2); }
+    [data-theme="light"] #app-screen .border-gray-200,
+    [data-theme="light"] #app-screen > nav { border-color: var(--border); }
+    [data-theme="light"] .schedule-form-control { background: var(--surface); border-color: var(--border); }
+    [data-theme="light"] #app-screen > header { color: var(--fg); }
+    [data-theme="light"] #app-screen > header .text-white { color: var(--fg); }
+    [data-theme="light"] #app-screen > header .text-gray-300,
+    [data-theme="light"] #app-screen .text-gray-300,
+    [data-theme="light"] #app-screen .text-gray-400 { color: var(--fg-muted); }
+    [data-theme="light"] #app-screen .day-picker { background-color: var(--surface-2); border-color: var(--border); }
+  </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="../text-sizing.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div id="auth-screen" class="flex-1 flex items-center justify-center p-4">
+    <button id="theme-toggle" class="theme-toggle theme-toggle--floating" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+      <i class="fa-solid fa-sun" aria-hidden="true"></i>
+      <i class="fa-solid fa-moon" aria-hidden="true"></i>
+    </button>
+    <div class="bg-white p-8 rounded-lg shadow-lg border-2 gold-border max-w-md w-full text-center">
+      <a href="index.html" aria-label="Voltar à página inicial"><img class="ordo-logo" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
+      <h1 id="auth-title" class="text-2xl font-bold text-gray-800 mb-1">Ordo Vitae</h1>
+      <p id="auth-description" class="text-sm text-gray-500 italic mb-6">"Ora et Labora" — Regra de Vida e Estudo</p>
+      <form id="auth-form" onsubmit="event.preventDefault(); handleLogin()">
+        <input id="email" type="email" placeholder="Seu e-mail" autocomplete="email" required class="w-full p-3 mb-3 border rounded focus:outline-none focus:border-yellow-600">
+        <div class="password-field mb-4">
+          <input id="password" type="password" placeholder="Sua senha" autocomplete="current-password" minlength="6" required class="w-full p-3 pr-12 border rounded focus:outline-none focus:border-yellow-600">
+          <button id="password-visibility-toggle" type="button" class="password-toggle" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+        </div>
+        <div id="login-actions" class="flex gap-2">
+          <button type="submit" class="flex-1 bg-marian text-white py-2.5 rounded font-semibold hover:opacity-90">Entrar</button>
+          <button type="button" onclick="setAuthMode('sign-up')" class="flex-1 bg-gold text-white py-2.5 rounded font-semibold hover:opacity-90">Cadastrar</button>
+        </div>
+        <div id="sign-up-actions" class="hidden flex gap-2">
+          <button type="button" onclick="handleSignUp()" class="flex-1 bg-gold text-white py-2.5 rounded font-semibold hover:opacity-90">Criar conta</button>
+          <button type="button" onclick="setAuthMode('sign-in')" class="flex-1 border border-gray-400 py-2.5 rounded font-semibold">Voltar ao login</button>
+        </div>
+        <p id="auth-msg" class="text-xs mt-3" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <aside id="auth-toast" class="auth-toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
+    <div class="auth-toast-icon" aria-hidden="true"><i class="fa-solid fa-envelope-circle-check"></i></div>
+    <div class="auth-toast-copy">
+      <strong id="auth-toast-title">Confirme seu e-mail</strong>
+      <p id="auth-toast-description">Enviamos um link de confirmação.</p>
+    </div>
+    <button id="auth-toast-close" type="button" class="auth-toast-close" aria-label="Fechar notificação"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <div class="auth-toast-actions">
+      <button id="auth-toast-resend" type="button" class="auth-toast-action">Reenviar e-mail</button>
+    </div>
+  </aside>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div id="app-screen" class="hidden flex-1 flex flex-col">
+    <button id="eucaristia-launcher" type="button" aria-label="Abrir EUCARIST IA" aria-expanded="false" title="Pergunte à EUCARIST IA sobre o Ordo Vitae"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>
+    <section id="eucaristia-window" class="hidden" role="dialog" aria-label="EUCARIST IA — pesquisa do Ordo Vitae">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-yellow-600/40"><div><strong class="text-yellow-800">EUCARIST IA</strong><p class="text-xs text-gray-500">Pergunte sobre rotina, Catecismo, Bíblia e orações do Ordo Vitae.</p></div><button id="eucaristia-close" type="button" class="px-2 py-1 rounded border" aria-label="Fechar EUCARIST IA">Fechar</button></div>
+      <iframe src="https://ia-catolica.vercel.app/" title="EUCARIST IA para pesquisar o conteúdo do Ordo Vitae" loading="lazy"></iframe>
+    </section>
+    <!-- Cabeçalho -->
+    <header class="bg-marian text-white py-4 px-6 shadow-md border-b-4 gold-border flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <a href="index.html" aria-label="Voltar à página inicial"><img class="w-12 h-12 object-contain" src="../imagens/logo1.png" alt="Logo OQCAT"></a>
+        <div>
+          <h1 class="text-xl font-bold tracking-wider">ORDO VITAE</h1>
+          <p class="text-xs text-gray-300">Santuário Interior & Formação Católica</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-white hover:text-yellow-400 transition">Início</a>
+        <a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html" class="text-white hover:text-yellow-400 transition">Catecismo</a>
+        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
+        <button onclick="handleLogout()" class="text-xs border border-yellow-400 text-yellow-300 px-3 py-1.5 rounded hover:bg-yellow-400 hover:text-gray-900 transition">Sair</button>
+        <button class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+    <p id="app-message" class="hidden text-sm" role="status" aria-live="polite"></p>
+
+    <!-- Navegação -->
+    <nav class="bg-white border-b border-gray-200 px-6 flex gap-6 overflow-x-auto">
+      <button onclick="switchTab('rotina')" id="tab-rotina" class="py-3 font-semibold border-b-2 border-yellow-600 text-yellow-800">Minha Rotina Hoje</button>
+      <button onclick="switchTab('semanal')" id="tab-semanal" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Planejamento Semanal</button>
+      <button onclick="switchTab('oracoes')" id="tab-oracoes" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Minhas Orações</button>
+      <button onclick="switchTab('catecismo')" id="tab-catecismo" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Catecismo em 1 Ano</button>
+      <button onclick="switchTab('biblia')" id="tab-biblia" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Bíblia Católica em 1 Ano</button>
+      <button onclick="switchTab('notas')" id="tab-notas" class="py-3 font-semibold text-gray-500 hover:text-yellow-800">Caderno de Notas</button>
+    </nav>
+
+    <!-- Conteúdo -->
+    <main class="flex-1 max-w-5xl w-full mx-auto p-6">
+
+      <!-- ABA 1: ROTINA DIÁRIA -->
+      <section id="view-rotina" class="space-y-6">
+        <div class="bg-white p-6 rounded-xl shadow-lg border gold-border">
+          <div class="mb-5 flex items-start gap-3">
+            <span class="rounded-lg bg-yellow-500/15 p-3 text-xl text-yellow-400" aria-hidden="true">✦</span>
+            <div><h2 class="text-lg font-bold text-gray-800">Planeje uma atividade</h2><p class="text-sm text-gray-500">Escolha quando ela acontece e organize sua semana.</p></div>
+          </div>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <label class="text-sm font-semibold">Título da atividade
+              <input id="sched-title" type="text" required placeholder="Ex.: Leitura espiritual" class="schedule-form-control mt-1 w-full p-3">
+            </label>
+            <label class="text-sm font-semibold">Horário
+              <input id="sched-time" type="time" required class="schedule-form-control mt-1 w-full p-3">
+            </label>
+            <label class="text-sm font-semibold">Tipo de atividade
+            <select id="sched-type" onchange="togglePrayerSelect()" class="schedule-form-control mt-1 w-full p-3">
+              <option value="activity">Atividade Diária</option>
+              <option value="prayer">Momento de Oração</option>
+            </select>
+            </label>
+            <label id="prayer-link-wrap" class="hidden text-sm font-semibold">Oração salva
+            <select id="sched-prayer-link" class="schedule-form-control mt-1 w-full p-3">
+              <option value="">Vincular oração salva...</option>
+            </select>
+            </label>
+          </div>
+          <details class="day-picker mt-4 rounded-lg border border-gray-700 bg-black/30 p-4">
+            <summary class="flex items-center justify-between gap-2 font-semibold"><span>Escolher dias da semana <span class="text-red-400">*</span></span><span id="sched-days-summary" class="text-xs font-normal text-gray-400">Selecione um ou mais dias ▾</span></summary>
+            <div id="sched-days" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4"></div>
+          </details>
+          <label class="mt-4 block text-sm font-semibold">Descrição <span class="font-normal text-gray-500">(opcional)</span>
+            <textarea id="sched-desc" rows="3" placeholder="Detalhes ou metas da atividade..." class="schedule-form-control mt-1 w-full p-3"></textarea>
+          </label>
+          <button onclick="addScheduleItem()" class="mt-4 rounded-lg bg-gold px-5 py-3 text-sm font-bold hover:brightness-110">+ Adicionar à rotina</button>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+          <div class="mb-4">
+            <h2 class="text-lg font-bold">Minha rotina de hoje</h2>
+            <p id="today-date" class="text-sm text-gray-600"></p>
+            <p class="text-sm text-gray-600">Marque cada atividade ao concluí-la.</p>
+          </div>
+          <div id="schedule-list" class="space-y-3 border-l-2 border-yellow-600 pl-4 ml-2"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: PLANEJAMENTO SEMANAL -->
+      <section id="view-semanal" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow border gold-border">
+          <h2 class="text-lg font-bold text-gray-800">Planejamento semanal</h2>
+          <p class="text-sm text-gray-600">Veja as atividades recorrentes de cada dia da semana.</p>
+          <div id="weekly-plan" class="weekly-plan mt-5"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: MINHAS ORAÇÕES -->
+      <section id="view-oracoes" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow border gold-border">
+          <h2 class="text-lg font-bold mb-4">Cadastrar Nova Oração</h2>
+          <label for="prayer-library-select" class="block text-sm font-semibold">Escolher uma oração da biblioteca
+            <select id="prayer-library-select" onchange="selectLibraryPrayer()" class="mt-1 mb-2 w-full rounded border bg-white p-2 text-gray-800" disabled>
+              <option value="">Carregando orações...</option>
+            </select>
+          </label>
+          <p id="prayer-library-status" class="mb-2 text-sm text-gray-600" role="status" aria-live="polite">Carregando biblioteca...</p>
+          <p class="mb-4 text-xs text-gray-500">A seleção preenche os campos abaixo; revise e salve para adicionar à sua coleção. 27 orações em traduções livres, baseadas na coleção <a href="https://github.com/erickouassi/The-Collection-of-Catholic-Prayers-Api" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">The Collection of Catholic Prayers API</a> (licença MIT; atribuição e licença em <a href="ORACOES-LICENSE.txt" target="_blank" rel="noopener noreferrer" class="text-blue-700 underline">ORACOES-LICENSE.txt</a>).</p>
+          <input id="prayer-title" type="text" placeholder="Título da Oração (ex: Oração a São Miguel Arcanjo)" class="w-full p-2 border rounded mb-3">
+          <textarea id="prayer-content" rows="4" placeholder="Texto completo da oração..." class="w-full p-2 border rounded mb-3"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="addPrayer()" class="bg-gold text-white px-5 py-2 rounded text-sm font-semibold hover:opacity-90">Salvar Oração</button>
+            <button type="button" onclick="clearPrayerFields()" class="border border-gray-300 text-gray-700 px-5 py-2 rounded text-sm font-semibold hover:bg-gray-50">Limpar</button>
+          </div>
+        </div>
+
+        <div id="prayers-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ABA 3: CATECISMO EM 1 ANO -->
+      <section id="view-catecismo" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow border gold-border">
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-gray-800">Itinerário Anual — Catecismo da Igreja Católica</h2>
+              <p class="text-sm text-gray-600">Leitura diária de cerca de 8 parágrafos, com indicações interdisciplinares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label class="text-sm font-semibold">Dia (1 a 365):</label>
+              <input id="cic-day-input" type="number" min="1" max="365" value="1" onchange="renderCicDay()" class="w-20 p-2 border rounded text-center font-bold">
+            </div>
+          </div>
+
+          <div id="cic-card" class="p-5 bg-gray-50 rounded-lg border border-yellow-600/40"></div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold">Seu progresso anual</h2>
+              <p id="cic-progress-count" class="text-sm text-gray-600">0 de 365 dias concluídos</p>
+            </div>
+            <span id="cic-progress-percent" class="text-sm font-bold text-yellow-800">0%</span>
+          </div>
+          <div class="w-full h-2 rounded bg-gray-700 mb-5" role="progressbar" aria-label="Progresso do Catecismo em 1 ano" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
+            <div id="cic-progress-bar" class="h-2 rounded bg-yellow-600 transition-all"></div>
+          </div>
+          <div id="cic-dashboard-grid" class="cic-dashboard-grid" aria-label="Dias do Catecismo"></div>
+          <p class="text-xs text-gray-500 mt-3">Selecione um dia para abrir a leitura; os dias concluídos aparecem em verde.</p>
+        </div>
+      </section>
+
+      <!-- PLANO DE LEITURA DA BÍBLIA CATÓLICA -->
+      <section id="view-biblia" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow border gold-border">
+          <div class="flex flex-wrap justify-between items-center gap-4 mb-4">
+            <div>
+              <h2 class="text-xl font-bold text-gray-800">Plano anual &#8212; Bíblia Católica (73 livros)</h2>
+              <p class="text-sm text-gray-600">Plano distribuído pelos 73 livros e pelos capítulos disponíveis na Bíblia de Matos Soares. Ao abrir esta aba, será selecionado o primeiro dia ainda não concluído.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="bible-day-input" class="text-sm font-semibold">Dia (1 a 365):</label>
+              <input id="bible-day-input" type="number" min="1" max="365" value="1" onchange="renderBibleDay()" class="w-20 p-2 border rounded text-center font-bold">
+            </div>
+          </div>
+          <div id="bible-day-card" class="p-5 bg-gray-50 rounded-lg border border-yellow-600/40"></div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow border border-gray-200">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold">Seu progresso anual</h2>
+              <p id="bible-progress-count" class="text-sm text-gray-600">0 de 365 dias concluídos</p>
+            </div>
+            <span id="bible-progress-percent" class="text-sm font-bold text-yellow-800">0%</span>
+          </div>
+          <div class="w-full h-2 rounded bg-gray-700 mb-5" role="progressbar" aria-label="Progresso da Bíblia Católica em 1 ano" aria-valuemin="0" aria-valuemax="365" aria-valuenow="0">
+            <div id="bible-progress-bar" class="h-2 rounded bg-yellow-600 transition-all"></div>
+          </div>
+          <div id="bible-dashboard-grid" class="cic-dashboard-grid" aria-label="Dias do plano de leitura da Bíblia"></div>
+          <p class="text-xs text-gray-500 mt-3">Selecione um dia para ver os capítulos; os dias concluídos aparecem em verde.</p>
+        </div>
+      </section>
+
+      <!-- ABA 4: CADERNO DE NOTAS -->
+      <section id="view-notas" class="hidden space-y-6">
+        <div class="bg-white p-6 rounded-lg shadow border gold-border">
+          <h2 class="text-lg font-bold mb-4">Nova Anotação Espiritual ou de Estudo</h2>
+          <input id="note-title" type="text" placeholder="Assunto / Título" class="w-full p-2 border rounded mb-3">
+          <textarea id="note-content" rows="4" placeholder="Escreva suas reflexões, propósitos de confissão ou resumos..." class="w-full p-2 border rounded mb-3"></textarea>
+          <div class="flex flex-wrap gap-3">
+            <button id="note-save-button" onclick="saveNote()" class="bg-marian text-white px-5 py-2 rounded text-sm font-semibold">Salvar anotação</button>
+            <button id="note-cancel-edit" onclick="cancelNoteEdit()" class="hidden rounded border border-gray-500 px-5 py-2 text-sm">Cancelar edição</button>
+            <button id="note-delete-selected" onclick="deleteSelectedNote()" disabled class="rounded border border-red-500 px-5 py-2 text-sm text-red-400 disabled:cursor-not-allowed disabled:opacity-40">Excluir selecionada</button>
+          </div>
+        </div>
+        <p id="notes-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há anotações salvas.</p>
+        <div id="notes-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        <section class="space-y-3 border-t border-gray-700 pt-6" aria-labelledby="study-highlights-heading">
+          <div>
+            <h2 id="study-highlights-heading" class="text-lg font-bold">Grifos e reflexões do modo estudo</h2>
+            <p class="mt-1 text-sm text-gray-400">Trechos que você grifou nas páginas de estudo e as reflexões salvas em cada um.</p>
+          </div>
+          <p id="study-highlights-empty" class="hidden rounded-lg border border-gray-700 p-5 text-sm text-gray-400">Ainda não há grifos salvos.</p>
+          <p id="study-highlights-error" class="hidden rounded-lg border border-red-800 p-4 text-sm text-red-300" role="status"></p>
+          <div id="study-highlights-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+      </section>
+
+    </main>
+    <dialog id="schedule-edit-dialog" class="w-full max-w-lg rounded-lg border border-yellow-600 bg-neutral-900 p-6 text-white backdrop:bg-black/70">
+      <form id="schedule-edit-form" class="space-y-4">
+        <h2 class="text-lg font-bold">Editar atividade</h2>
+        <label class="block text-sm">Título<input id="edit-sched-title" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
+        <label class="block text-sm">Horário<input id="edit-sched-time" type="time" required class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></label>
+        <fieldset><legend class="mb-2 text-sm font-semibold">Dias da semana</legend><div id="edit-sched-days" class="grid grid-cols-2 gap-2 text-sm"></div></fieldset>
+        <label class="block text-sm">Descrição<textarea id="edit-sched-desc" rows="3" class="mt-1 w-full rounded border border-gray-600 bg-black p-2 text-white"></textarea></label>
+        <div class="flex justify-end gap-3"><button type="button" onclick="document.getElementById('schedule-edit-dialog').close()" class="rounded border border-gray-500 px-4 py-2">Cancelar</button><button type="submit" class="rounded bg-yellow-500 px-4 py-2 font-semibold text-black">Salvar</button></div>
+      </form>
+    </dialog>
+  </div>
+
+  <script>
+    const supabaseClient = window.catolicWebSupabase;
+
+    let currentUser = null;
+    let userPrayers = [];
+    let prayerLibrary = [];
+    let cicCompletedDays = new Set();
+    let bibleCompletedDays = new Set();
+    let biblePlanChapters = [];
+    let biblePlanReady = false;
+    let scheduleItems = [];
+    let completedScheduleItems = new Set();
+
+    const weekdays = [
+      { value: 1, name: 'Segunda-feira' },
+      { value: 2, name: 'Terça-feira' },
+      { value: 3, name: 'Quarta-feira' },
+      { value: 4, name: 'Quinta-feira' },
+      { value: 5, name: 'Sexta-feira' },
+      { value: 6, name: 'Sábado' },
+      { value: 0, name: 'Domingo' }
+    ];
+
+    document.getElementById('sched-days').innerHTML = weekdays.map(day => `
+      <label class="flex cursor-pointer items-center gap-2 rounded-md border border-gray-700 p-2 font-normal hover:border-yellow-500"><input type="checkbox" name="sched-day" value="${day.value}" class="accent-yellow-600">${day.name}</label>
+    `).join('');
+    document.querySelectorAll('input[name="sched-day"]').forEach(input => input.addEventListener('change', updateSelectedDaysLabel));
+    document.getElementById('edit-sched-days').innerHTML = weekdays.map(day => `
+      <label class="flex items-center gap-2"><input type="checkbox" name="edit-sched-day" value="${day.value}" class="accent-yellow-600">${day.name}</label>
+    `).join('');
+    let scheduleItemBeingEdited = null;
+    let selectedNoteId = null;
+
+    function getLocalDateKey(date = new Date()) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    // BASE INTERDISCIPLINAR DO CATECISMO (indicações por etapa do plano)
+    const cicInterdisciplinaryMap = [
+      {
+        startDay: 1, endDay: 7,
+        part: "Prólogo e Profissão de Fé (§§ 1–49)",
+        interdisciplinary: [
+          { area: "Filosofia (metafísica e teodiceia)", topic: "As Cinco Vias de São Tomás de Aquino partem do movimento, das causas, da contingência, dos graus de perfeição e da ordem para argumentar que a realidade depende de Deus. O conceito aristotélico de motor imóvel ajuda a compreender esse raciocínio." },
+          { area: "História da Igreja", topic: "O Catecismo foi elaborado após o Concílio Vaticano II. O Sínodo Extraordinário de 1985 pediu uma exposição orgânica da fé católica, que levou à preparação do Catecismo." }
+        ]
+      },
+      {
+        startDay: 8, endDay: 25,
+        part: "A Revelação Divina e a Sagrada Escritura (§§ 50–141)",
+        interdisciplinary: [
+          { area: "Hermenêutica bíblica", topic: "A tradição cristã lê a Escritura considerando os sentidos literal, alegórico, moral e anagógico. Esses sentidos ajudam a relacionar o texto, a fé em Cristo, a vida cristã e a esperança eterna." },
+          { area: "Patrística", topic: "Santo Irineu de Lyon defende a transmissão da fé recebida dos apóstolos em sua obra Contra as Heresias (Adversus Haereses)." }
+        ]
+      },
+      {
+        startDay: 26, endDay: 60,
+        part: "A Criação, os Anjos e o Homem (§§ 279–421)",
+        interdisciplinary: [
+          { area: "Antropologia filosófica (hilemorfismo)", topic: "Para Aristóteles e São Tomás de Aquino, o ser humano é uma unidade de corpo e alma. A alma é a forma do corpo, não uma pessoa separada dele (CIC § 365)." },
+          { area: "Ciência e fé", topic: "A criação ex nihilo afirma que tudo depende de Deus. As causas segundas, como processos naturais e leis físicas, descrevem como as criaturas agem; não precisam ser tratadas como concorrentes da ação criadora de Deus." }
+        ]
+      },
+      {
+        startDay: 61, endDay: 150,
+        part: "Cristologia e Mistério Pascal (§§ 422–682)",
+        interdisciplinary: [
+          { area: "Filosofia grega (ontologia)", topic: "Ousia (substância), physis (natureza) e hypostasis (pessoa) são termos usados pela reflexão cristã antiga. Eles ajudam a expressar que Jesus Cristo é uma só pessoa, verdadeiramente divina e verdadeiramente humana." }
+        ]
+      },
+      {
+        startDay: 151, endDay: 240,
+        part: "Os Sacramentos da Igreja (§§ 1066–1690)",
+        interdisciplinary: [
+          { area: "Filosofia aristotélico-tomista", topic: "A distinção entre substância e acidentes ajuda a compreender a transubstanciação eucarística: muda a realidade do pão e do vinho, enquanto permanecem suas características perceptíveis (CIC § 1376). A distinção entre matéria e forma também é usada para explicar os sinais sacramentais." }
+        ]
+      },
+      {
+        startDay: 241, endDay: 320,
+        part: "A Vida em Cristo e a Moral Católica (§§ 1691–2557)",
+        interdisciplinary: [
+          { area: "Ética das virtudes (Aristóteles e São Tomás)", topic: "Aristóteles entende a virtude como uma disposição estável formada pela prática do bem. São Tomás integra essa reflexão à lei natural e distingue virtudes humanas das virtudes teologais: fé, esperança e caridade." }
+        ]
+      },
+      {
+        startDay: 321, endDay: 365,
+        part: "A Oração Cristã e o Pai-Nosso (§§ 2558–2865)",
+        interdisciplinary: [
+          { area: "Espiritualidade cristã", topic: "A tradição espiritual descreve caminhos de purificação, iluminação e união com Deus. Santa Teresa d’Ávila e São João da Cruz ajudam a compreender esse crescimento na oração." }
+        ]
+      }
+    ];
+
+    // AUTENTICAÇÃO
+    let pendingConfirmationEmail = '';
+    let resendCooldownTimer = null;
+    let authToastTimer = null;
+
+    function showAuthMessage(message, type = 'error') {
+      const element = document.getElementById('auth-msg');
+      element.textContent = message;
+      element.classList.toggle('text-red-600', type === 'error');
+      element.classList.toggle('text-gold', type === 'success');
+    }
+
+    function hideAuthToast() {
+      const toast = document.getElementById('auth-toast');
+      toast.classList.remove('visible');
+      toast.setAttribute('aria-hidden', 'true');
+      if (authToastTimer) {
+        clearTimeout(authToastTimer);
+        authToastTimer = null;
+      }
+    }
+
+    function showAuthToast(email, options = {}) {
+      const toast = document.getElementById('auth-toast');
+      document.getElementById('auth-toast-title').textContent = options.title || 'Confirme seu e-mail';
+      document.getElementById('auth-toast-description').textContent = options.description || `Enviamos um link de confirmação para ${email}. Confira também sua caixa de spam.`;
+      document.getElementById('auth-toast-resend').classList.toggle('hidden', options.hideResend === true);
+      toast.classList.add('visible');
+      toast.setAttribute('aria-hidden', 'false');
+      if (authToastTimer) clearTimeout(authToastTimer);
+      if (options.autohide !== false) {
+        authToastTimer = setTimeout(hideAuthToast, options.duration || 10000);
+      }
+    }
+
+    function startResendCooldown() {
+      const resendButton = document.getElementById('auth-toast-resend');
+      let seconds = 60;
+      resendButton.disabled = true;
+      resendButton.textContent = `Reenviar em ${seconds}s`;
+      if (resendCooldownTimer) clearInterval(resendCooldownTimer);
+      resendCooldownTimer = setInterval(() => {
+        seconds -= 1;
+        if (seconds <= 0) {
+          clearInterval(resendCooldownTimer);
+          resendCooldownTimer = null;
+          resendButton.disabled = false;
+          resendButton.textContent = 'Reenviar e-mail';
+          return;
+        }
+        resendButton.textContent = `Reenviar em ${seconds}s`;
+      }, 1000);
+    }
+
+    async function handleResendConfirmation() {
+      if (!pendingConfirmationEmail) return;
+      if (!supabaseClient) {
+        showAuthToast(pendingConfirmationEmail, { title: 'Serviço indisponível', description: 'Não foi possível carregar a autenticação. Recarregue a página.', hideResend: true });
+        return;
+      }
+      const resendButton = document.getElementById('auth-toast-resend');
+      resendButton.disabled = true;
+      resendButton.textContent = 'Enviando…';
+      const { error } = await supabaseClient.auth.resend({
+        type: 'signup',
+        email: pendingConfirmationEmail,
+        options: { emailRedirectTo: 'https://catolicweb.vercel.app/paginas/rotina.html' }
+      });
+      if (error) {
+        const isRateLimited = error.code === 'email_rate_limit_exceeded' || /email rate limit exceeded/i.test(error.message || '');
+        if (isRateLimited) {
+          resendButton.disabled = true;
+          resendButton.textContent = 'Aguarde para reenviar';
+          showAuthToast(pendingConfirmationEmail, {
+            title: 'E-mails enviados em excesso',
+            description: 'Já enviamos muitas confirmações para este e-mail. Aguarde alguns minutos, confira o e-mail anterior e a pasta de spam.',
+            hideResend: false,
+            autohide: false
+          });
+          setTimeout(() => {
+            resendButton.disabled = false;
+            resendButton.textContent = 'Reenviar e-mail';
+          }, 300000);
+        } else {
+          resendButton.disabled = false;
+          resendButton.textContent = 'Reenviar e-mail';
+          showAuthToast(pendingConfirmationEmail, { title: 'Não foi possível reenviar', description: 'Tente novamente em alguns minutos.', hideResend: false, autohide: false });
+        }
+        return;
+      }
+      showAuthToast(pendingConfirmationEmail, {
+        title: 'Novo e-mail enviado',
+        description: `O link de confirmação foi enviado novamente para ${pendingConfirmationEmail}.`,
+        autohide: false
+      });
+      startResendCooldown();
+    }
+
+    document.getElementById('auth-toast-close').addEventListener('click', hideAuthToast);
+    document.getElementById('auth-toast-resend').addEventListener('click', handleResendConfirmation);
+
+    function setAuthMode(mode) {
+      hideAuthToast();
+      const signingUp = mode === 'sign-up';
+      document.getElementById('auth-title').textContent = signingUp ? 'Criar conta' : 'Ordo Vitae';
+      document.getElementById('auth-description').textContent = signingUp
+        ? 'Cadastre seu e-mail e senha. Depois, entre para acessar sua rotina.'
+        : '"Ora et Labora" — Regra de Vida e Estudo';
+      document.getElementById('login-actions').classList.toggle('hidden', signingUp);
+      document.getElementById('sign-up-actions').classList.toggle('hidden', !signingUp);
+      document.getElementById('password').autocomplete = signingUp ? 'new-password' : 'current-password';
+      showAuthMessage('', 'success');
+    }
+
+    function showAppMessage(message, type = 'error') {
+      const element = document.getElementById('app-message');
+      element.textContent = message;
+      element.classList.toggle('hidden', !message);
+      element.classList.toggle('error', type === 'error');
+      element.classList.toggle('success', type === 'success');
+    }
+
+    async function activateSession(user) {
+      if (currentUser?.id === user.id && !document.getElementById('app-screen').classList.contains('hidden')) return;
+      currentUser = user;
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      await loadAllData();
+    }
+
+    async function checkSession() {
+      try {
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
+        const { data, error } = await supabaseClient.auth.getSession();
+        if (error) throw error;
+        if (!data.session) return;
+
+        await activateSession(data.session.user);
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        showAuthMessage(`Não foi possível verificar a sessão.${detail}`);
+      }
+    }
+
+    async function handleLogin() {
+      const form = document.getElementById('auth-form');
+      if (!form.reportValidity()) return;
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      showAuthMessage('');
+
+      try {
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
+        const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          const isUnconfirmedEmail = error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message || '');
+          if (isUnconfirmedEmail) {
+            pendingConfirmationEmail = email;
+            showAuthMessage('Confirme seu e-mail antes de entrar.');
+            showAuthToast(email, { autohide: false });
+          } else {
+            showAuthMessage(error.message);
+          }
+          return;
+        }
+        await checkSession();
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        showAuthMessage(`Não foi possível entrar.${detail}`);
+      }
+    }
+
+    async function handleSignUp() {
+      const form = document.getElementById('auth-form');
+      if (!form.reportValidity()) return;
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      showAuthMessage('');
+
+      try {
+        if (!supabaseClient) throw new Error('O serviço de autenticação não foi carregado.');
+        const { data, error } = await supabaseClient.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: 'https://catolicweb.vercel.app/paginas/rotina.html' }
+        });
+        if (error) {
+          const isRateLimited = error.code === 'email_rate_limit_exceeded' || /email rate limit exceeded/i.test(error.message || '');
+          if (isRateLimited) {
+            showAuthMessage('Muitos e-mails foram enviados recentemente. Aguarde alguns minutos e tente novamente.', 'error');
+          } else {
+            showAuthMessage(error.message);
+          }
+          return;
+        }
+        if (data.session) await supabaseClient.auth.signOut();
+        pendingConfirmationEmail = email;
+        setAuthMode('sign-in');
+        showAuthMessage('Conta criada. Confirme seu e-mail antes de entrar.', 'success');
+        showAuthToast(email, { title: 'Conta criada — confirme seu e-mail', autohide: false });
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        showAuthMessage(`Não foi possível criar a conta.${detail}`);
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) throw error;
+        location.reload();
+      } catch (error) {
+        showAppMessage(`Não foi possível sair. ${error instanceof Error ? error.message : ''}`);
+      }
+    }
+
+    // NAVEGAÇÃO ENTRE ABAS
+    function switchTab(tab) {
+      ['rotina', 'semanal', 'oracoes', 'catecismo', 'biblia', 'notas'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).classList.remove('border-b-2', 'border-yellow-600', 'text-yellow-800');
+        document.getElementById(`tab-${t}`).classList.add('text-gray-500');
+      });
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      document.getElementById(`tab-${tab}`).classList.add('border-b-2', 'border-yellow-600', 'text-yellow-800');
+      if (tab === 'catecismo') renderCicDay();
+      if (tab === 'biblia') renderBibleDay();
+      if (tab === 'rotina' || tab === 'semanal') loadSchedule();
+      if (tab === 'notas') { loadNotes(); loadStudyHighlights(); }
+    }
+
+    // CARREGAR DADOS
+    async function loadAllData() {
+      await loadPrayerLibrary();
+      await loadPrayers();
+      await loadSchedule();
+      await loadNotes();
+      await loadStudyHighlights();
+      await loadBiblePlan();
+      await loadBibleProgress();
+      await loadCicProgress();
+    }
+
+    // ORAÇÕES
+    async function loadPrayerLibrary() {
+      const select = document.getElementById('prayer-library-select');
+      const status = document.getElementById('prayer-library-status');
+
+      try {
+        const response = await fetch('oracoes-catolicas.json');
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const catalog = await response.json();
+        if (!catalog || !Array.isArray(catalog.prayers) || catalog.prayers.length === 0) {
+          throw new Error('O arquivo JSON não contém uma lista de orações válida.');
+        }
+        if (catalog.prayers.some(prayer => !prayer || typeof prayer.id !== 'string'
+          || typeof prayer.title !== 'string' || typeof prayer.content !== 'string')) {
+          throw new Error('O arquivo JSON contém uma oração com dados inválidos.');
+        }
+
+        prayerLibrary = catalog.prayers;
+        select.replaceChildren(new Option('Selecione uma oração...', ''));
+        prayerLibrary.forEach(prayer => select.add(new Option(prayer.title, prayer.id)));
+        select.disabled = false;
+        status.textContent = `${prayerLibrary.length} orações disponíveis.`;
+      } catch (error) {
+        prayerLibrary = [];
+        select.replaceChildren(new Option('Biblioteca indisponível', ''));
+        select.disabled = true;
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        status.textContent = `Não foi possível carregar a biblioteca de orações.${detail}`;
+        status.classList.add('text-red-600');
+      }
+    }
+
+    function selectLibraryPrayer() {
+      const selectedId = document.getElementById('prayer-library-select').value;
+      const prayer = prayerLibrary.find(item => item.id === selectedId);
+      if (!prayer) return;
+
+      document.getElementById('prayer-title').value = prayer.title;
+      document.getElementById('prayer-content').value = prayer.content;
+      showAppMessage(`“${prayer.title}” foi preenchida. Revise e salve para adicioná-la à sua coleção.`, 'success');
+    }
+
+    function clearPrayerFields() {
+      document.getElementById('prayer-title').value = '';
+      document.getElementById('prayer-content').value = '';
+      document.getElementById('prayer-library-select').value = '';
+      showAppMessage('');
+    }
+
+    async function loadPrayers() {
+      const { data, error } = await supabaseClient.from('prayers').select('*').order('created_at', { ascending: false });
+      if (error) {
+        showAppMessage(`Não foi possível carregar as orações. ${error.message}`);
+        return;
+      }
+      userPrayers = data || [];
+      const list = document.getElementById('prayers-list');
+      const select = document.getElementById('sched-prayer-link');
+      select.replaceChildren(new Option(userPrayers.length ? 'Vincular oração salva...' : 'Cadastre uma oração primeiro', ''));
+      list.innerHTML = userPrayers.map(p => {
+        const option = new Option(p.title, p.id);
+        select.add(option);
+        return `
+          <div class="bg-white p-5 rounded-lg shadow border border-gray-200 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-lg text-yellow-900 mb-2">${p.title}</h3>
+              <p class="text-sm text-gray-700 whitespace-pre-line">${p.content}</p>
+            </div>
+            <button onclick="deletePrayer('${p.id}')" class="text-xs text-red-500 mt-4 self-end hover:underline">Excluir</button>
+          </div>`;
+      }).join('');
+      togglePrayerSelect();
+      showAppMessage('');
+    }
+
+    async function addPrayer() {
+      const title = document.getElementById('prayer-title').value.trim();
+      const content = document.getElementById('prayer-content').value.trim();
+      if (!title || !content) {
+        showAppMessage('Informe o título e o texto da oração.');
+        return;
+      }
+      const { error } = await supabaseClient.from('prayers').insert([{ user_id: currentUser.id, title, content }]);
+      if (error) {
+        showAppMessage(`Não foi possível salvar a oração. ${error.message}`);
+        return;
+      }
+      document.getElementById('prayer-title').value = '';
+      document.getElementById('prayer-content').value = '';
+      await loadPrayers();
+      showAppMessage('Oração salva.', 'success');
+    }
+
+    async function deletePrayer(id) {
+      const { error } = await supabaseClient.from('prayers').delete().eq('id', id);
+      if (error) {
+        showAppMessage(`Não foi possível excluir a oração. ${error.message}`);
+        return;
+      }
+      await loadPrayers();
+      await loadSchedule();
+    }
+
+    // ROTINA DIÁRIA
+    function togglePrayerSelect() {
+      const type = document.getElementById('sched-type').value;
+      const select = document.getElementById('sched-prayer-link');
+      const isPrayer = type === 'prayer';
+      select.classList.toggle('hidden', !isPrayer);
+      document.getElementById('prayer-link-wrap').classList.toggle('hidden', !isPrayer);
+      select.required = isPrayer;
+      select.disabled = isPrayer && userPrayers.length === 0;
+      if (isPrayer && userPrayers.length === 0) {
+        showAppMessage('Cadastre uma oração em “Minhas Orações” antes de adicioná-la à rotina.');
+      } else {
+        showAppMessage('');
+      }
+    }
+
+    function updateSelectedDaysLabel() {
+      const selected = Array.from(document.querySelectorAll('input[name="sched-day"]:checked'))
+        .map(input => weekdays.find(day => day.value === Number(input.value))?.name.replace('-feira', '') || '')
+        .filter(Boolean);
+      document.getElementById('sched-days-summary').textContent = selected.length
+        ? `${selected.length} dia${selected.length === 1 ? '' : 's'}: ${selected.join(', ')}`
+        : 'Selecione um ou mais dias ▾';
+    }
+
+    async function loadSchedule() {
+      const { data, error } = await supabaseClient
+        .from('schedule_items')
+        .select('*, prayers(title, content)')
+        .order('time_slot', { ascending: true });
+      if (error) {
+        showAppMessage(`Não foi possível carregar a rotina. ${error.message}`);
+        return false;
+      }
+      scheduleItems = data || [];
+      const today = new Date();
+      const todayKey = getLocalDateKey(today);
+      document.getElementById('today-date').textContent = today.toLocaleDateString('pt-BR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const { data: completions, error: completionError } = await supabaseClient
+        .from('schedule_completions')
+        .select('schedule_item_id')
+        .eq('user_id', currentUser.id)
+        .eq('completion_date', todayKey)
+        .eq('completed', true);
+      if (completionError) {
+        completedScheduleItems = new Set();
+        showAppMessage(`Não foi possível carregar as atividades concluídas de hoje. ${completionError.message}`);
+      } else {
+        completedScheduleItems = new Set((completions || []).map(item => String(item.schedule_item_id)));
+      }
+
+      renderTodaySchedule(today.getDay(), !completionError);
+      renderWeeklySchedule();
+      return !completionError;
+    }
+
+    function createScheduleCard(item, { showCompletion = false, manage = false, completionEnabled = true } = {}) {
+      const card = document.createElement('article');
+      card.className = `p-4 rounded border ${item.item_type === 'prayer' ? 'bg-amber-50/70 border-yellow-600/40' : 'bg-gray-50 border-gray-200'}`;
+
+      const header = document.createElement('div');
+      header.className = 'flex flex-wrap justify-between items-start gap-3';
+      const content = document.createElement('div');
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'flex flex-wrap items-center gap-2';
+      const time = document.createElement('span');
+      time.className = 'font-bold text-sm bg-marian text-white px-2 py-0.5 rounded';
+      time.textContent = item.time_slot ? item.time_slot.slice(0, 5) : '--:--';
+      const title = document.createElement('span');
+      title.className = 'font-bold text-gray-800';
+      title.textContent = item.title;
+      titleRow.append(time, title);
+      content.append(titleRow);
+
+      if (item.description) {
+        const description = document.createElement('p');
+        description.className = 'text-sm text-gray-600 mt-1';
+        description.textContent = item.description;
+        content.append(description);
+      }
+      if (item.prayers) {
+        const details = document.createElement('details');
+        details.className = 'mt-2 text-xs text-yellow-900 cursor-pointer';
+        const summary = document.createElement('summary');
+        summary.className = 'font-semibold';
+        summary.textContent = `Ler texto da oração: ${item.prayers.title}`;
+        const prayerContent = document.createElement('p');
+        prayerContent.className = 'mt-1 p-2 bg-white rounded border whitespace-pre-line';
+        prayerContent.textContent = item.prayers.content;
+        details.append(summary, prayerContent);
+        content.append(details);
+      }
+      header.append(content);
+
+      if (showCompletion) {
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-2 text-sm font-semibold cursor-pointer';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.className = 'w-5 h-5 accent-green-700';
+        checkbox.dataset.scheduleItemId = String(item.id);
+        checkbox.checked = completedScheduleItems.has(String(item.id));
+        checkbox.disabled = !completionEnabled;
+        checkbox.setAttribute('aria-label', `Marcar ${item.title} como concluída`);
+        const status = document.createElement('span');
+        status.textContent = checkbox.checked ? 'Concluída' : 'Marcar como feita';
+        label.append(checkbox, status);
+        header.append(label);
+      }
+
+      card.append(header);
+      if (manage) {
+        const actions = document.createElement('div');
+        actions.className = 'flex gap-3 mt-3';
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'text-xs text-blue-700 hover:underline';
+        editButton.textContent = 'Editar atividade';
+        editButton.addEventListener('click', () => editScheduleItem(item));
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'text-xs text-red-500 hover:underline';
+        deleteButton.textContent = 'Remover';
+        deleteButton.addEventListener('click', () => deleteSchedule(item.id));
+        actions.append(editButton, deleteButton);
+        card.append(actions);
+      }
+      return card;
+    }
+
+    function renderTodaySchedule(day, completionEnabled) {
+      const list = document.getElementById('schedule-list');
+      const todayItems = scheduleItems.filter(item => item.day_of_week === null || item.day_of_week === undefined
+        || (Array.isArray(item.day_of_week) ? item.day_of_week.map(Number).includes(day) : Number(item.day_of_week) === day));
+      list.replaceChildren();
+      if (!todayItems.length) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'text-sm text-gray-600';
+        emptyMessage.textContent = 'Nenhuma atividade planejada para hoje. Adicione uma atividade ou confira o planejamento semanal.';
+        list.append(emptyMessage);
+        return;
+      }
+      todayItems.forEach(item => list.append(createScheduleCard(item, {
+        showCompletion: true,
+        manage: true,
+        completionEnabled
+      })));
+    }
+
+    function renderWeeklySchedule() {
+      const plan = document.getElementById('weekly-plan');
+      plan.replaceChildren();
+      weekdays.forEach(weekday => {
+        const section = document.createElement('section');
+        section.className = 'p-4 rounded-lg border border-gray-200 bg-gray-50';
+        const heading = document.createElement('h3');
+        heading.className = 'font-bold text-gray-800 mb-3';
+        heading.textContent = weekday.name;
+        section.append(heading);
+
+        const dayItems = scheduleItems.filter(item => item.day_of_week === null || item.day_of_week === undefined
+          || (Array.isArray(item.day_of_week) ? item.day_of_week.map(Number).includes(weekday.value) : Number(item.day_of_week) === weekday.value));
+        if (!dayItems.length) {
+          const emptyMessage = document.createElement('p');
+          emptyMessage.className = 'text-sm text-gray-600';
+          emptyMessage.textContent = 'Sem atividades planejadas.';
+          section.append(emptyMessage);
+        } else {
+          const list = document.createElement('div');
+          list.className = 'space-y-2';
+          dayItems.forEach(item => list.append(createScheduleCard(item, { manage: true })));
+          section.append(list);
+        }
+        plan.append(section);
+      });
+    }
+
+    async function addScheduleItem() {
+      const time_slot = document.getElementById('sched-time').value;
+      const item_type = document.getElementById('sched-type').value;
+      const day_of_week = Array.from(document.querySelectorAll('input[name="sched-day"]:checked'), input => Number(input.value));
+      const titleInput = document.getElementById('sched-title');
+      const title = titleInput.value.trim() || (item_type === 'prayer'
+        ? userPrayers.find(prayer => prayer.id === document.getElementById('sched-prayer-link').value)?.title || ''
+        : '');
+      const description = document.getElementById('sched-desc').value.trim();
+      const prayer_id = item_type === 'prayer' ? (document.getElementById('sched-prayer-link').value || null) : null;
+      if (!time_slot || !title || day_of_week.length === 0) {
+        showAppMessage('Informe o horário, selecione ao menos um dia da semana e informe o título da atividade.');
+        return;
+      }
+      if (item_type === 'prayer' && !prayer_id) {
+        showAppMessage('Selecione uma oração salva para vinculá-la à rotina.');
+        return;
+      }
+      const { error } = await supabaseClient.from('schedule_items').insert([{
+        user_id: currentUser.id,
+        time_slot,
+        item_type,
+        title,
+        description,
+        prayer_id,
+        day_of_week
+      }]);
+      if (error) {
+        showAppMessage(`Não foi possível adicionar à rotina. ${error.message}`);
+        return;
+      }
+      titleInput.value = '';
+      document.getElementById('sched-time').value = '';
+      document.getElementById('sched-desc').value = '';
+      document.getElementById('sched-prayer-link').value = '';
+      document.querySelectorAll('input[name="sched-day"]').forEach(input => { input.checked = false; });
+      updateSelectedDaysLabel();
+      const refreshed = await loadSchedule();
+      if (refreshed) showAppMessage('Atividade adicionada à rotina.', 'success');
+    }
+
+    async function updateScheduleCompletion(event) {
+      const checkbox = event.target.closest('input[data-schedule-item-id]');
+      if (!checkbox) return;
+
+      const scheduleItemId = checkbox.dataset.scheduleItemId;
+      const completed = checkbox.checked;
+      const today = getLocalDateKey();
+      checkbox.disabled = true;
+
+      try {
+        const result = completed
+          ? await supabaseClient.from('schedule_completions').upsert({
+            user_id: currentUser.id,
+            schedule_item_id: scheduleItemId,
+            completion_date: today,
+            completed: true
+          }, { onConflict: 'user_id,schedule_item_id,completion_date' })
+          : await supabaseClient.from('schedule_completions').delete()
+            .eq('user_id', currentUser.id)
+            .eq('schedule_item_id', scheduleItemId)
+            .eq('completion_date', today);
+        if (result.error) throw result.error;
+
+        if (completed) completedScheduleItems.add(scheduleItemId);
+        else completedScheduleItems.delete(scheduleItemId);
+        renderTodaySchedule(new Date().getDay(), true);
+        showAppMessage(completed ? 'Atividade marcada como concluída.' : 'Conclusão desmarcada.', 'success');
+      } catch (error) {
+        checkbox.checked = !completed;
+        checkbox.disabled = false;
+        showAppMessage(`Não foi possível atualizar a atividade. ${error instanceof Error ? error.message : ''}`);
+      }
+    }
+
+    function editScheduleItem(item) {
+      scheduleItemBeingEdited = item;
+      document.getElementById('edit-sched-title').value = item.title;
+      document.getElementById('edit-sched-time').value = item.time_slot.slice(0, 5);
+      document.getElementById('edit-sched-desc').value = item.description || '';
+      const selectedDays = Array.isArray(item.day_of_week) ? item.day_of_week.map(Number)
+        : item.day_of_week === null || item.day_of_week === undefined ? [] : [Number(item.day_of_week)];
+      document.querySelectorAll('input[name="edit-sched-day"]').forEach(input => {
+        input.checked = selectedDays.includes(Number(input.value));
+      });
+      document.getElementById('schedule-edit-dialog').showModal();
+    }
+
+    async function saveEditedScheduleItem(event) {
+      event.preventDefault();
+      if (!scheduleItemBeingEdited) return;
+      const title = document.getElementById('edit-sched-title').value.trim();
+      const time_slot = document.getElementById('edit-sched-time').value;
+      const description = document.getElementById('edit-sched-desc').value.trim();
+      const day_of_week = Array.from(document.querySelectorAll('input[name="edit-sched-day"]:checked'), input => Number(input.value));
+      if (!title || !time_slot || day_of_week.length === 0) {
+        showAppMessage('Informe título, horário e selecione ao menos um dia da semana.');
+        return;
+      }
+      const { error } = await supabaseClient.from('schedule_items').update({
+        title, time_slot, day_of_week, description
+      }).eq('id', scheduleItemBeingEdited.id).eq('user_id', currentUser.id);
+      if (error) {
+        showAppMessage(`Não foi possível atualizar a atividade. ${error.message}`);
+        return;
+      }
+      document.getElementById('schedule-edit-dialog').close();
+      scheduleItemBeingEdited = null;
+      await loadSchedule();
+      showAppMessage('Atividade atualizada.', 'success');
+    }
+
+    async function deleteSchedule(id) {
+      const { error } = await supabaseClient.from('schedule_items').delete().eq('id', id);
+      if (error) {
+        showAppMessage(`Não foi possível remover o item. ${error.message}`);
+        return;
+      }
+      const { error: completionError } = await supabaseClient
+        .from('schedule_completions')
+        .delete()
+        .eq('user_id', currentUser.id)
+        .eq('schedule_item_id', String(id));
+      await loadSchedule();
+      if (completionError) {
+        showAppMessage(`A atividade foi removida, mas não foi possível limpar as conclusões antigas. ${completionError.message}`);
+      }
+    }
+
+    // PLANO DE LEITURA DA BÍBLIA CATÓLICA EM 1 ANO
+    async function loadBiblePlan() {
+      try {
+        const response = await fetch('biblia-matos-soares-completa.json');
+        if (!response.ok) throw new Error(`N\u00e3o foi poss\u00edvel carregar a B\u00edblia (${response.status}).`);
+        const bible = await response.json();
+        if (bible.totalBooks !== 73 || bible.books?.length !== 73) {
+          throw new Error('A base da B\u00edblia de Matos Soares n\u00e3o cont\u00e9m os 73 livros esperados.');
+        }
+        biblePlanChapters = bible.books.flatMap(book =>
+          Object.keys(book.chapters || {})
+            .map(Number)
+            .filter(chapter => Number.isInteger(chapter) && chapter > 0)
+            .sort((a, b) => a - b)
+            .map(chapter => ({ book, chapter }))
+        );
+        const expectedChapters = Number(bible.totalChapters);
+        if (!biblePlanChapters.length || (expectedChapters && biblePlanChapters.length !== expectedChapters)) {
+          throw new Error('A lista de cap\u00edtulos n\u00e3o corresponde ao\u00a0\u00edndice da B\u00edblia de Matos Soares.');
+        }
+        biblePlanReady = true;
+        renderBibleDay();
+      } catch (error) {
+        document.getElementById('bible-day-card').textContent = `N\u00e3o foi poss\u00edvel carregar o plano b\u00edblico: ${error.message}`;
+      }
+    }
+
+    function getBibleDayReadings(day) {
+      const start = Math.floor(((day - 1) * biblePlanChapters.length) / 365);
+      const end = Math.floor((day * biblePlanChapters.length) / 365);
+      return biblePlanChapters.slice(start, end);
+    }
+
+    function renderBibleDay() {
+      if (!biblePlanReady) return;
+      const input = document.getElementById('bible-day-input');
+      const requestedDay = Number.parseInt(input.value, 10);
+      const day = Math.min(365, Math.max(1, Number.isNaN(requestedDay) ? 1 : requestedDay));
+      input.value = day;
+      const readings = getBibleDayReadings(day);
+      const isDone = bibleCompletedDays.has(day);
+      const dayReadings = readings.map(item => {
+        const link = `biblia.html?livro=${encodeURIComponent(item.book.id)}&capitulo=${item.chapter}`;
+        return `<a class="rounded border border-yellow-700 px-3 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" href="${link}">${item.book.name} ${item.chapter}</a>`;
+      }).join('');
+      document.getElementById('bible-day-card').innerHTML = `
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-yellow-600/30 pb-3 mb-4">
+          <div><span class="text-xs uppercase tracking-wider text-yellow-800 font-bold">Dia ${day} de 365</span>
+            <p class="mt-2 text-sm font-semibold text-gray-800">Cap\u00edtulos para ler:</p>
+          </div>
+          <button onclick="toggleBibleDone(${day}, ${!isDone})" class="px-4 py-2 rounded text-sm font-semibold ${isDone ? 'bg-green-700 text-white' : 'border border-yellow-700 text-yellow-900'}">${isDone ? 'Conclu\u00eddo' : 'Marcar como Lido'}</button>
+        </div>
+        <div class="flex flex-wrap gap-2">${dayReadings}</div>
+        <p class="mt-3 text-sm text-gray-600">Selecione um livro e cap\u00edtulo para ler o texto completo da tradu\u00e7\u00e3o de Matos Soares nesta p\u00e1gina.</p>`;
+      renderBibleDashboard();
+    }
+
+    function getNextIncompleteReadingDay(completedDays) {
+      for (let day = 1; day <= 365; day += 1) {
+        if (!completedDays.has(day)) return day;
+      }
+      return 365;
+    }
+
+    async function loadBibleProgress() {
+      const { data, error } = await supabaseClient.from('bible_progress').select('day_number').eq('user_id', currentUser.id).eq('completed', true);
+      if (error) { showAppMessage(`Não foi possível carregar o progresso da Bíblia. ${error.message}`); return; }
+      bibleCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
+      document.getElementById('bible-day-input').value = getNextIncompleteReadingDay(bibleCompletedDays);
+      renderBibleDay();
+    }
+
+    function renderBibleDashboard() {
+      const completed = bibleCompletedDays.size;
+      const percent = Math.round((completed / 365) * 100);
+      document.getElementById('bible-progress-count').textContent = `${completed} de 365 dias concluídos`;
+      document.getElementById('bible-progress-percent').textContent = `${percent}%`;
+      document.getElementById('bible-progress-bar').style.width = `${percent}%`;
+      document.querySelector('#view-biblia [role="progressbar"]').setAttribute('aria-valuenow', String(completed));
+      document.getElementById('bible-dashboard-grid').innerHTML = Array.from({ length: 365 }, (_, index) => {
+        const day = index + 1;
+        const isCompleted = bibleCompletedDays.has(day);
+        const isSelected = Number(document.getElementById('bible-day-input').value) === day;
+        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluído' : ''}" aria-pressed="${isSelected}" onclick="selectBibleDay(${day})">${day}</button>`;
+      }).join('');
+    }
+
+    function selectBibleDay(day) {
+      document.getElementById('bible-day-input').value = day;
+      renderBibleDay();
+    }
+
+    async function toggleBibleDone(day, status) {
+      const button = document.querySelector('#bible-day-card button');
+      const buttonLabel = button?.textContent;
+      if (button) { button.disabled = true; button.textContent = 'Salvando...'; }
+      try {
+        const { data: rows, error: lookupError } = await supabaseClient.from('bible_progress').select('day_number').eq('user_id', currentUser.id).eq('day_number', day).limit(1);
+        if (lookupError) throw lookupError;
+        const result = rows?.length
+          ? await supabaseClient.from('bible_progress').update({ completed: status }).eq('user_id', currentUser.id).eq('day_number', day)
+          : await supabaseClient.from('bible_progress').insert([{ user_id: currentUser.id, day_number: day, completed: status }]);
+        if (result.error) throw result.error;
+        if (status) bibleCompletedDays.add(day); else bibleCompletedDays.delete(day);
+        showAppMessage(status ? 'Dia da Bíblia marcado como concluído.' : 'Conclusão da Bíblia removida.', 'success');
+        renderBibleDay();
+      } catch (error) {
+        showAppMessage(`Não foi possível atualizar o plano bíblico.${error instanceof Error ? ` ${error.message}` : ''}`);
+      } finally {
+        if (button?.isConnected) { button.disabled = false; button.textContent = buttonLabel; }
+      }
+    }
+
+    // Links oficiais do Vaticano: a página escolhida contém o parágrafo indicado.
+    const vaticanCatechismPages = [
+      [1, 25, 'prologo%201-25_po.html'],
+      [26, 49, 'p1s1c1_26-49_po.html'],
+      [50, 141, 'p1s1c2_50-141_po.html'],
+      [142, 184, 'p1s1c3_142-184_po.html'],
+      [185, 197, 'p1s2_185-197_po.html'],
+      [198, 421, 'p1s2c1_198-421_po.html'],
+      [422, 682, 'p1s2cap2_422-682_po.html'],
+      [683, 1065, 'p1s2cap3_683-1065_po.html'],
+      [1066, 1075, 'p2s1cap1_1066-1075_po.html'],
+      [1076, 1134, 'p2s1cap1_1076-1134_po.html'],
+      [1135, 1209, 'p2s1cap2_1135-1209_po.html'],
+      [1210, 1419, 'p2s2cap1_1210-1419_po.html'],
+      [1420, 1532, 'p2s2cap2_1420-1532_po.html'],
+      [1533, 1666, 'p2s2cap3_1533-1666_po.html'],
+      [1667, 1690, 'p2s2cap4_1667-1690_po.html'],
+      [1691, 1698, 'p3-intr_1691-1698_po.html'],
+      [1699, 1876, 'p3s1cap1_1699-1876_po.html'],
+      [1877, 1948, 'p3s1cap2_1877-1948_po.html'],
+      [1949, 2051, 'p3s1cap3_1949-2051_po.html'],
+      [2052, 2082, 'p3s2-intr_2052-2082_po.html'],
+      [2083, 2195, 'p3s2cap1_2083-2195_po.html'],
+      [2196, 2557, 'p3s2cap2_2196-2557_po.html'],
+      [2558, 2565, 'p4-intr_2558-2565_po.html'],
+      [2566, 2649, 'p4s1cap1_2566-2649_po.html'],
+      [2650, 2696, 'p4s1cap2_2650-2696_po.html'],
+      [2697, 2758, 'p4s1cap3_2697-2758_po.html'],
+      [2759, 2865, 'p4s2_2759-2865_po.html']
+    ];
+
+    function getVaticanParagraphPages(start, end) {
+      return vaticanCatechismPages.filter(([first, last]) => end >= first && start <= last);
+    }
+
+    // CATECISMO EM 1 ANO + INTERDISCIPLINARIDADE
+    async function renderCicDay() {
+      const input = document.getElementById('cic-day-input');
+      const requestedDay = Number.parseInt(input.value, 10);
+      const day = Math.min(365, Math.max(1, Number.isNaN(requestedDay) ? 1 : requestedDay));
+      input.value = day;
+      const totalParagraphs = 2865;
+      const startP = Math.floor(((day - 1) * totalParagraphs) / 365) + 1;
+      const endP = Math.floor((day * totalParagraphs) / 365);
+
+      const block = cicInterdisciplinaryMap.find(item => day >= item.startDay && day <= item.endDay) || cicInterdisciplinaryMap[0];
+      const isDone = cicCompletedDays.has(day);
+      const vaticanPages = getVaticanParagraphPages(startP, endP);
+
+      document.getElementById('cic-card').innerHTML = `
+        <div class="flex justify-between items-center border-b border-yellow-600/30 pb-3 mb-4">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-yellow-800 font-bold">Dia ${day} de 365</span>
+            <h3 class="cic-reading-title font-bold text-gray-900">Leitura: Parágrafos §§ ${startP} a ${endP}</h3>
+            <p class="cic-reading-part text-gray-500">${block.part}</p>
+          </div>
+          <button onclick="toggleCicDone(${day}, ${!isDone})" class="px-4 py-2 rounded text-sm font-semibold ${isDone ? 'bg-green-700 text-white' : 'border border-yellow-700 text-yellow-900'}">
+            ${isDone ? '✓ Concluído' : 'Marcar como Lido'}
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-2">${vaticanPages.map(([first, last, file]) => {
+          const pageStart = Math.max(startP, first);
+          const pageEnd = Math.min(endP, last);
+          const url = `https://www.vatican.va/archive/cathechism_po/index_new/${file}#${pageStart}`;
+          return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex rounded border border-yellow-700 px-4 py-2 text-sm font-semibold text-yellow-900 hover:bg-yellow-100" aria-label="Abrir os parágrafos ${pageStart} a ${pageEnd} no site do Vaticano; você será redirecionado">Ler §§ ${pageStart}–${pageEnd} no Vaticano ↗</a>`;
+        }).join('')}</div>
+        <p class="mb-5 text-xs text-gray-500">Você será direcionado à página oficial do Vaticano que contém cada trecho.</p>
+        <h4 class="font-bold text-sm text-marian uppercase tracking-wide mb-2">📚 Conteúdos interdisciplinares para compreender a leitura</h4>
+        <div class="space-y-3">
+          ${block.interdisciplinary.map(item => '<article class="bg-white p-3 rounded border border-gray-200">' +
+            '<span class="text-xs font-bold text-yellow-800 block">' + item.area + '</span>' +
+            '<p class="text-sm text-gray-700 mt-1">' + item.topic + '</p></article>').join('')}
+        </div>
+      `;
+      renderCicDashboard();
+    }
+
+    async function loadCicProgress() {
+      const { data, error } = await supabaseClient
+        .from('cic_progress')
+        .select('day_number')
+        .eq('user_id', currentUser.id)
+        .eq('completed', true);
+      if (error) {
+        showAppMessage(`Não foi possível carregar o progresso do Catecismo. ${error.message}`);
+        return;
+      }
+      cicCompletedDays = new Set((data || []).map(item => Number(item.day_number)).filter(day => Number.isInteger(day) && day >= 1 && day <= 365));
+      document.getElementById('cic-day-input').value = getNextIncompleteReadingDay(cicCompletedDays);
+      renderCicDay();
+    }
+
+    function renderCicDashboard() {
+      const completed = cicCompletedDays.size;
+      const percent = Math.round((completed / 365) * 100);
+      document.getElementById('cic-progress-count').textContent = `${completed} de 365 dias concluídos`;
+      document.getElementById('cic-progress-percent').textContent = `${percent}%`;
+      document.getElementById('cic-progress-bar').style.width = `${percent}%`;
+      document.querySelector('#view-catecismo [role="progressbar"]').setAttribute('aria-valuenow', String(completed));
+      document.getElementById('cic-dashboard-grid').innerHTML = Array.from({ length: 365 }, (_, index) => {
+        const day = index + 1;
+        const isCompleted = cicCompletedDays.has(day);
+        const isSelected = Number(document.getElementById('cic-day-input').value) === day;
+        return `<button type="button" class="rounded border border-gray-600 ${isCompleted ? 'completed' : 'bg-gray-900 text-white'} ${isSelected ? 'selected' : ''}" aria-label="Dia ${day}${isCompleted ? ', concluído' : ''}" aria-pressed="${isSelected}" onclick="selectCicDay(${day})">${day}</button>`;
+      }).join('');
+    }
+
+    function selectCicDay(day) {
+      document.getElementById('cic-day-input').value = day;
+      renderCicDay();
+    }
+
+    async function toggleCicDone(day, status) {
+      const button = document.querySelector('#cic-card button');
+      const buttonLabel = button?.textContent;
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Salvando...';
+      }
+
+      showAppMessage('Salvando progresso do Catecismo...', 'success');
+      try {
+        const { data: existingRows, error: lookupError } = await supabaseClient
+          .from('cic_progress')
+          .select('day_number')
+          .eq('user_id', currentUser.id)
+          .eq('day_number', day)
+          .limit(1);
+        if (lookupError) throw lookupError;
+
+        const result = existingRows?.length
+          ? await supabaseClient
+            .from('cic_progress')
+            .update({ completed: status })
+            .eq('user_id', currentUser.id)
+            .eq('day_number', day)
+          : await supabaseClient
+            .from('cic_progress')
+            .insert([{ user_id: currentUser.id, day_number: day, completed: status }]);
+        if (result.error) throw result.error;
+
+        if (status) cicCompletedDays.add(day);
+        else cicCompletedDays.delete(day);
+        showAppMessage(status ? 'Dia marcado como concluído.' : 'Conclusão removida.', 'success');
+        renderCicDay();
+      } catch (error) {
+        const detail = error instanceof Error ? ` ${error.message}` : '';
+        showAppMessage(`Não foi possível atualizar o Catecismo.${detail}`);
+      } finally {
+        if (button?.isConnected) {
+          button.disabled = false;
+          button.textContent = buttonLabel;
+        }
+      }
+    }
+
+    // ANOTAÇÕES
+    async function loadNotes() {
+      const { data, error } = await supabaseClient.from('notes').select('*').order('updated_at', { ascending: false });
+      if (error) {
+        showAppMessage(`Não foi possível carregar as anotações. ${error.message}`);
+        return;
+      }
+      const notes = data || [];
+      const list = document.getElementById('notes-list');
+      const empty = document.getElementById('notes-empty');
+      list.replaceChildren();
+      empty.classList.toggle('hidden', notes.length > 0);
+      notes.forEach(note => {
+        const card = document.createElement('article');
+        card.className = `rounded-lg border p-5 ${String(note.id) === String(selectedNoteId) ? 'border-yellow-500 bg-yellow-500/5' : 'border-gray-700 bg-neutral-900'}`;
+        const header = document.createElement('div');
+        header.className = 'mb-3';
+        const title = document.createElement('h3');
+        title.className = 'font-bold text-yellow-400';
+        title.textContent = note.title;
+        header.append(title);
+        const content = document.createElement('p');
+        content.className = 'whitespace-pre-line text-sm text-gray-300';
+        content.textContent = note.content;
+        card.append(header, content);
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-pressed', String(String(note.id) === String(selectedNoteId)));
+        card.setAttribute('aria-label', `Selecionar anotação: ${note.title}`);
+        card.classList.add('cursor-pointer', 'transition-colors', 'hover:border-yellow-500/70');
+        card.addEventListener('click', () => selectNote(String(note.id) === String(selectedNoteId) ? null : note));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            selectNote(String(note.id) === String(selectedNoteId) ? null : note);
+          }
+        });
+        list.append(card);
+      });
+      document.getElementById('note-delete-selected').disabled = !selectedNoteId;
+    }
+
+    async function loadStudyHighlights() {
+      const list = document.getElementById('study-highlights-list');
+      const empty = document.getElementById('study-highlights-empty');
+      const message = document.getElementById('study-highlights-error');
+      list.replaceChildren();
+      empty.classList.add('hidden');
+      message.classList.add('hidden');
+      const { data, error } = await supabaseClient
+        .from('study_highlights')
+        .select('id,page_path,quote,reflection,created_at')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false });
+      if (error) {
+        message.textContent = `Não foi possível carregar os grifos. ${error.message}`;
+        message.classList.remove('hidden');
+        return;
+      }
+      const highlights = data || [];
+      empty.classList.toggle('hidden', highlights.length > 0);
+      highlights.forEach(highlight => {
+        const card = document.createElement('article');
+        card.className = 'space-y-3 rounded-lg border border-gray-700 bg-neutral-900 p-5';
+
+        const source = document.createElement('a');
+        const sourceUrl = new URL(highlight.page_path, window.location.origin);
+        source.href = sourceUrl.origin === window.location.origin ? sourceUrl.href : '#';
+        source.className = 'text-sm font-semibold text-yellow-400 underline';
+        const pageName = decodeURIComponent(sourceUrl.pathname.split('/').pop() || 'Página de estudo')
+          .replace(/\.html?$/i, '').replace(/[-_]/g, ' ');
+        source.textContent = `Abrir: ${pageName}`;
+
+        const quoteTitle = document.createElement('h3');
+        quoteTitle.className = 'text-xs font-bold uppercase tracking-wide text-gray-400';
+        quoteTitle.textContent = 'Trecho grifado';
+        const quote = document.createElement('blockquote');
+        quote.className = 'border-l-2 border-yellow-500 pl-3 text-sm italic leading-relaxed text-gray-200 whitespace-pre-line';
+        quote.textContent = `“${highlight.quote}”`;
+
+        const reflectionTitle = document.createElement('h3');
+        reflectionTitle.className = 'text-xs font-bold uppercase tracking-wide text-gray-400';
+        reflectionTitle.textContent = 'Reflexão';
+        const reflection = document.createElement('p');
+        reflection.className = 'whitespace-pre-line text-sm leading-relaxed text-gray-300';
+        reflection.textContent = highlight.reflection?.trim() || 'Nenhuma reflexão adicionada.';
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap gap-2';
+        const editButton = document.createElement('button');
+        editButton.type = 'button';
+        editButton.className = 'rounded border border-yellow-600 px-3 py-2 text-sm font-semibold text-yellow-400 hover:bg-yellow-500/10';
+        editButton.textContent = 'Editar reflexão';
+        const deleteButton = document.createElement('button');
+        deleteButton.type = 'button';
+        deleteButton.className = 'rounded border border-red-800 px-3 py-2 text-sm text-red-300 hover:bg-red-900/30';
+        deleteButton.textContent = 'Excluir grifo';
+        const editForm = document.createElement('form');
+        editForm.className = 'hidden w-full space-y-2';
+        const reflectionInput = document.createElement('textarea');
+        reflectionInput.maxLength = 2000;
+        reflectionInput.rows = 4;
+        reflectionInput.className = 'w-full rounded border border-gray-600 bg-black p-3 text-sm text-white';
+        reflectionInput.placeholder = 'Escreva uma reflexão sobre este trecho...';
+        reflectionInput.value = highlight.reflection || '';
+        const formActions = document.createElement('div');
+        formActions.className = 'flex gap-2';
+        const saveButton = document.createElement('button');
+        saveButton.type = 'submit';
+        saveButton.className = 'rounded bg-yellow-500 px-3 py-2 text-sm font-semibold text-black';
+        saveButton.textContent = 'Salvar reflexão';
+        const cancelButton = document.createElement('button');
+        cancelButton.type = 'button';
+        cancelButton.className = 'rounded border border-gray-600 px-3 py-2 text-sm';
+        cancelButton.textContent = 'Cancelar';
+        formActions.append(saveButton, cancelButton);
+        editForm.append(reflectionInput, formActions);
+        actions.append(editButton, deleteButton);
+        card.append(source, quoteTitle, quote, reflectionTitle, reflection, actions, editForm);
+
+        editButton.addEventListener('click', () => {
+          reflectionInput.value = highlight.reflection || '';
+          editForm.classList.remove('hidden');
+          editButton.classList.add('hidden');
+          reflectionInput.focus();
+        });
+        cancelButton.addEventListener('click', () => {
+          editForm.classList.add('hidden');
+          editButton.classList.remove('hidden');
+        });
+        editForm.addEventListener('submit', async event => {
+          event.preventDefault();
+          saveButton.disabled = true;
+          const updatedReflection = reflectionInput.value.trim();
+          const { error: updateError } = await supabaseClient
+            .from('study_highlights')
+            .update({ reflection: updatedReflection })
+            .eq('id', highlight.id)
+            .eq('user_id', currentUser.id);
+          saveButton.disabled = false;
+          if (updateError) {
+            showAppMessage(`Não foi possível atualizar a reflexão. ${updateError.message}`);
+            return;
+          }
+          highlight.reflection = updatedReflection;
+          reflection.textContent = updatedReflection || 'Nenhuma reflexão adicionada.';
+          editForm.classList.add('hidden');
+          editButton.classList.remove('hidden');
+          showAppMessage('Reflexão atualizada.', 'success');
+        });
+        deleteButton.addEventListener('click', async () => {
+          deleteButton.disabled = true;
+          const { error: deleteError } = await supabaseClient
+            .from('study_highlights')
+            .delete()
+            .eq('id', highlight.id)
+            .eq('user_id', currentUser.id);
+          deleteButton.disabled = false;
+          if (deleteError) {
+            showAppMessage(`Não foi possível excluir o grifo. ${deleteError.message}`);
+            return;
+          }
+          card.remove();
+          empty.classList.toggle('hidden', list.children.length > 0);
+          showAppMessage('Grifo excluído.', 'success');
+        });
+        list.append(card);
+      });
+    }
+
+    function selectNote(note) {
+      selectedNoteId = note?.id || null;
+      if (note) {
+        document.getElementById('note-title').value = note.title;
+        document.getElementById('note-content').value = note.content;
+        document.getElementById('note-save-button').textContent = 'Atualizar anotação selecionada';
+        document.getElementById('note-cancel-edit').classList.remove('hidden');
+      } else {
+        cancelNoteEdit();
+      }
+      document.getElementById('note-delete-selected').disabled = !selectedNoteId;
+      loadNotes();
+    }
+
+    function cancelNoteEdit() {
+      selectedNoteId = null;
+      document.getElementById('note-title').value = '';
+      document.getElementById('note-content').value = '';
+      document.getElementById('note-save-button').textContent = 'Salvar anotação';
+      document.getElementById('note-cancel-edit').classList.add('hidden');
+      document.getElementById('note-delete-selected').disabled = true;
+      loadNotes();
+    }
+
+    async function saveNote() {
+      const title = document.getElementById('note-title').value.trim();
+      const content = document.getElementById('note-content').value.trim();
+      const wasEditing = Boolean(selectedNoteId);
+      if (!title || !content) {
+        showAppMessage('Informe o título e o conteúdo da anotação.');
+        return;
+      }
+      const result = selectedNoteId
+        ? await supabaseClient.from('notes').update({ title, content }).eq('id', selectedNoteId).eq('user_id', currentUser.id)
+        : await supabaseClient.from('notes').insert([{ user_id: currentUser.id, title, content }]);
+      if (result.error) {
+        showAppMessage(`Não foi possível salvar a anotação. ${result.error.message}`);
+        return;
+      }
+      cancelNoteEdit();
+      showAppMessage(wasEditing ? 'Anotação atualizada.' : 'Anotação salva.', 'success');
+      await loadNotes();
+    }
+
+    async function deleteSelectedNote() {
+      if (!selectedNoteId) return;
+      const id = selectedNoteId;
+      const { error } = await supabaseClient.from('notes').delete().eq('id', id).eq('user_id', currentUser.id);
+      if (error) {
+        showAppMessage(`Não foi possível excluir a anotação. ${error.message}`);
+        return;
+      }
+      cancelNoteEdit();
+      showAppMessage('Anotação excluída.', 'success');
+      await loadNotes();
+    }
+
+    if (supabaseClient) {
+      supabaseClient.auth.onAuthStateChange((event, session) => {
+        if (session && ['SIGNED_IN', 'INITIAL_SESSION', 'PASSWORD_RECOVERY'].includes(event)) {
+          queueMicrotask(() => {
+            activateSession(session.user);
+            if (window.location.hash) {
+              window.history.replaceState({}, document.title, `${window.location.pathname}${window.location.search}`);
+            }
+          });
+        }
+      });
+    }
+
+    const aiLauncher = document.getElementById('eucaristia-launcher');
+    const aiWindow = document.getElementById('eucaristia-window');
+    const closeAi = () => { aiWindow.classList.add('hidden'); aiLauncher.setAttribute('aria-expanded', 'false'); };
+    aiLauncher.addEventListener('click', () => {
+      const opening = aiWindow.classList.contains('hidden');
+      aiWindow.classList.toggle('hidden', !opening);
+      aiLauncher.setAttribute('aria-expanded', String(opening));
+    });
+    document.getElementById('eucaristia-close').addEventListener('click', closeAi);
+    const passwordInput = document.getElementById('password');
+    const passwordToggle = document.getElementById('password-visibility-toggle');
+    passwordToggle.addEventListener('click', () => {
+      const showPassword = passwordInput.type === 'password';
+      passwordInput.type = showPassword ? 'text' : 'password';
+      passwordToggle.setAttribute('aria-pressed', String(showPassword));
+      passwordToggle.setAttribute('aria-label', showPassword ? 'Ocultar senha' : 'Mostrar senha');
+      passwordToggle.title = showPassword ? 'Ocultar senha' : 'Mostrar senha';
+      passwordToggle.querySelector('i').classList.toggle('fa-eye', !showPassword);
+      passwordToggle.querySelector('i').classList.toggle('fa-eye-slash', showPassword);
+    });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAi(); });
+    document.getElementById('schedule-list').addEventListener('change', updateScheduleCompletion);
+    document.getElementById('schedule-edit-form').addEventListener('submit', saveEditedScheduleItem);
+    checkSession();
+  </script>
+    <script src="search-target.js"></script>
+    <script src="../assets/js/theme.js"></script>
+<script src="image-credits.js"></script>
+    <script src="modo-estudo.js"></script>
+  <script src="profile-nav.js"></script>
+</body>
+</html>

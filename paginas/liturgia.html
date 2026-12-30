@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-br" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <script src="../assets/js/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Acompanhe a liturgia diária católica, atualizada pela Canção Nova com leituras da CNBB." />
+    <title>Liturgia Diária | O que é ser Católico?</title>
+    <link rel="icon" type="image/png" href="../imagens/logo2.png">
+    <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../theme.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="../header.css">
+    <link rel="stylesheet" href="brilho.css">
+    <style>
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+        }
+
+        .liturgia-conteudo {
+            padding: 2rem 0 3rem;
+        }
+
+        .liturgia-conteudo h1 {
+            color: var(--accent);
+            font-family: "Cormorant Garamond", Georgia, serif;
+        }
+
+        .liturgia-frame {
+            width: 100%;
+            min-height: 80vh;
+            border: 1px solid #444;
+            border-radius: 0.5rem;
+            background: var(--surface);
+        }
+
+        .fonte-liturgia a {
+            color: var(--accent);
+        }
+
+        @media (max-width: 1250px) {
+            .liturgia-frame {
+                min-height: 75vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+    <nav id="navbar">
+        <a href="index.html" aria-label="Voltar à página inicial">
+            <img src="../imagens/logo1.png" id="nav_logo" class="lg" alt="Logo OQCAT">
+        </a>
+
+        <ul id="nav_list">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
+            <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
+            <li class="nav-item"><a href="breviario.html">Breviário</a></li>
+            <li class="nav-item"><a href="rotina.html">ORDO VITAE</a></li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Comunidade</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li>
+                    <li><a href="em-desenvolvimento.html">Paróquia Santo Antônio de Lisboa</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Igreja</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="igreja.html">Fundada por Cristo</a></li>
+                    <li><a href="calendariolit.html">Calendário</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Sacramentos</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="batismo.html">Batismo</a></li>
+                    <li><a href="confissao.html">Confissão</a></li>
+                    <li><a href="comunhao.html">Eucaristia</a></li>
+                    <li><a href="crisma.html">Crisma</a></li>
+                    <li><a href="sacraordem.html">Ordem</a></li>
+                    <li><a href="sacramatri.html">Matrimônio</a></li>
+                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li>
+
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Santidade</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="santidade.html">Santos</a></li>
+                    <li><a href="em-desenvolvimento.html">Beatos</a></li>
+                    <li><a href="em-desenvolvimento.html">Veneráveis</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Orações</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="terco.html">Terços</a></li>
+                    <li><a href="em-desenvolvimento.html">Novenas</a></li>
+                    <li><a href="em-desenvolvimento.html">Orações próprias</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Veja Mais</button>
+                    <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="confissao.html#exame-de-consciencia">Exame de Consciência</a></li>
+                    <li class="nav-item"><a href="patristica.html">Patrística</a></li>
+                    <li class="nav-item active"><a href="liturgia.html" aria-current="page" >Liturgia Diária</a></li>
+                    <li class="nav-item"><a href="paroquias.html">Paróquias Próximas</a></li>
+                <li class="nav-item has-dropdown">
+                    <div class="nav-link">
+                        <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Apologias</button>
+                        <button class="dropdown-btn" aria-label="Abrir menu Apologias">
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li><a href="divindadeDeJesus.html">Jesus é Deus?</a></li>
+                    </ul>
+                </li>
+                </ul>
+            </li>
+        </ul>
+
+        <button id="mobile_btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="search.html" style="text-decoration: none;" class="input-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <button id="theme-toggle" class="theme-toggle" type="button" data-mode="dark" aria-label="Tema escuro (clique para alternar para claro)" title="Tema escuro (clique para alternar para claro)">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+        <a href="perfil.html" class="nav-perfil" aria-label="Meu perfil" title="Meu perfil"><i class="fa-solid fa-user"></i></a>
+    </nav>
+
+    <div id="mobile_menu">
+        <ul id="mobile_nav_list">
+            <li class="nav-item"><a href="index.html">Início</a></li>
+            <li class="nav-item"><a href="biblia.html">Bíblia</a></li>
+            <li class="nav-item"><a href="https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html">Catecismo</a></li>
+            <li class="nav-item"><a href="breviario.html">Breviário</a></li>
+            <li class="nav-item"><a href="rotina.html">ORDO VITAE</a></li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Comunidade</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="https://arquidiocesesjrp.org.br/">Arquidiocese de Rio Preto</a></li><hr style="color: var(--fg);">
+                    <li><a href="em-desenvolvimento.html">Paróquia Santo Antônio de Lisboa</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Igreja</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="igreja.html">Fundada por Cristo</a></li>
+                    <li><a href="calendariolit.html">Calendário</a></li>
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Sacramentos</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="batismo.html">Batismo</a></li><hr style="color: var(--fg);">
+                    <li><a href="confissao.html">Confissão</a></li><hr style="color: var(--fg);">
+                    <li><a href="comunhao.html">Eucaristia</a></li><hr style="color: var(--fg);">
+                    <li><a href="crisma.html">Crisma</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacraordem.html">Ordem</a></li><hr style="color: var(--fg);">
+                    <li><a href="sacramatri.html">Matrimônio</a></li><hr style="color: var(--fg);">
+                    <li><a href="extremauncao.html">Unção dos Enfermos</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+            <li class="nav-item"><a href="vocacoes.html">Vocações</a></li>
+
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Santidade</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="santidade.html">Santos</a></li><hr style="color: var(--fg);">
+                    <li><a href="em-desenvolvimento.html">Beatos</a></li><hr style="color: var(--fg);">
+                    <li><a href="em-desenvolvimento.html">Veneráveis</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Orações</button>
+                    <button class="dropdown-btn">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="terco.html">Terços</a></li><hr style="color: var(--fg);">
+                    <li><a href="em-desenvolvimento.html">Novenas</a></li><hr style="color: var(--fg);">
+                    <li><a href="em-desenvolvimento.html">Orações próprias</a></li><hr style="color: var(--fg);">
+                </ul>
+            </li>
+            <li class="nav-item has-dropdown">
+                <div class="nav-link">
+                    <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Veja Mais</button>
+                    <button class="dropdown-btn" aria-label="Abrir menu Veja Mais">
+                        <i class="fa-solid fa-caret-down"></i>
+                    </button>
+                </div>
+                <ul class="dropdown-menu">
+                    <li><a href="confissao.html#exame-de-consciencia">Exame de Consciência</a></li>
+                    <li><a href="patristica.html">Patrística</a></li>
+                    <li class="nav-item active"><a href="liturgia.html" aria-current="page">Liturgia Diária</a></li>
+                    <li class="nav-item"><a href="paroquias.html">Paróquias Próximas</a></li>
+                <li class="nav-item has-dropdown">
+                    <div class="nav-link">
+                        <button type="button" class="dropdown-label" aria-haspopup="true" aria-expanded="false">Apologias</button>
+                        <button class="dropdown-btn" aria-label="Abrir menu Apologias">
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                    </div>
+                    <ul class="dropdown-menu">
+                        <li><a href="divindadeDeJesus.html">Jesus é Deus?</a></li>
+                    </ul>
+                </li>
+                </ul>
+            </li>
+        </ul>
+
+    </div>
+</header>
+    </div>
+
+    <main class="container liturgia-conteudo">
+        <h1 class="text-center mb-3">Liturgia Diária</h1>
+        <p class="text-center mb-4">
+            Acompanhe as leituras e o Evangelho da liturgia católica de hoje.
+        </p>
+        <iframe
+            class="liturgia-frame"
+            src="https://liturgia.cancaonova.com/pb/"
+            title="Liturgia diária da Canção Nova"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <p class="fonte-liturgia mt-3">
+            Fonte: <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">Liturgia Diária da Canção Nova</a>.
+            A página de origem identifica a Conferência Nacional dos Bispos do Brasil (CNBB).
+            Se o conteúdo não carregar, <a href="https://liturgia.cancaonova.com/pb/" target="_blank" rel="noopener noreferrer">acesse a liturgia diretamente no site da Canção Nova</a>.
+        </p>
+    </main>
+
+    <script src="../js5.js"></script>
+    <script>
+        const mobileButton = document.getElementById("mobile_btn");
+        const mobileMenu = document.getElementById("mobile_menu");
+
+        mobileButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+        });
+    </script>
+    <script src="../assets/js/theme.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="auth-client.js"></script>
+    <script src="modo-estudo.js"></script>
+<script src="image-credits.js"></script>
+<script src="../dropdowns.js"></script>
+  <script src="profile-nav.js"></script>
+</body>
+</html>

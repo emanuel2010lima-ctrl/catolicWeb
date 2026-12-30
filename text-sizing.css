@@ -1,0 +1,28 @@
+body p,
+body li,
+body a:not(:where(.input-icon)),
+body button:not(:where(.theme-toggle, .icon-button, #mobile_btn, .dropdown-btn)),
+body label,
+body input,
+body select,
+body textarea,
+body small,
+body span:not(.cover-title):not(.cover-series):not(.cover-ornament):not(.cover-author):not(.cover-bottom):not(.spine-title),
+body strong,
+body em,
+body b,
+body blockquote,
+body summary,
+body dt,
+body dd {
+  font-size: calc(1em + 3px) !important;
+}
+
+body :is(p, li, a, button, label, input, select, textarea, small, span, strong, em, b, blockquote, summary, dt, dd)
+  :is(p, li, a, button, label, input, select, textarea, small, span:not(.cover-title):not(.cover-series):not(.cover-ornament):not(.cover-author):not(.cover-bottom):not(.spine-title), strong, em, b, blockquote, summary, dt, dd) {
+  font-size: inherit !important;
+}
+
+body :is(h1, h2, h3, h4, h5, h6) :is(p, li, a, button, label, input, select, textarea, small, span, strong, em, b, blockquote, summary, dt, dd) {
+  font-size: inherit !important;
+}

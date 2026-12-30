@@ -1,0 +1,135 @@
+﻿/* Faixa luminosa decorativa das páginas de conteúdo */
+body::after {
+    content: "";
+    position: fixed;
+    z-index: 9;
+    inset: 0 auto 0 0;
+    width: 24vw;
+    min-width: 150px;
+    max-width: 320px;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.03) 25%, rgba(255, 255, 255, 0.22) 43%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0.22) 57%, rgba(255, 255, 255, 0.03) 75%, transparent 100%);
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.4));
+    transform: translateX(-120vw) skewX(-18deg);
+    animation: content-page-shine 8s cubic-bezier(.65, 0, .35, 1) 1 both;
+}
+
+.feature-card {
+    isolation: isolate;
+    background-color: var(--surface);
+    transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
+}
+
+.feature-card-church,
+.feature-card-baptism {
+    height: auto;
+    min-height: 250px;
+}
+
+/* No index, os cards precisam cobrir a imagem e manter o fundo opaco ao subir. */
+.home-page .feature-card:hover,
+.home-page .feature-card:focus-within,
+.home-page .feature-card:active {
+    z-index: 4;
+}
+
+.home-page .home-banner {
+    background-color: #000;
+    background-blend-mode: normal;
+    filter: none;
+}
+
+.home-page .home-banner > div {
+    background-color: transparent !important;
+    background-image: none !important;
+    text-shadow: none;
+}
+
+.bgs {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    transition: transform 350ms cubic-bezier(.2, .75, .25, 1), box-shadow 350ms ease;
+}
+
+.feature-card::before,
+.bgs::before {
+    content: "";
+    position: absolute;
+    z-index: 3;
+    top: -45%;
+    bottom: -45%;
+    left: 0;
+    width: 38%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(218, 165, 32, .08) 30%, rgba(255, 248, 220, .72) 50%, rgba(218, 165, 32, .16) 70%, transparent);
+    transform: translateX(-150%) skewX(-20deg);
+}
+
+.feature-card:hover,
+.feature-card:focus-within,
+.feature-card:active {
+    transform: translateY(-6px);
+    z-index: 2;
+    box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2) !important;
+}
+
+.bgs:hover,
+.bgs:focus-within,
+.bgs:active {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(218, 165, 32, .28), 0 0 14px rgba(218, 165, 32, .2);
+}
+
+.feature-card:hover::before,
+.feature-card:focus-within::before,
+.feature-card:active::before,
+.bgs:hover::before,
+.bgs:focus-within::before,
+.bgs:active::before {
+    animation: feature-card-reflection 1.15s cubic-bezier(.65, 0, .35, 1) both;
+}
+
+@keyframes feature-card-reflection {
+    to { transform: translateX(360%) skewX(-20deg); }
+}
+
+@keyframes content-page-shine {
+    0% {
+        transform: translateX(-120vw) skewX(-18deg);
+        opacity: 1;
+    }
+    28% {
+        transform: translateX(120vw) skewX(-18deg);
+        opacity: 1;
+    }
+    29%, 100% {
+        transform: translateX(120vw) skewX(-18deg);
+        opacity: 0;
+    }
+}
+
+[data-theme="light"] body::after {
+    opacity: 0.95;
+    background: linear-gradient(100deg, transparent 0%, rgba(138, 109, 0, 0.04) 25%, rgba(218, 165, 32, 0.3) 43%, rgba(255, 215, 0, 0.92) 50%, rgba(218, 165, 32, 0.34) 57%, rgba(138, 109, 0, 0.05) 75%, transparent 100%);
+    filter: drop-shadow(0 0 22px rgba(184, 134, 11, 0.5));
+}
+
+[data-theme="light"] .feature-card::before,
+[data-theme="light"] .bgs::before {
+    opacity: 1;
+    background: linear-gradient(100deg, transparent, rgba(138, 109, 0, .22) 30%, rgba(255, 215, 0, .86) 50%, rgba(184, 134, 11, .38) 70%, transparent);
+}
+
+[data-theme="light"] .feature-card:hover,
+[data-theme="light"] .feature-card:focus-within,
+[data-theme="light"] .feature-card:active {
+    box-shadow: 0 12px 28px rgba(138, 109, 0, .34), 0 0 0 1px rgba(138, 109, 0, .46), 0 0 18px rgba(184, 134, 11, .34) !important;
+}
+
+[data-theme="light"] .bgs:hover,
+[data-theme="light"] .bgs:focus-within,
+[data-theme="light"] .bgs:active {
+    box-shadow: 0 12px 28px rgba(138, 109, 0, .34), 0 0 0 1px rgba(138, 109, 0, .46), 0 0 18px rgba(184, 134, 11, .34);
+}
+

@@ -1,0 +1,201 @@
+{
+  "source": {
+    "title": "The Collection of Catholic Prayers API",
+    "repository": "https://github.com/erickouassi/The-Collection-of-Catholic-Prayers-Api",
+    "endpoint": "https://the-collection-of-catholic-prayers-api.vercel.app/v1/basic_prayers",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2022 Eric Kouassi",
+    "translation": "Traduções livres para pt-BR preparadas para este projeto a partir dos textos em inglês da fonte."
+  },
+  "prayers": [
+    {
+      "id": "pai-nosso",
+      "sourceId": "1",
+      "title": "Pai-Nosso",
+      "category": "Orações básicas",
+      "content": "Pai nosso que estais nos céus,\nsantificado seja o vosso nome;\nvenha a nós o vosso Reino;\nseja feita a vossa vontade,\nassim na terra como no céu.\nO pão nosso de cada dia nos dai hoje;\nperdoai-nos as nossas ofensas,\nassim como nós perdoamos a quem nos tem ofendido;\ne não nos deixeis cair em tentação,\nmas livrai-nos do mal.\n\nAmém."
+    },
+    {
+      "id": "ave-maria",
+      "sourceId": "2",
+      "title": "Ave-Maria",
+      "category": "Orações marianas",
+      "content": "Ave, Maria, cheia de graça,\no Senhor é convosco.\nBendita sois vós entre as mulheres\ne bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus,\nrogai por nós, pecadores,\nagora e na hora de nossa morte.\n\nAmém."
+    },
+    {
+      "id": "sinal-da-cruz",
+      "sourceId": "3",
+      "title": "Sinal da Cruz",
+      "category": "Orações básicas",
+      "content": "Em nome do Pai,\ne do Filho,\ne do Espírito Santo.\n\nAmém."
+    },
+    {
+      "id": "gloria-ao-pai",
+      "sourceId": "4",
+      "title": "Glória ao Pai",
+      "category": "Orações básicas",
+      "content": "Glória ao Pai,\nao Filho\ne ao Espírito Santo.\nAssim como era no princípio,\nagora e sempre,\npor todos os séculos dos séculos.\n\nAmém."
+    },
+    {
+      "id": "anjo-da-guarda",
+      "sourceId": "5",
+      "title": "Oração ao Anjo da Guarda",
+      "category": "Orações diárias",
+      "content": "Santo Anjo do Senhor,\nmeu zeloso guardador,\nse a ti me confiou a piedade divina,\nsempre me rege, guarda,\ngoverna e ilumina.\n\nAmém."
+    },
+    {
+      "id": "oferecimento-da-manha",
+      "sourceId": "6",
+      "title": "Oferecimento da Manhã",
+      "category": "Orações diárias",
+      "content": "Ó Jesus, pelo Coração Imaculado de Maria,\nofereço-vos minhas orações, obras, alegrias e sofrimentos deste dia,\npor todas as intenções do vosso Sagrado Coração,\nem união com o Santo Sacrifício da Missa celebrado em todo o mundo,\npela salvação das almas, pela reparação dos pecados,\npela união de todos os cristãos\ne, em particular, pelas intenções do Santo Padre neste mês.\n\nAmém."
+    },
+    {
+      "id": "credo-niceno",
+      "sourceId": "7",
+      "title": "Credo Niceno",
+      "category": "Profissão de fé",
+      "content": "Creio em um só Deus,\nPai todo-poderoso,\ncriador do céu e da terra,\nde todas as coisas visíveis e invisíveis.\n\nCreio em um só Senhor, Jesus Cristo,\nFilho unigênito de Deus,\nnascido do Pai antes de todos os séculos.\nDeus de Deus, Luz da Luz,\nDeus verdadeiro de Deus verdadeiro,\ngerado, não criado, consubstancial ao Pai;\npor ele todas as coisas foram feitas.\nE por nós, homens, e para nossa salvação,\ndesceu dos céus:\ne se encarnou pelo Espírito Santo,\nno seio da Virgem Maria,\ne se fez homem.\nTambém por nós foi crucificado\nsob Pôncio Pilatos;\npadeceu e foi sepultado.\nRessuscitou ao terceiro dia,\nconforme as Escrituras,\ne subiu aos céus,\nonde está sentado à direita do Pai.\nE de novo há de vir, em sua glória,\npara julgar os vivos e os mortos;\ne o seu Reino não terá fim.\n\nCreio no Espírito Santo,\nSenhor que dá a vida,\ne procede do Pai e do Filho;\ne com o Pai e o Filho é adorado e glorificado:\ne falou pelos profetas.\n\nCreio na Igreja,\nuna, santa, católica e apostólica.\nProfesso um só batismo\npara remissão dos pecados.\nE espero a ressurreição dos mortos\ne a vida do mundo que há de vir.\n\nAmém."
+    },
+    {
+      "id": "gloria",
+      "sourceId": "8",
+      "title": "Glória",
+      "category": "Orações litúrgicas",
+      "content": "Glória a Deus nas alturas,\ne paz na terra aos homens por ele amados.\nSenhor Deus, Rei dos céus,\nDeus Pai todo-poderoso:\nnós vos louvamos,\nnós vos bendizemos,\nnós vos adoramos,\nnós vos glorificamos,\nnós vos damos graças\npor vossa imensa glória.\n\nSenhor Jesus Cristo, Filho unigênito,\nSenhor Deus, Cordeiro de Deus,\nFilho de Deus Pai.\nVós que tirais o pecado do mundo,\ntende piedade de nós.\nVós que tirais o pecado do mundo,\nacolhei a nossa súplica.\nVós que estais à direita do Pai,\ntende piedade de nós.\n\nSó vós sois o Santo,\nsó vós, o Senhor,\nsó vós, o Altíssimo, Jesus Cristo,\ncom o Espírito Santo,\nna glória de Deus Pai.\n\nAmém."
+    },
+    {
+      "id": "credo-apostolos",
+      "sourceId": "9",
+      "title": "Credo dos Apóstolos",
+      "category": "Profissão de fé",
+      "content": "Creio em Deus Pai todo-poderoso,\ncriador do céu e da terra.\nE em Jesus Cristo, seu único Filho, nosso Senhor,\nque foi concebido pelo poder do Espírito Santo;\nnasceu da Virgem Maria,\npadeceu sob Pôncio Pilatos,\nfoi crucificado, morto e sepultado;\ndesceu à mansão dos mortos;\nressuscitou ao terceiro dia;\nsubiu aos céus,\nestá sentado à direita de Deus Pai todo-poderoso,\nde onde há de vir a julgar os vivos e os mortos.\n\nCreio no Espírito Santo,\nna santa Igreja Católica,\nna comunhão dos santos,\nna remissão dos pecados,\nna ressurreição da carne\ne na vida eterna.\n\nAmém."
+    },
+    {
+      "id": "ato-contricao-tradicional",
+      "sourceId": "10",
+      "title": "Ato de Contrição (tradicional)",
+      "category": "Orações penitenciais",
+      "content": "Meu Deus, arrependo-me de todo o coração de vos ter ofendido. Detesto todos os meus pecados, porque temo os vossos justos castigos, mas sobretudo porque eles vos ofendem, meu Deus, que sois todo bom e digno de todo o meu amor. Com o auxílio da vossa graça, proponho firmemente não mais pecar e evitar as ocasiões próximas de pecado.\n\nAmém."
+    },
+    {
+      "id": "ato-contricao-penitencia",
+      "sourceId": "11",
+      "title": "Ato de Contrição (forma de penitência)",
+      "category": "Orações penitenciais",
+      "content": "Meu Deus, arrependo-me de todo o coração dos meus pecados.\nAo escolher fazer o mal e deixar de fazer o bem,\npequei contra vós, a quem devo amar acima de todas as coisas.\nCom a vossa ajuda, pretendo fazer penitência,\nnão voltar a pecar\ne evitar tudo o que me leva ao pecado.\nNosso Salvador Jesus Cristo sofreu e morreu por nós.\nEm seu nome, meu Deus, tende misericórdia de mim.\n\nAmém."
+    },
+    {
+      "id": "ato-contricao-breve",
+      "sourceId": "12",
+      "title": "Ato de Contrição (breve)",
+      "category": "Orações penitenciais",
+      "content": "Senhor Jesus, Filho de Deus,\ntende piedade de mim, pecador.\n\nAmém."
+    },
+    {
+      "id": "ato-fe",
+      "sourceId": "13",
+      "title": "Ato de Fé",
+      "category": "Orações de virtude",
+      "content": "Meu Deus, creio firmemente que sois um só Deus em três Pessoas divinas: Pai, Filho e Espírito Santo. Creio que vosso Filho divino se fez homem e morreu por nossos pecados e que há de vir para julgar os vivos e os mortos. Creio em todas as verdades que a santa Igreja Católica ensina, porque vós as revelastes, sendo a verdade e a sabedoria eternas, incapaz de enganar ou ser enganado. Nesta fé quero viver e morrer.\n\nAmém."
+    },
+    {
+      "id": "ato-esperanca",
+      "sourceId": "14",
+      "title": "Ato de Esperança",
+      "category": "Orações de virtude",
+      "content": "Senhor Deus, espero, por vossa graça, o perdão de todos os meus pecados e, depois desta vida, alcançar a felicidade eterna, porque assim prometestes: vós, que sois infinitamente poderoso, fiel, bondoso e misericordioso. Nesta esperança quero viver e morrer.\n\nAmém."
+    },
+    {
+      "id": "ato-caridade",
+      "sourceId": "15",
+      "title": "Ato de Caridade",
+      "category": "Orações de virtude",
+      "content": "Senhor Deus, amo-vos acima de todas as coisas e amo o meu próximo por amor a vós, porque sois o bem supremo, infinito e perfeito, digno de todo o meu amor. Neste amor quero viver e morrer.\n\nAmém."
+    },
+    {
+      "id": "angelus",
+      "sourceId": "16",
+      "title": "Angelus",
+      "category": "Orações marianas",
+      "content": "V. O Anjo do Senhor anunciou a Maria.\nR. E ela concebeu do Espírito Santo.\n\nAve-Maria...\n\nV. Eis aqui a serva do Senhor.\nR. Faça-se em mim segundo a vossa palavra.\n\nAve-Maria...\n\nV. E o Verbo se fez carne.\nR. E habitou entre nós.\n\nAve-Maria...\n\nV. Rogai por nós, santa Mãe de Deus.\nR. Para que sejamos dignos das promessas de Cristo.\n\nOremos.\nInfundi, Senhor, como vos pedimos, a vossa graça em nossos corações, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Jesus Cristo, vosso Filho, cheguemos, por sua Paixão e Cruz, à glória da ressurreição. Pelo mesmo Cristo, nosso Senhor.\n\nAmém."
+    },
+    {
+      "id": "alma-cristo",
+      "sourceId": "17",
+      "title": "Alma de Cristo",
+      "category": "Orações eucarísticas",
+      "content": "Alma de Cristo, santificai-me.\nCorpo de Cristo, salvai-me.\nSangue de Cristo, preenchei-me.\nÁgua do lado de Cristo, purificai-me.\nPaixão de Cristo, confortai-me.\nÓ bom Jesus, ouvi-me.\nDentro de vossas chagas, escondei-me.\nNão permitais que eu me separe de vós.\nDo inimigo maligno, defendei-me.\nNa hora da minha morte, chamai-me.\nE mandai-me ir para vós,\npara que, com os vossos santos, eu vos louve\npor todos os séculos dos séculos.\n\nAmém."
+    },
+    {
+      "id": "louvores-divinos",
+      "sourceId": "18",
+      "title": "Louvores Divinos",
+      "category": "Orações de louvor",
+      "content": "Bendito seja Deus.\nBendito seja o seu santo Nome.\nBendito seja Jesus Cristo, verdadeiro Deus e verdadeiro homem.\nBendito seja o nome de Jesus.\nBendito seja o seu Sacratíssimo Coração.\nBendito seja o seu preciosíssimo Sangue.\nBendito seja Jesus no Santíssimo Sacramento do altar.\nBendito seja o Espírito Santo Paráclito.\nBendita seja a grande Mãe de Deus, Maria Santíssima.\nBendita seja a sua santa e imaculada Conceição.\nBendita seja a sua gloriosa Assunção.\nBendito seja o nome de Maria, Virgem e Mãe.\nBendito seja São José, seu castíssimo esposo.\nBendito seja Deus em seus anjos e em seus santos.\n\nAmém."
+    },
+    {
+      "id": "salve-rainha",
+      "sourceId": "19",
+      "title": "Salve-Rainha",
+      "category": "Orações marianas",
+      "content": "Salve, Rainha, Mãe de misericórdia,\nvida, doçura e esperança nossa, salve!\nA vós bradamos,\nos degredados filhos de Eva.\nA vós suspiramos, gemendo e chorando\nneste vale de lágrimas.\nEia, pois, advogada nossa,\nesses vossos olhos misericordiosos a nós volvei.\nE depois deste desterro,\nmostrai-nos Jesus,\nbendito fruto do vosso ventre.\nÓ clemente, ó piedosa,\nó doce sempre Virgem Maria.\n\nAmém."
+    },
+    {
+      "id": "lembrai-vos",
+      "sourceId": "20",
+      "title": "Lembrai-vos",
+      "category": "Orações marianas",
+      "content": "Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que recorreram à vossa proteção, imploraram a vossa assistência ou reclamaram o vosso socorro fosse por vós desamparado.\n\nAnimado eu, pois, de igual confiança, a vós, Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés.\n\nNão desprezeis as minhas súplicas, ó Mãe do Verbo encarnado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo.\n\nAmém."
+    },
+    {
+      "id": "o-sagrado-banquete",
+      "sourceId": "21",
+      "title": "Ó Sagrado Banquete",
+      "category": "Orações eucarísticas",
+      "content": "Ó sagrado banquete,\nno qual Cristo é recebido,\na memória de sua Paixão é renovada,\na alma se enche de graça\ne nos é dado o penhor da glória futura.\n\nAmém."
+    },
+    {
+      "id": "tao-sublime-sacramento",
+      "sourceId": "22",
+      "title": "Tão Sublime Sacramento",
+      "category": "Orações eucarísticas",
+      "content": "Prostrados, adoremos,\no Sacramento que veneramos;\na antiga Lei cede lugar ao novo rito,\ne a fé supre o que os sentidos não alcançam.\nAo Pai e ao Filho, louvor,\ncom o Espírito Santo que deles procede.\nSejam dadas honra, glória e bênção,\npoder e majestade para sempre.\n\nV. Do céu lhes destes o Pão.\nR. Que contém todo sabor.\n\nOremos.\nÓ Deus, que neste admirável Sacramento nos deixastes o memorial da vossa Paixão, concedei-nos venerar os sagrados mistérios do vosso Corpo e Sangue, para experimentarmos sempre os frutos da vossa redenção. Vós que viveis e reinais pelos séculos dos séculos.\n\nAmém."
+    },
+    {
+      "id": "jaculatoria-fatima",
+      "sourceId": "23",
+      "title": "Jaculatória de Fátima",
+      "category": "Orações marianas",
+      "content": "Ó meu Jesus, perdoai-nos,\nlivrai-nos do fogo do inferno,\nconduzi as almas todas para o Céu,\nprincipalmente as que mais precisarem da vossa misericórdia.\n\nAmém."
+    },
+    {
+      "id": "oracao-vocacoes",
+      "sourceId": "24",
+      "title": "Oração pelas Vocações",
+      "category": "Orações vocacionais",
+      "content": "Senhor, fazei-me conhecer claramente\na missão que me chamais a cumprir nesta vida.\nConcedei-me toda a graça de que preciso\npara responder ao vosso chamado\ncom coragem, amor\ne fidelidade duradoura à vossa vontade.\n\nAmém."
+    },
+    {
+      "id": "oracao-manha",
+      "sourceId": "25",
+      "title": "Oração da Manhã",
+      "category": "Orações diárias",
+      "content": "Deus, nosso Pai, ofereço-vos este dia,\ntudo o que penso, faço e digo.\nUno esta oferta àquela que Jesus Cristo, vosso Filho,\nrealizou na terra.\n\nAmém."
+    },
+    {
+      "id": "oracao-noite",
+      "sourceId": "26",
+      "title": "Oração da Noite",
+      "category": "Orações diárias",
+      "content": "Deus, nosso Pai, este dia terminou.\nPedimos a vós e a Jesus Cristo, vosso Filho,\nque, com o Espírito Santo,\nnos guardeis durante o sono\ne abençoeis o nosso descanso.\n\nAmém."
+    },
+    {
+      "id": "oracao-tarde",
+      "sourceId": "27",
+      "title": "Oração da Tarde",
+      "category": "Orações diárias",
+      "content": "Deus gloriosíssimo,\nno meio deste dia, faço uma pausa\npara vos encontrar neste momento de oração.\n\nPeço perdão pelas vezes em que deixei de amar hoje:\npor meu orgulho, inveja, gula, ganância,\nluxúria, preguiça e ira.\n\nMais uma vez, consagro-vos este dia.\nPeço humildade, bondade, temperança,\ncaridade, castidade, diligência e paciência.\n\nSenhor, ajudai-me a ouvir a vossa voz suave\ne a confiar na vossa orientação e graça.\n\nMinha vida é vossa, querido Senhor.\nMinha vida é vossa.\n\nQue eu nada retenha de vós.\nAjudai-me a cumprir meus deveres de hoje\nem conformidade com a vossa perfeita vontade.\n\nEu vos amo, Senhor.\nAmo-vos de todo o coração.\nAjudai-me a amar-vos e a amar os outros\ncom todas as minhas forças.\n\nAmém."
+    }
+  ]
+}

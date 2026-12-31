@@ -1,7 +1,7 @@
 const sitePages = [
     "batismo.html", "biblia.html", "breviario.html", "calendariolit.html",
     "comunhao.html", "confissao.html", "crisma.html", "extremauncao.html",
-    "igreja.html", "index.html", "matrimonio.html", "patristica.html",
+    "igreja.html", "index.html", "meditacao.html", "matrimonio.html", "patristica.html",
     "sacramatri.html", "sacraordem.html", "santidade.html", "vocacoes.html",
     "perfil.html", "rotina.html"
 ];

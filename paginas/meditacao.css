@@ -171,11 +171,20 @@
 .method-steps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "preparation affections"
+    "consideration resolutions"
+    "conclusion conclusion";
   gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+.method-step:nth-child(1) { grid-area: preparation; }
+.method-step:nth-child(2) { grid-area: consideration; }
+.method-step:nth-child(3) { grid-area: affections; }
+.method-step:nth-child(4) { grid-area: resolutions; }
+.method-step:nth-child(5) { grid-area: conclusion; }
 .method-step {
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr);
@@ -185,7 +194,6 @@
   border: 1px solid var(--border);
   border-radius: 16px;
 }
-.method-step:last-child { grid-column: 1 / -1; }
 .step-number {
   display: grid;
   width: 36px;
@@ -732,8 +740,15 @@
 }
 
 @media (max-width: 900px) {
-  .method-steps { grid-template-columns: 1fr; }
-  .method-step:last-child { grid-column: auto; }
+  .method-steps {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "preparation"
+      "consideration"
+      "affections"
+      "resolutions"
+      "conclusion";
+  }
 }
 
 @media (max-width: 680px) {

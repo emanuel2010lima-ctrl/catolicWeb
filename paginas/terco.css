@@ -45,15 +45,33 @@
   border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
   border-radius: 50%;
 }
-.hero-mark-img {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border-radius: 50%;
-  display: none;
+.rosary-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../imagens/terco-rosario-fundo.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.16;
+  pointer-events: none;
 }
-[data-theme="light"] .hero-mark-claro { display: block; }
-[data-theme="dark"] .hero-mark-escuro { display: block; }
+
+.hero-attribution {
+  max-width: 100%;
+  margin: 14px 0 0;
+  padding: 4px 9px;
+  color: var(--fg-muted);
+  font-size: 10px;
+  line-height: 1.55;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border-radius: 999px;
+}
+
+.hero-attribution a {
+  color: var(--accent-strong);
+}
 
 .eyebrow,
 .section-kicker {

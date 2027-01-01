@@ -287,12 +287,19 @@
         </div>
 
         <div class="guide-setup" id="guide-setup">
+          <div class="language-mode">
+            <span>Idioma das orações e leituras</span>
+            <div class="language-switch" role="group" aria-label="Idioma das orações e leituras">
+              <button type="button" data-language="pt" aria-pressed="true">Português</button>
+              <button type="button" data-language="la" aria-pressed="false">Latim</button>
+            </div>
+          </div>
           <label for="mystery-select">Mistérios para este terço</label>
           <select id="mystery-select" class="mystery-select">
-            <option value="gozosos">Mistérios Gozosos</option>
-            <option value="luminosos">Mistérios Luminosos</option>
-            <option value="dolorosos">Mistérios Dolorosos</option>
-            <option value="gloriosos">Mistérios Gloriosos</option>
+            <option value="gozosos" data-pt="Mistérios Gozosos" data-la="Mysteria Gaudiosa">Mistérios Gozosos</option>
+            <option value="luminosos" data-pt="Mistérios Luminosos" data-la="Mysteria Luminosa">Mistérios Luminosos</option>
+            <option value="dolorosos" data-pt="Mistérios Dolorosos" data-la="Mysteria Dolorosa">Mistérios Dolorosos</option>
+            <option value="gloriosos" data-pt="Mistérios Gloriosos" data-la="Mysteria Gloriosa">Mistérios Gloriosos</option>
           </select>
           <label class="optional-invocation"><input id="include-invocation" type="checkbox"> <span>Acrescentar a invocação de Fátima ao fim de cada dezena</span></label>
           <label class="optional-invocation"><input id="include-clause" type="checkbox"> <span>Inserir a cláusula meditativa após “Jesus” nas dez Ave-Marias</span></label>
@@ -356,10 +363,17 @@
           </div>
         </div>
         <div class="mystery-tabs" role="tablist" aria-label="Grupos de mistérios">
-          <button type="button" role="tab" id="tab-gozosos" aria-controls="mystery-list" data-group="gozosos">Gozosos</button>
-          <button type="button" role="tab" id="tab-luminosos" aria-controls="mystery-list" data-group="luminosos">Luminosos</button>
-          <button type="button" role="tab" id="tab-dolorosos" aria-controls="mystery-list" data-group="dolorosos">Dolorosos</button>
-          <button type="button" role="tab" id="tab-gloriosos" aria-controls="mystery-list" data-group="gloriosos">Gloriosos</button>
+          <button type="button" role="tab" id="tab-gozosos" aria-controls="mystery-list" data-group="gozosos" data-pt="Gozosos" data-la="Mysteria Gaudiosa">Gozosos</button>
+          <button type="button" role="tab" id="tab-luminosos" aria-controls="mystery-list" data-group="luminosos" data-pt="Luminosos" data-la="Mysteria Luminosa">Luminosos</button>
+          <button type="button" role="tab" id="tab-dolorosos" aria-controls="mystery-list" data-group="dolorosos" data-pt="Dolorosos" data-la="Mysteria Dolorosa">Dolorosos</button>
+          <button type="button" role="tab" id="tab-gloriosos" aria-controls="mystery-list" data-group="gloriosos" data-pt="Gloriosos" data-la="Mysteria Gloriosa">Gloriosos</button>
+        </div>
+        <div class="language-mode language-mode-mysteries">
+          <span>Idioma das orações e leituras</span>
+          <div class="language-switch" role="group" aria-label="Idioma das orações e leituras">
+            <button type="button" data-language="pt" aria-pressed="true">Português</button>
+            <button type="button" data-language="la" aria-pressed="false">Latim</button>
+          </div>
         </div>
         <div class="mystery-day" id="mystery-day"></div>
         <div class="mystery-list" id="mystery-list" role="tabpanel" aria-labelledby="tab-gozosos"></div>
@@ -367,11 +381,11 @@
 
       <section class="closing-prayer bgs" aria-labelledby="closing-heading">
         <span class="closing-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
-        <div><span class="section-kicker">Ao final do terço</span><h2 id="closing-heading">Salve-Rainha</h2><p>Salve Rainha, Mãe de Misericórdia, vida, doçura e esperança nossa, salve! A Vós bradamos, os degredados filhos de Eva. A Vós suspiramos, gemendo e chorando neste vale de lágrimas.
+        <div><span class="section-kicker">Ao final do terço</span><h2 id="closing-heading">Salve-Rainha</h2><p id="closing-text">Salve Rainha, Mãe de Misericórdia, vida, doçura e esperança nossa, salve! A Vós bradamos, os degredados filhos de Eva. A Vós suspiramos, gemendo e chorando neste vale de lágrimas.
 Eia, pois, Advogada nossa, esses Vossos olhos misericordiosos a nós volvei, e, depois deste desterro, mostrai-nos Jesus, bendito fruto de Vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.
 Rogai por nós, santa Mãe de Deus,
 Para que sejamos dignos das promessas de Cristo.
-Amém. </p></div>
+Amém.</p></div>
       </section>
  <section class="content-section video-section bgs" aria-labelledby="video-heading">
         <div class="section-heading video-heading">
@@ -388,7 +402,7 @@ Amém. </p></div>
       </section>
       <aside class="sources-note" aria-labelledby="sources-heading">
         <h2 id="sources-heading">Fontes e leituras</h2>
-        <p>A organização das coroas e as referências dos mistérios seguem as páginas do Vaticano. Os excertos bíblicos usam a tradução de Matos Soares presente na Bíblia deste site. As cláusulas são propostas meditativas para o costume recomendado por São João Paulo II: destacar o nome de Jesus com uma breve evocação do mistério.</p>
+        <p>A organização das coroas e as referências dos mistérios seguem as páginas do Vaticano. Os excertos em português usam a tradução de Matos Soares presente na Bíblia deste site; os excertos em latim seguem a Nova Vulgata. As cláusulas são propostas meditativas para o costume recomendado por São João Paulo II: destacar o nome de Jesus com uma breve evocação do mistério.</p>
         <div class="source-links">
           <a href="https://www.vatican.va/special/rosary/documents/misteri_po.html" target="_blank" rel="noopener noreferrer">Como recitar e calendário <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           <a href="https://www.vatican.va/content/john-paul-ii/pt/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" target="_blank" rel="noopener noreferrer">Carta de São João Paulo II sobre o Rosário <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
@@ -396,6 +410,7 @@ Amém. </p></div>
           <a href="https://www.vatican.va/special/rosary/documents/misteri_luminosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Luminosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           <a href="https://www.vatican.va/special/rosary/documents/misteri_dolorosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Dolorosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
           <a href="https://www.vatican.va/special/rosary/documents/misteri_gloriosi_po.html" target="_blank" rel="noopener noreferrer">Mistérios Gloriosos <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+          <a href="https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_index_lt.html" target="_blank" rel="noopener noreferrer">Nova Vulgata (latim) <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </div>
       </aside>
     </main>

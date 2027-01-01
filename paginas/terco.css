@@ -104,8 +104,13 @@
 
 .prayer-section { padding: clamp(20px, 4vw, 34px); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
 .guide-setup { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 12px 18px; padding: 20px; background: var(--bg); border: 1px solid var(--border); border-radius: 16px; }
-.guide-setup > label:first-child { grid-column: 1 / -1; margin-bottom: -4px; color: var(--fg-muted); font-size: 12px; font-weight: 700; }
+.guide-setup > label[for="mystery-select"] { grid-column: 1 / -1; margin-bottom: -4px; color: var(--fg-muted); font-size: 12px; font-weight: 700; }
 .mystery-select { width: 100%; min-height: 44px; padding: 9px 13px; color: var(--fg); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.language-mode { display: flex; grid-column: 1 / -1; align-items: center; justify-content: space-between; gap: 12px; color: var(--fg-muted); font-size: 12px; font-weight: 700; }
+.language-mode-mysteries { justify-content: flex-end; margin-top: 12px; }
+.language-switch { display: inline-flex; gap: 3px; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; }
+.language-switch button { min-height: 34px; padding: 7px 13px; color: var(--fg-muted); font-size: 11px; font-weight: 700; background: transparent; border: 0; border-radius: 999px; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { color: var(--on-accent, #181400); background: var(--accent); }
 .optional-invocation { display: flex; grid-column: 1 / -1; align-items: flex-start; gap: 9px; color: var(--fg-muted); font-size: 12px; line-height: 1.5; cursor: pointer; }
 .optional-invocation input { margin-top: 3px; accent-color: var(--accent); }
 .clause-explanation { grid-column: 1 / -1; margin: -7px 0 0 24px; color: var(--fg-muted); font-size: 11px; line-height: 1.65; }

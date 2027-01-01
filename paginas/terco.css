@@ -58,6 +58,11 @@
   pointer-events: none;
 }
 
+[data-theme="light"] .rosary-page-body .rosary-hero::after {
+  opacity: .3;
+  mix-blend-mode: multiply;
+}
+
 .rosary-page .rosary-hero > .hero-source {
   position: absolute;
   right: 14px;

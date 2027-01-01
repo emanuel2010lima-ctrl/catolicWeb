@@ -68,6 +68,11 @@
   pointer-events: none;
 }
 
+[data-theme="light"] .meditacao-page-body .meditacao-hero::after {
+  opacity: .3;
+  mix-blend-mode: multiply;
+}
+
 .meditacao-page .meditacao-hero > :not(.hero-orbit):not(.hero-source) {
   position: relative;
   z-index: 1;

@@ -55,6 +55,24 @@
   border-radius: 28px;
 }
 
+.meditacao-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/1/1e/Fran%C3%A7ois_de_Sales.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: .16;
+  pointer-events: none;
+}
+
+.meditacao-page .meditacao-hero > :not(.hero-orbit):not(.hero-source) {
+  position: relative;
+  z-index: 1;
+}
+
 .meditacao-hero .hero-orbit {
   position: absolute;
   border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
@@ -119,6 +137,55 @@
 .hero-note { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 22px; color: var(--fg-muted); font-size: 11px; line-height: 1.5; }
 .hero-note i { color: var(--accent); }
 .primary-button:active { transform: translateY(0); }
+
+.meditacao-page .meditacao-hero > .hero-source {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+}
+
+.hero-source summary {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  color: var(--fg-muted);
+  font-size: 11px;
+  line-height: 1;
+  list-style: none;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.hero-source summary::-webkit-details-marker { display: none; }
+.hero-source summary:hover { color: var(--accent-strong); border-color: var(--accent); }
+.hero-source summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero-attribution {
+  width: min(370px, calc(100vw - 64px));
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--fg-muted);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.hero-source[open] .hero-attribution {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+}
+
+.hero-attribution a { color: var(--accent-strong); }
 
 /* Cards de introdução */
 .meditacao-intro {
@@ -754,6 +821,11 @@
 @media (max-width: 680px) {
   .meditacao-page { width: min(100% - 28px, 1080px); padding-top: 18px; }
   .meditacao-hero { padding-right: 17px; padding-left: 17px; border-radius: 20px; }
+  .meditacao-hero::after {
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Lyon_2e_-_%C3%89glise_Saint_Fran%C3%A7ois_de_Sales_-_Chapelle_Saint_Fran%C3%A7ois_de_Sales_-_Portrait_de_saint_Fran%C3%A7ois_de_Sales.jpg/960px-Lyon_2e_-_%C3%89glise_Saint_Fran%C3%A7ois_de_Sales_-_Chapelle_Saint_Fran%C3%A7ois_de_Sales_-_Portrait_de_saint_Fran%C3%A7ois_de_Sales.jpg");
+    background-size: cover;
+    background-position: center 35%;
+  }
   .meditacao-page-body::after { display: none; }
   .meditacao-hero .hero-orbit-left { top: -105px; left: -78px; width: clamp(130px, 38vw, 165px); height: clamp(130px, 38vw, 165px); }
   .meditacao-hero .hero-orbit-right { right: -92px; bottom: -112px; width: clamp(190px, 52vw, 220px); height: clamp(190px, 52vw, 220px); }

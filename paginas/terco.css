@@ -54,19 +54,56 @@
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
-  opacity: 0.16;
+  opacity: 0.1;
   pointer-events: none;
 }
 
-.hero-attribution {
-  max-width: 100%;
-  margin: 14px 0 0;
-  padding: 4px 9px;
+.rosary-page .rosary-hero > .hero-source {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+}
+
+.hero-source summary {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
   color: var(--fg-muted);
-  font-size: 10px;
-  line-height: 1.55;
-  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  font-size: 11px;
+  line-height: 1;
+  text-transform: lowercase;
+  list-style: none;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--border);
   border-radius: 999px;
+  cursor: pointer;
+}
+
+.hero-source summary::-webkit-details-marker { display: none; }
+.hero-source summary:hover { color: var(--accent-strong); border-color: var(--accent); }
+.hero-source summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hero-attribution {
+  width: min(370px, calc(100vw - 64px));
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--fg-muted);
+  font-size: 11px;
+  line-height: 1.55;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+.hero-source[open] .hero-attribution {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
 }
 
 .hero-attribution a {
@@ -272,6 +309,11 @@
 @media (max-width: 680px) {
   .rosary-page { width: min(100% - 28px, 1080px); padding-top: 18px; }
   .rosary-hero { padding-right: 17px; padding-left: 17px; border-radius: 20px; }
+  .rosary-hero::after {
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Simone_Cantarini_-_Our_Lady_of_the_Rosary_with_Child.jpg/960px-Simone_Cantarini_-_Our_Lady_of_the_Rosary_with_Child.jpg");
+    background-size: cover;
+    background-position: center;
+  }
   .rosary-page-body::after { display: none; }
   .rosary-hero .hero-orbit-left { top: -105px; left: -78px; width: clamp(130px, 38vw, 165px); height: clamp(130px, 38vw, 165px); }
   .rosary-hero .hero-orbit-right { right: -92px; bottom: -112px; width: clamp(190px, 52vw, 220px); height: clamp(190px, 52vw, 220px); }
